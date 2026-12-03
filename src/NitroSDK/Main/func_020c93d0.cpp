@@ -7,27 +7,27 @@
 
 unsigned int DisableIRQInterrupts(void);
 unsigned int SetIRQInterruptState(int mask);
-extern "C" int func_020c96a8(int arg0);
+extern "C" int UpdateVCounterFrameCount_020c96a8(int line);
 extern "C" void func_020c9be0(void);
 struct Struct_020c92d0;
-extern "C" void func_020c92d0(struct Struct_020c92d0* arg0);
+extern "C" void InsertVCounterAlarm_020c92d0(struct Struct_020c92d0* alarm);
 
-// USA: func_020c93d0
-extern "C" ARM void func_020c93d0(void* arg0, int arg1, int arg2, int arg3, int arg4) {
-    unsigned int var0 = DisableIRQInterrupts();
-    if (arg0 == 0 || *(int*)arg0 != 0) {
+// USA: SetRepeatingVCounterAlarm_020c93d0
+extern "C" ARM void SetRepeatingVCounterAlarm_020c93d0(void* alarm, int line, int maxLateLines, int completionProc, int userdata) {
+    unsigned int oldState = DisableIRQInterrupts();
+    if (alarm == 0 || *(int*)alarm != 0) {
         func_020c9be0();
     }
-    int var1 = *(volatile unsigned short*)0x4000006;
-    int var2 = func_020c96a8(var1);
-    *(int*)((char*)arg0 + 0x1c) = 1;
-    *(short*)((char*)arg0 + 0x10) = (short)arg1;
-    if (arg1 <= var1) var2 = var2 + 1;
-    *(int*)((char*)arg0 + 0xc) = var2;
-    *(short*)((char*)arg0 + 0x12) = (short)arg2;
-    *(int*)((char*)arg0 + 0x0) = arg3;
-    *(int*)((char*)arg0 + 0x4) = arg4;
-    *(int*)((char*)arg0 + 0x24) = 0;
-    func_020c92d0((struct Struct_020c92d0*)arg0);
-    SetIRQInterruptState(var0);
+    int currentLine = *(volatile unsigned short*)0x4000006;
+    int alarmFrame = UpdateVCounterFrameCount_020c96a8(currentLine);
+    *(int*)((char*)alarm + 0x1c) = 1;
+    *(short*)((char*)alarm + 0x10) = (short)line;
+    if (line <= currentLine) alarmFrame = alarmFrame + 1;
+    *(int*)((char*)alarm + 0xc) = alarmFrame;
+    *(short*)((char*)alarm + 0x12) = (short)maxLateLines;
+    *(int*)((char*)alarm + 0x0) = completionProc;
+    *(int*)((char*)alarm + 0x4) = userdata;
+    *(int*)((char*)alarm + 0x24) = 0;
+    InsertVCounterAlarm_020c92d0((struct Struct_020c92d0*)alarm);
+    SetIRQInterruptState(oldState);
 }

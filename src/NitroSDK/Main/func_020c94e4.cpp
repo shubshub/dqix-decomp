@@ -4,29 +4,29 @@ typedef void (*Type_020c94e4)(void* arg);
 
 struct Struct_020c94e4_2
 {
-    Type_020c94e4 unknown_0_;
-    void* unknown_4_;
+    Type_020c94e4 completionProc_0_;
+    void* pUserdata_4_;
     unsigned long unknown_8_;
-    unsigned long unknown_c_;
-    short unknown_10_;
+    unsigned long alarmFrame_c_;
+    short alarmLine_10_;
     short unknown_12_;
     Struct_020c94e4_2* unknown_14_;
     Struct_020c94e4_2* unknown_18_;
-    int unknown_1c_;
+    int isRepeating_1c_;
     int unknown_20_;
-    int unknown_24_;
+    int isCancelled_24_;
 };
 
 struct Struct_02111654_5
 {
     unsigned short unknown_0_;
     long unknown_4_;
-    long unknown_8_;
-    Struct_020c94e4_2* unknown_c_;
+    long frameCount_8_;
+    Struct_020c94e4_2* pFirstAlarm_c_;
     Struct_020c94e4_2* unknown_10_;
 };
 
-extern Struct_02111654_5 data_02111654;
+extern Struct_02111654_5 gVCounterAlarmList_02111654;
 extern "C" char gDTCMData_027e0000[];
 
 struct Struct_020c94e4;
@@ -35,11 +35,11 @@ struct Struct_020c92d0;
 
 unsigned int DisableSpecificInterrupts(unsigned int flagMask);
 unsigned int AcknowledgeSpecificInterrupts(unsigned int flagMask);
-extern "C" long func_020c96a8(int arg0);
-extern "C" int func_020c965c(Struct_020c94e4* arg0, int arg1, int arg2);
-extern "C" void func_020c9384(Struct_020c9384* arg0);
-extern "C" void func_020c92d0(Struct_020c92d0* arg0);
-extern "C" void func_020c945c(Struct_020c94e4_2* arg0);
+extern "C" long UpdateVCounterFrameCount_020c96a8(int line);
+extern "C" int GetVCounterAlarmTiming_020c965c(Struct_020c94e4* alarm, int frameCount, int line);
+extern "C" void RemoveVCounterAlarm_020c9384(Struct_020c9384* alarm);
+extern "C" void InsertVCounterAlarm_020c92d0(Struct_020c92d0* alarm);
+extern "C" void ArmVCounterMatchInterrupt_020c945c(Struct_020c94e4_2* alarm);
 
 #define DISPSTAT (*(volatile unsigned short*)0x04000004)
 #define VCOUNT (*(volatile unsigned short*)0x04000006)
@@ -49,36 +49,36 @@ static inline long inline_020c94e4()
     return VCOUNT;
 }
 
-// USA: func_020c94e4
-extern "C" ARM void func_020c94e4()
+// USA: HandleVCounterMatchInterrupt_020c94e4
+extern "C" ARM void HandleVCounterMatchInterrupt_020c94e4()
 {
-    Struct_020c94e4_2* var0;
-    Type_020c94e4 var1;
-    long var2;
-    long var3;
-    long var4;
+    Struct_020c94e4_2* alarm;
+    Type_020c94e4 completionProc;
+    long timing;
+    long line;
+    long frameCount;
 
     DisableSpecificInterrupts(4);
     DISPSTAT &= ~0x20;
     *(unsigned int*)((unsigned int)gDTCMData_027e0000 + 0x3ff8) |= 4;
-    unsigned short var5 = DISPSTAT;
-    var3 = ((var5 >> 8) & 0xff) | ((var5 << 1) & 0x100);
-    var4 = func_020c96a8(var3 - 1);
+    unsigned short dispstatValue = DISPSTAT;
+    line = ((dispstatValue >> 8) & 0xff) | ((dispstatValue << 1) & 0x100);
+    frameCount = UpdateVCounterFrameCount_020c96a8(line - 1);
 
-    if (NULL == (var0 = data_02111654.unknown_c_))
+    if (NULL == (alarm = gVCounterAlarmList_02111654.pFirstAlarm_c_))
     {
         return;
     }
     do
     {
-        var3 = inline_020c94e4();
-        var4 = func_020c96a8(var3);
-        var2 = func_020c965c((Struct_020c94e4*)var0, var4, var3);
-        switch (var2)
+        line = inline_020c94e4();
+        frameCount = UpdateVCounterFrameCount_020c96a8(line);
+        timing = GetVCounterAlarmTiming_020c965c((Struct_020c94e4*)alarm, frameCount, line);
+        switch (timing)
         {
         case 0:
-            func_020c945c(var0);
-            if (var0->unknown_10_ != inline_020c94e4() || var0->unknown_c_ != var4)
+            ArmVCounterMatchInterrupt_020c945c(alarm);
+            if (alarm->alarmLine_10_ != inline_020c94e4() || alarm->alarmFrame_c_ != frameCount)
             {
                 return;
             }
@@ -86,25 +86,25 @@ extern "C" ARM void func_020c94e4()
             DISPSTAT &= ~0x20;
             AcknowledgeSpecificInterrupts(4);
         case 1:
-            var1 = var0->unknown_0_;
-            func_020c9384((Struct_020c9384*)var0);
-            var0->unknown_0_ = NULL;
-            if (var1)
+            completionProc = alarm->completionProc_0_;
+            RemoveVCounterAlarm_020c9384((Struct_020c9384*)alarm);
+            alarm->completionProc_0_ = NULL;
+            if (completionProc)
             {
-                var1(var0->unknown_4_);
+                completionProc(alarm->pUserdata_4_);
             }
-            if (var0->unknown_1c_ && !var0->unknown_24_)
+            if (alarm->isRepeating_1c_ && !alarm->isCancelled_24_)
             {
-                var0->unknown_0_ = var1;
-                var0->unknown_c_ = data_02111654.unknown_8_ + 1;
-                func_020c92d0((Struct_020c92d0*)var0);
+                alarm->completionProc_0_ = completionProc;
+                alarm->alarmFrame_c_ = gVCounterAlarmList_02111654.frameCount_8_ + 1;
+                InsertVCounterAlarm_020c92d0((Struct_020c92d0*)alarm);
             }
             break;
         case 2:
-            func_020c9384((Struct_020c9384*)var0);
-            var0->unknown_c_ = data_02111654.unknown_8_ + 1;
-            func_020c92d0((Struct_020c92d0*)var0);
+            RemoveVCounterAlarm_020c9384((Struct_020c9384*)alarm);
+            alarm->alarmFrame_c_ = gVCounterAlarmList_02111654.frameCount_8_ + 1;
+            InsertVCounterAlarm_020c92d0((Struct_020c92d0*)alarm);
             break;
         }
-    } while (NULL != (var0 = data_02111654.unknown_c_));
+    } while (NULL != (alarm = gVCounterAlarmList_02111654.pFirstAlarm_c_));
 }

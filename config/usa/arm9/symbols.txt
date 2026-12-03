@@ -4945,7 +4945,7 @@ fix32_Atan2 kind:function(arm,size=0x1b8) addr:0x020c338c
 func_020c3544 kind:function(arm,size=0x1a8) addr:0x020c3544
 func_020c36ec kind:function(arm,size=0x4) addr:0x020c36ec
 func_020c36f0 kind:function(arm,size=0x14c) addr:0x020c36f0
-func_020c383c kind:function(arm,size=0x28) addr:0x020c383c
+SetVCounterMatchLine_020c383c kind:function(arm,size=0x28) addr:0x020c383c
 SetVBlankInterruptEnabled_020c3864 kind:function(arm,size=0x34) addr:0x020c3864
 func_020c3898 kind:function(arm,size=0x3c) addr:0x020c3898
 TurnOnMainDisplay_020c38d4 kind:function(arm,size=0x48) addr:0x020c38d4
@@ -5246,17 +5246,17 @@ _Z11SetIntervalP5AlarmyyPFvPP16ProcessorContextES3_ kind:function(arm,size=0x70)
 _Z11CancelAlarmP5Alarm kind:function(arm,size=0x88) addr:0x020c9100
 _Z30Timer1OverflowInterruptRoutinei kind:function(arm,size=0x10) addr:0x020c9188
 _Z20HandleTimer1Overflowv kind:function(arm,size=0xf0) addr:0x020c9198
-func_020c9288 kind:function(arm,size=0x48) addr:0x020c9288
-func_020c92d0 kind:function(arm,size=0x7c) addr:0x020c92d0
-func_020c934c kind:function(arm,size=0x38) addr:0x020c934c
-func_020c9384 kind:function(arm,size=0x38) addr:0x020c9384
-func_020c93bc kind:function(arm,size=0x14) addr:0x020c93bc
-func_020c93d0 kind:function(arm,size=0x8c) addr:0x020c93d0
-func_020c945c kind:function(arm,size=0x40) addr:0x020c945c
+InitializeVCounterAlarmList_020c9288 kind:function(arm,size=0x48) addr:0x020c9288
+InsertVCounterAlarm_020c92d0 kind:function(arm,size=0x7c) addr:0x020c92d0
+AppendVCounterAlarm_020c934c kind:function(arm,size=0x38) addr:0x020c934c
+RemoveVCounterAlarm_020c9384 kind:function(arm,size=0x38) addr:0x020c9384
+ZeroInitializeVCounterAlarm_020c93bc kind:function(arm,size=0x14) addr:0x020c93bc
+SetRepeatingVCounterAlarm_020c93d0 kind:function(arm,size=0x8c) addr:0x020c93d0
+ArmVCounterMatchInterrupt_020c945c kind:function(arm,size=0x40) addr:0x020c945c
 func_020c949c kind:function(arm,size=0x48) addr:0x020c949c
-func_020c94e4 kind:function(arm,size=0x178) addr:0x020c94e4
-func_020c965c kind:function(arm,size=0x4c) addr:0x020c965c
-func_020c96a8 kind:function(arm,size=0x40) addr:0x020c96a8
+HandleVCounterMatchInterrupt_020c94e4 kind:function(arm,size=0x178) addr:0x020c94e4
+GetVCounterAlarmTiming_020c965c kind:function(arm,size=0x4c) addr:0x020c965c
+UpdateVCounterFrameCount_020c96a8 kind:function(arm,size=0x40) addr:0x020c96a8
 _Z19EnableIRQInterruptsv kind:function(arm,size=0x14) addr:0x020c96e8
 _Z20DisableIRQInterruptsv kind:function(arm,size=0x14) addr:0x020c96fc
 _Z20SetIRQInterruptStatei kind:function(arm,size=0x18) addr:0x020c9710
@@ -7895,7 +7895,7 @@ data_02111634 kind:bss addr:0x02111634
 data_02111638 kind:bss addr:0x02111638
 data_02111640 kind:bss addr:0x02111640
 data_02111648 kind:bss addr:0x02111648
-data_02111654 kind:bss addr:0x02111654
+gVCounterAlarmList_02111654 kind:bss addr:0x02111654
 data_02111668 kind:bss addr:0x02111668
 data_0211166c kind:bss addr:0x0211166c
 data_02111670 kind:bss addr:0x02111670
@@ -7970,7 +7970,7 @@ data_0214e4a0 kind:bss addr:0x0214e4a0
 s_resourceMutex kind:bss addr:0x0214e4a8 local
 data_0214e4c8 kind:bss addr:0x0214e4c8
 data_0214e5b0 kind:bss addr:0x0214e5b0
-data_0214e5bc kind:bss addr:0x0214e5bc
+gVRAMStagingVCounterAlarm_0214e5bc kind:bss addr:0x0214e5bc
 g_stagingManagerInstance kind:bss addr:0x0214e5e4
 g_vramStagingBuffer kind:bss addr:0x0214e628
 data_02153628 kind:bss addr:0x02153628

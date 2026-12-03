@@ -2,29 +2,29 @@
 
 struct Struct_020c92d0_2 {
     unsigned char unknown_0_[0x14];
-    Struct_020c92d0_2* unknown_14_; // +0x14
-    Struct_020c92d0_2* unknown_18_; // +0x18
+    Struct_020c92d0_2* pPrev_14_; // +0x14
+    Struct_020c92d0_2* pNext_18_; // +0x18
 };
 
 struct Struct_02111654_3 {
     unsigned char unknown_0_[0xc];
-    Struct_020c92d0_2* unknown_c_; // +0xc
-    Struct_020c92d0_2* unknown_10_; // +0x10
+    Struct_020c92d0_2* pFirstAlarm_c_; // +0xc
+    Struct_020c92d0_2* pLastAlarm_10_; // +0x10
 };
 
-extern Struct_02111654_3 data_02111654;
-extern "C" void func_020c945c(void);
+extern Struct_02111654_3 gVCounterAlarmList_02111654;
+extern "C" void ArmVCounterMatchInterrupt_020c945c(void);
 
-// USA: func_020c934c
-extern "C" ARM void func_020c934c(Struct_020c92d0_2* arg0) {
-    Struct_020c92d0_2* var0 = data_02111654.unknown_10_;
-    arg0->unknown_14_ = var0;
-    arg0->unknown_18_ = NULL;
-    data_02111654.unknown_10_ = arg0;
-    if (var0 != NULL) {
-        var0->unknown_18_ = arg0;
+// USA: AppendVCounterAlarm_020c934c
+extern "C" ARM void AppendVCounterAlarm_020c934c(Struct_020c92d0_2* alarm) {
+    Struct_020c92d0_2* lastAlarm = gVCounterAlarmList_02111654.pLastAlarm_10_;
+    alarm->pPrev_14_ = lastAlarm;
+    alarm->pNext_18_ = NULL;
+    gVCounterAlarmList_02111654.pLastAlarm_10_ = alarm;
+    if (lastAlarm != NULL) {
+        lastAlarm->pNext_18_ = alarm;
         return;
     }
-    data_02111654.unknown_c_ = arg0;
-    func_020c945c();
+    gVCounterAlarmList_02111654.pFirstAlarm_c_ = alarm;
+    ArmVCounterMatchInterrupt_020c945c();
 }
