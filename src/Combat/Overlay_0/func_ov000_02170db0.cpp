@@ -59,7 +59,7 @@ struct Struct_ov000_02170db0 {
     short unknown_18_;
 };
 
-extern "C" struct Struct_ov000_02170cf8* func_ov000_02170cf8(struct Struct_ov000_02170db0_3* arg0, int arg1);
+extern "C" struct Struct_ov000_02170cf8* FindPanelActionData_ov000_02170cf8(struct Struct_ov000_02170db0_3* panel, int actionId);
 extern "C" struct Struct_ov000_02170db0* func_ov000_02171d90(struct Struct_ov000_02170db0_3* arg0, int arg1);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 #if defined(jpn)
@@ -77,7 +77,7 @@ extern char data_ov000_02183ff4[];
 
 // USA: func_ov000_02170db0
 extern "C" ARM void func_ov000_02170db0(struct Struct_ov000_02170db0_3* arg0) {
-    struct Struct_ov000_02170cf8* var0 = func_ov000_02170cf8(arg0, arg0->unknown_26_);
+    struct Struct_ov000_02170cf8* var0 = FindPanelActionData_ov000_02170cf8(arg0, arg0->unknown_26_);
     struct Struct_ov000_02170db0* var1 = func_ov000_02171d90(arg0, arg0->unknown_2c_);
     GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_4c_);
     if (var2 == NULL) {

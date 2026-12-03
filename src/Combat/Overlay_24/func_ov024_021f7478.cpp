@@ -189,12 +189,12 @@ extern "C" int func_ov000_02159cb4(int arg0, int arg1);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* func_ov024_021f69b4(char* arg0, int arg1);
-extern "C" int func_ov000_021719c0(struct Struct_ov000_02171968* arg0);
+extern "C" int CountPanelAbilities_ov000_021719c0(struct Struct_ov000_02171968* panel);
 extern "C" void func_ov000_0217c32c(void* arg0);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
 extern "C" struct Struct_ov024_021f7478* GetPanelAbility_ov000_0217199c(void* panel, int index);
-extern "C" int func_ov000_02171698(struct Struct_ov000_02171640* arg0);
-extern "C" struct Struct_ov024_021f7478* func_ov000_02171674(void* arg0, int arg1);
+extern "C" int CountPanelSpells_ov000_02171698(struct Struct_ov000_02171640* panel);
+extern "C" struct Struct_ov024_021f7478* GetPanelSpell_ov000_02171674(void* panel, int index);
 extern "C" int CountPanelItems_ov000_02171bc0(void* panel);
 extern "C" struct Struct_ov024_021f7478_2* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
 extern "C" struct Struct_ov024_021f7478* FindActionData_02079e2c(char* actionTables, int actionId);
@@ -367,7 +367,7 @@ extern "C" ARM void func_ov024_021f7478(struct Struct_ov024_021f7478_7* arg0) {
     }
 
     void* var35 = func_ov024_021f69b4((char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130()), arg0->unknown_4_);
-    int var36 = func_ov000_021719c0((struct Struct_ov000_02171968*)var35);
+    int var36 = CountPanelAbilities_ov000_021719c0((struct Struct_ov000_02171968*)var35);
     if (var36 > 0) {
         if (data_ov024_02200154[arg0->unknown_4_] == 0) {
             func_ov000_0217c32c(var35);
@@ -387,9 +387,9 @@ extern "C" ARM void func_ov024_021f7478(struct Struct_ov024_021f7478_7* arg0) {
         }
     }
 
-    var36 = func_ov000_02171698((struct Struct_ov000_02171640*)var35);
+    var36 = CountPanelSpells_ov000_02171698((struct Struct_ov000_02171640*)var35);
     for (int var40 = 0; var40 < var36; var40++) {
-        struct Struct_ov024_021f7478* var41 = func_ov000_02171674(var35, var40);
+        struct Struct_ov024_021f7478* var41 = GetPanelSpell_ov000_02171674(var35, var40);
         if (var41 == 0) continue;
         if (!var41->unknown_b_3_) continue;
         struct Struct_ov024_021f7478_6* var42 = &var31[arg0->unknown_174_];

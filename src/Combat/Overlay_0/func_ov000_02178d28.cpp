@@ -53,7 +53,7 @@ struct MessageWindow_020465c0;
 
 extern "C" Struct_ov000_02184294* GetMessageWindow_020421a0(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" Struct_ov000_0215767c* func_ov000_02171674(void*, int);
+extern "C" Struct_ov000_0215767c* GetPanelSpell_ov000_02171674(void*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(Struct_ov000_02184294* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov000_02178d28(Struct_ov000_02178d28_2* arg0, Struct_ov
     memset(var6, 0, 0x960);
 #endif
     GameState* var7 = GameState::GetInstance();
-    var2 = func_ov000_02171674(arg1, var5);
+    var2 = GetPanelSpell_ov000_02171674(arg1, var5);
     if (var2 == NULL) {
         return;
     }

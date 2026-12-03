@@ -7,7 +7,7 @@ extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* curs
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" int func_ov000_02171674(void* arg0, int arg1);
+extern "C" int GetPanelSpell_ov000_02171674(void* panel, int index);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 struct Struct_0201099c_3;
 extern "C" int AppendText_02042058(char* buffer, const char* text);
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov000_02178f28(char* arg0, struct Struct_ov000_02178f28
         }
         AppendCursorTag_02041ea4(arg2, var4 - var2);
         for (signed char var5 = var2; var5 < var3; var5++) {
-            const char** var6 = (const char**)func_ov000_02171674(arg1, var5);
+            const char** var6 = (const char**)GetPanelSpell_ov000_02171674(arg1, var5);
             if (var6 == NULL) continue;
             AppendMenuEntry_02041b70(arg2, var5 - var2, *var6);
             if (var5 == var3 - 1) continue;

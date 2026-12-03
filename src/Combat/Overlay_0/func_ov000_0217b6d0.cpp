@@ -16,7 +16,7 @@ struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" int func_ov000_0217c4e8(void* arg0, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" void func_ov000_021716d0(void* arg0);
+extern "C" void ChoosePanelAbility_ov000_021716d0(void* panel);
 extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" int func_ov000_0217ab48(void* arg0);
 extern "C" void func_ov000_0217629c(void* arg0);
@@ -115,7 +115,7 @@ extern "C" ARM int func_ov000_0217b6d0(Struct_ov000_0217b6d0_3* arg0, int arg1, 
         }
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var0->unknown_188_, 0, 0x23);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        func_ov000_021716d0(arg0);
+        ChoosePanelAbility_ov000_021716d0(arg0);
         GameObject* var5 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_4c_);
         if (var5 != NULL) {
             Struct_ov000_0217b6d0* var6 = (Struct_ov000_0217b6d0*)func_02053c6c((unsigned char*)var5);
@@ -162,7 +162,7 @@ extern "C" ARM int func_ov000_0217b6d0(Struct_ov000_0217b6d0_3* arg0, int arg1, 
         }
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var7->unknown1_188_, 0, 0x23);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        func_ov000_021716d0(arg0);
+        ChoosePanelAbility_ov000_021716d0(arg0);
         GameObject* var12 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_4c_);
         if (var12 != NULL) {
             Struct_ov000_0217b6d0* var13 = (Struct_ov000_0217b6d0*)func_02053c6c((unsigned char*)var12);

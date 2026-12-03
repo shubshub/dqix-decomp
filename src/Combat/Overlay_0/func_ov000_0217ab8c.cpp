@@ -77,9 +77,9 @@ struct MenuCursor_0205ba68;
 extern Struct_ov000_02184294_2 data_ov000_02184294;
 
 struct Struct_ov000_02171640;
-extern "C" int func_ov000_02171698(Struct_ov000_02171640*);
+extern "C" int CountPanelSpells_ov000_02171698(Struct_ov000_02171640*);
 struct Struct_ov000_02171968;
-extern "C" int func_ov000_021719c0(Struct_ov000_02171968*);
+extern "C" int CountPanelAbilities_ov000_021719c0(Struct_ov000_02171968*);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" int CountHeldItems_02083960(PartyMemberData_0207d300*);
@@ -118,17 +118,17 @@ extern "C" ARM void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_0217ab
         index = panel->unknown_1d_;
         break;
     case 15:
-        if (func_ov000_02171698((Struct_ov000_02171640*)panel) >= 4) {
+        if (CountPanelSpells_ov000_02171698((Struct_ov000_02171640*)panel) >= 4) {
             columnCount = 1;
             rowCount = 4;
-            pageCount = (func_ov000_02171698((Struct_ov000_02171640*)panel) + 3) / 4;
+            pageCount = (CountPanelSpells_ov000_02171698((Struct_ov000_02171640*)panel) + 3) / 4;
         } else {
             columnCount = 1;
-            rowCount = func_ov000_02171698((Struct_ov000_02171640*)panel);
+            rowCount = CountPanelSpells_ov000_02171698((Struct_ov000_02171640*)panel);
             pageCount = columnCount;
         }
         panel->unknown_19_ = windowManager->unknown_54_.unknown_14_;
-        itemCount = func_ov000_02171698((Struct_ov000_02171640*)panel);
+        itemCount = CountPanelSpells_ov000_02171698((Struct_ov000_02171640*)panel);
         index = panel->unknown_20_;
         if (index < 0 || itemCount <= index) {
             index = 0;
@@ -136,17 +136,17 @@ extern "C" ARM void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_0217ab
         }
         break;
     case 16:
-        if (func_ov000_021719c0((Struct_ov000_02171968*)panel) >= 4) {
+        if (CountPanelAbilities_ov000_021719c0((Struct_ov000_02171968*)panel) >= 4) {
             columnCount = 1;
             rowCount = 4;
-            pageCount = (func_ov000_021719c0((Struct_ov000_02171968*)panel) + 3) / 4;
+            pageCount = (CountPanelAbilities_ov000_021719c0((Struct_ov000_02171968*)panel) + 3) / 4;
         } else {
             columnCount = 1;
-            rowCount = func_ov000_021719c0((Struct_ov000_02171968*)panel);
+            rowCount = CountPanelAbilities_ov000_021719c0((Struct_ov000_02171968*)panel);
             pageCount = columnCount;
         }
         panel->unknown_1a_ = windowManager->unknown_54_.unknown_14_;
-        itemCount = func_ov000_021719c0((Struct_ov000_02171968*)panel);
+        itemCount = CountPanelAbilities_ov000_021719c0((Struct_ov000_02171968*)panel);
         index = panel->unknown_1e_;
         if (index < 0 || itemCount <= index) {
             index = 0;

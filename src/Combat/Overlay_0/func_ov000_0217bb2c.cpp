@@ -29,7 +29,7 @@ extern "C" int func_ov000_0217b6d0(void* arg0, int arg1, int arg2);
 extern "C" int func_ov000_0217b8a4(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217629c(void* arg0);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
-extern "C" Struct_ov000_0217bb2c_3* func_ov000_02170cf8(void* arg0, int arg1);
+extern "C" Struct_ov000_0217bb2c_3* FindPanelActionData_ov000_02170cf8(void* panel, int actionId);
 extern "C" void func_ov000_02176e3c(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 
 struct Struct_ov000_0217bb2c {
@@ -121,7 +121,7 @@ extern "C" ARM int func_ov000_0217bb2c(Struct_ov000_0217bb2c_2* arg0, int arg1, 
             return -1;
         }
         int var4 = !IsDead_02010088((struct Struct_02010088*)var3);
-        Struct_ov000_0217bb2c_3* var5 = func_ov000_02170cf8(arg0, arg0->unknown_26_);
+        Struct_ov000_0217bb2c_3* var5 = FindPanelActionData_ov000_02170cf8(arg0, arg0->unknown_26_);
         if (var5 != NULL) {
             if (var5->unknown_18_5_ == 0x12) {
                 var4 = IsDead_02010088((struct Struct_02010088*)var3);

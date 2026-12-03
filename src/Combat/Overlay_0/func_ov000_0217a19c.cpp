@@ -22,12 +22,12 @@ struct TextWindowManager_0205d5d0 {
 
 struct Struct_ov000_02170cf8 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
 };
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" struct Struct_ov000_02170cf8* func_ov000_02170cf8(char* arg0, int arg1);
+extern "C" struct Struct_ov000_02170cf8* FindPanelActionData_ov000_02170cf8(char* panel, int actionId);
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
@@ -52,9 +52,9 @@ extern "C" ARM void func_ov000_0217a19c(char* arg0, char* arg1) {
     char* var2 = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_0217a19c_92);
     memset(var2, 0, Enum_ov000_0217a19c_2400);
     signed char var3 = *(signed char*)(arg0 + Enum_ov000_0217a19c_7533);
-    struct Struct_ov000_02170cf8* var4 = func_ov000_02170cf8(arg1, *(unsigned short*)(arg0 + 0x10 + var3 * 2));
+    struct Struct_ov000_02170cf8* var4 = FindPanelActionData_ov000_02170cf8(arg1, *(unsigned short*)(arg0 + 0x10 + var3 * 2));
     if (var4 != 0) {
-        GetActionDescription_020dd040(var4->unknown_4_0_, var2);
+        GetActionDescription_020dd040(var4->id_4_0_, var2);
     } else {
         var2 = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(0x20));
     }

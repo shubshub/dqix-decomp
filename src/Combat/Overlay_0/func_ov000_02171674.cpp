@@ -6,8 +6,8 @@ enum { Enum_ov000_02171674_156 = 0xdc };
 enum { Enum_ov000_02171674_156 = 0x9c };
 #endif
 
-// USA: func_ov000_02171674
-extern "C" ARM int func_ov000_02171674(void* arg0, int arg1) {
-    if (arg1 < 0 || arg1 >= 0x42) return 0;
-    return *(int*)((char*)arg0 + Enum_ov000_02171674_156 + (arg1 << 2));
+// USA: GetPanelSpell_ov000_02171674
+extern "C" ARM int GetPanelSpell_ov000_02171674(void* panel, int index) {
+    if (index < 0 || index >= 0x42) return 0;
+    return *(int*)((char*)panel + Enum_ov000_02171674_156 + (index << 2));
 }

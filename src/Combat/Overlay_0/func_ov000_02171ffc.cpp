@@ -63,7 +63,7 @@ struct Struct_ov000_0215ab88 {
 };
 
 extern "C" struct Struct_ov000_0215767c_8* func_ov000_02171d90(struct Struct_ov000_0215ab88* arg0, int arg1);
-extern "C" struct Struct_ov000_02171ffc_5* func_ov000_02170cf8(struct Struct_ov000_0215ab88* arg0, int arg1);
+extern "C" struct Struct_ov000_02171ffc_5* FindPanelActionData_ov000_02170cf8(struct Struct_ov000_0215ab88* panel, int actionId);
 
 // USA: func_ov000_02171ffc
 extern "C" ARM int func_ov000_02171ffc(struct Struct_ov000_0215ab88* arg0) {
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov000_02171ffc(struct Struct_ov000_0215ab88* arg0) {
     if (var1 == 0x20a) {
         return 3;
     }
-    struct Struct_ov000_02171ffc_5* var4 = func_ov000_02170cf8(arg0, (unsigned short)var1);
+    struct Struct_ov000_02171ffc_5* var4 = FindPanelActionData_ov000_02170cf8(arg0, (unsigned short)var1);
     if (var4 == 0) {
         return 2;
     }

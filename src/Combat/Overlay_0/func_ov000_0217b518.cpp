@@ -75,7 +75,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
 extern "C" int func_ov000_0217ab48(void* arg0);
-extern "C" void func_ov000_02171458(Struct_ov000_0217b518_3* arg0);
+extern "C" void ChoosePanelSpell_ov000_02171458(Struct_ov000_0217b518_3* panel);
 extern "C" void func_ov000_0217629c(Struct_ov000_0217b518_3* arg0);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_0217b518_3* panel, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_02176e3c(Struct_ov000_0217b518* arg0, Struct_ov000_0217b518_3* arg1, int arg2, int arg3, int arg4, int arg5);
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov000_0217b518(Struct_ov000_0217b518_3* arg0, int arg1, 
     if (var4 || arg0->unknown_444_) {
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var0->unknown_188_, 0, 0x22);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        func_ov000_02171458(arg0);
+        ChoosePanelSpell_ov000_02171458(arg0);
         GameObject* var5 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_4c_);
         if (var5 != NULL) {
             unsigned char* var6 = func_02053c6c((unsigned char*)var5);
@@ -149,7 +149,7 @@ extern "C" ARM int func_ov000_0217b518(Struct_ov000_0217b518_3* arg0, int arg1, 
     if (var11 || arg0->unknown_444_) {
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var8->unknown1_188_, 0, 0x22);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        func_ov000_02171458(arg0);
+        ChoosePanelSpell_ov000_02171458(arg0);
         GameObject* var12 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_4c_);
         if (var12 != NULL) {
             unsigned char* var13 = func_02053c6c((unsigned char*)var12);

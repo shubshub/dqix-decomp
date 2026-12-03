@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov000_02170cf8(char* arg0, int arg1);
+extern "C" void* FindPanelActionData_ov000_02170cf8(char* panel, int actionId);
 extern "C" int func_ov000_02171210(void* arg0, void* arg1);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void ExpandInflectionTags_020e4864(int text, void* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
@@ -13,7 +13,7 @@ extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, cha
 extern "C" ARM void func_ov000_021718a4(void* arg0) {
     unsigned char* var0 = (unsigned char*)arg0 + 8;
     unsigned short var1 = *(unsigned short*)(var0 + 0x1e);
-    void* var2 = func_ov000_02170cf8((char*)arg0, var1);
+    void* var2 = FindPanelActionData_ov000_02170cf8((char*)arg0, var1);
     if (var2 == 0) return;
 
     signed char var3 = *(signed char*)(var0 + 0x10);

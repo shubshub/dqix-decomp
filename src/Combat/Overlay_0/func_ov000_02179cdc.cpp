@@ -72,7 +72,7 @@ extern unsigned short data_ov000_02183510[];
 
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" Struct_0209a678* func_ov000_02170cf8(Struct_ov000_02179cdc_2* arg0, int arg1);
+extern "C" Struct_0209a678* FindPanelActionData_ov000_02170cf8(Struct_ov000_02179cdc_2* panel, int actionId);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);
 extern "C" void func_02046608(MessageWindow_020465c0* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     if (var5 == 0) {
         return;
     }
-    Struct_0209a678* var6 = func_ov000_02170cf8(arg1, data_ov000_02183510[var5->unknown_150_->unknown_950_]);
+    Struct_0209a678* var6 = FindPanelActionData_ov000_02170cf8(arg1, data_ov000_02183510[var5->unknown_150_->unknown_950_]);
     GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var3, arg1->unknown_4c_);
     if (var7 == 0) {
         return;
