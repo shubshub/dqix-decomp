@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020dde98
-extern "C" ARM void func_020dde98(void* arg0, short arg1) {
-    *(short*)((char*)arg0 + 0x2) = arg1;
+// USA: SetLoadingSlimeDisappearFrame_020dde98
+extern "C" ARM void SetLoadingSlimeDisappearFrame_020dde98(void* slime, short frame) {
+    *(short*)((char*)slime + 0x2) = frame;
 }

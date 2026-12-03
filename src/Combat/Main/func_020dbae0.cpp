@@ -8,63 +8,63 @@ struct Struct_020db3f4_3;
 struct Struct_020db5ec_2;
 struct Struct_020db3f4;
 
-extern "C" void func_020db964(Struct_020db894* arg0);
+extern "C" void SaveScreenLayers_020db964(Struct_020db894* indicator);
 extern "C" int IsOverlayLoaded_020a18f4(unsigned int overlayId);
-extern "C" void func_020db894(void* arg0);
-extern "C" int func_020db9a8(Struct_020db264* arg0);
-extern "C" void func_020db3f4(Struct_020db3f4* arg0);
+extern "C" void HideLoadingIndicator_020db894(void* indicator);
+extern "C" int GetLoadingIndicatorScreen_020db9a8(Struct_020db264* indicator);
+extern "C" void ShowLoadingIndicator_020db3f4(Struct_020db3f4* indicator);
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
 extern "C" void func_020db844(Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_020db264(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetLoadingIndicatorRequest_020db264(void* indicator, int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
-extern "C" void func_020db5ec(Struct_020db5ec_2* arg0);
-extern "C" void func_020db814(void*);
+extern "C" void DrawLoadingIndicator_020db5ec(Struct_020db5ec_2* indicator);
+extern "C" void ForceUpdateAndApplyBrightness_020db814(void*);
 
-// USA: func_020dbae0
-extern "C" ARM void func_020dbae0(void* arg0) {
-    char* var0 = (char*)arg0;
-    func_020db964((Struct_020db894*)arg0);
+// USA: UpdateLoadingIndicator_020dbae0
+extern "C" ARM void UpdateLoadingIndicator_020dbae0(void* indicator) {
+    char* indicatorBytes = (char*)indicator;
+    SaveScreenLayers_020db964((Struct_020db894*)indicator);
     if (!IsOverlayLoaded_020a18f4(OVERLAY_ID(17))) {
         return;
     }
-    void* var1 = GetGameResources();
-    if (*(unsigned char*)(var0 + 0x50) == 0 || var1 == NULL) {
-        func_020db894(arg0);
+    void* gameResources = GetGameResources();
+    if (*(unsigned char*)(indicatorBytes + 0x50) == 0 || gameResources == NULL) {
+        HideLoadingIndicator_020db894(indicator);
         return;
     }
-    if (*(unsigned char*)(var0 + 0x52) == 0) {
-        short var2 = *(short*)(var0 + 0x68);
-        if (var2 < 0) {
+    if (*(unsigned char*)(indicatorBytes + 0x52) == 0) {
+        short showDelay = *(short*)(indicatorBytes + 0x68);
+        if (showDelay < 0) {
             return;
         }
-        if (var2 > 0) {
-            *(short*)(var0 + 0x68) = var2 - 1;
-            func_020db894(arg0);
+        if (showDelay > 0) {
+            *(short*)(indicatorBytes + 0x68) = showDelay - 1;
+            HideLoadingIndicator_020db894(indicator);
             return;
         }
     }
-    int var3 = func_020db9a8((Struct_020db264*)arg0);
-    if (*(unsigned char*)(var0 + 0x51) == 0) {
-        *(short*)(var0 + 0x6a) = *(short*)(var0 + 0x66);
-        func_020db3f4((Struct_020db3f4*)arg0);
+    int screen = GetLoadingIndicatorScreen_020db9a8((Struct_020db264*)indicator);
+    if (*(unsigned char*)(indicatorBytes + 0x51) == 0) {
+        *(short*)(indicatorBytes + 0x6a) = *(short*)(indicatorBytes + 0x66);
+        ShowLoadingIndicator_020db3f4((Struct_020db3f4*)indicator);
     } else {
-        if (var3 != *(unsigned char*)(var0 + 0x3c)) {
+        if (screen != *(unsigned char*)(indicatorBytes + 0x3c)) {
             SaveAndDisableVCounterInterrupt_020d8654();
-            func_020db844((Struct_020db3f4_3*)arg0, *(unsigned char*)(var0 + 0x3c), *(short*)(var0 + 0x66), 0);
-            short var4 = *(short*)(var0 + 0x6a);
-            unsigned char var5 = *(unsigned char*)(var0 + 0x50);
-            unsigned char var6 = *(unsigned char*)(var0 + 0x52);
-            unsigned char var7 = *(unsigned char*)(var0 + 0x53);
-            unsigned char var8 = *(unsigned char*)(var0 + 0x54);
-            func_020db894(arg0);
-            *(short*)(var0 + 0x68) = 0;
-            *(unsigned char*)(var0 + 0x3c) = var3;
-            *(short*)(var0 + 0x6a) = *(short*)(var0 + 0x66) = var4;
-            func_020db264(arg0, var5, var6, var7, var8);
+            func_020db844((Struct_020db3f4_3*)indicator, *(unsigned char*)(indicatorBytes + 0x3c), *(short*)(indicatorBytes + 0x66), 0);
+            short brightness = *(short*)(indicatorBytes + 0x6a);
+            unsigned char isShown = *(unsigned char*)(indicatorBytes + 0x50);
+            unsigned char isFadeWaitSkipped = *(unsigned char*)(indicatorBytes + 0x52);
+            unsigned char isScreenBlanked = *(unsigned char*)(indicatorBytes + 0x53);
+            unsigned char isMainScreenForced = *(unsigned char*)(indicatorBytes + 0x54);
+            HideLoadingIndicator_020db894(indicator);
+            *(short*)(indicatorBytes + 0x68) = 0;
+            *(unsigned char*)(indicatorBytes + 0x3c) = screen;
+            *(short*)(indicatorBytes + 0x6a) = *(short*)(indicatorBytes + 0x66) = brightness;
+            SetLoadingIndicatorRequest_020db264(indicator, isShown, isFadeWaitSkipped, isScreenBlanked, isMainScreenForced);
             RestoreVCounterInterrupt_020d8694();
             return;
         }
-        func_020db5ec((Struct_020db5ec_2*)arg0);
+        DrawLoadingIndicator_020db5ec((Struct_020db5ec_2*)indicator);
     }
-    func_020db814(arg0);
+    ForceUpdateAndApplyBrightness_020db814(indicator);
 }

@@ -1,16 +1,16 @@
 #include <globaldefs.h>
 
 struct Struct_020db3f4_2;
-extern "C" ARM void func_020dde64(struct Struct_020db3f4_2* arg0);
+extern "C" ARM void ResetLoadingSlime_020dde64(struct Struct_020db3f4_2* slime);
 
 struct Struct_020ddfb4 {
     unsigned char unknown_0_[0x18];
-    int unknown_18_;
+    int scale_18_;
 };
 
-// USA: func_020de0c8
-extern "C" ARM void func_020de0c8(struct Struct_020ddfb4* arg0) {
-    arg0->unknown_18_ -= 0x333;
-    if (arg0->unknown_18_ > 0) return;
-    func_020dde64((struct Struct_020db3f4_2*)arg0);
+// USA: ShrinkLoadingSlime_020de0c8
+extern "C" ARM void ShrinkLoadingSlime_020de0c8(struct Struct_020ddfb4* slime) {
+    slime->scale_18_ -= 0x333;
+    if (slime->scale_18_ > 0) return;
+    ResetLoadingSlime_020dde64((struct Struct_020db3f4_2*)slime);
 }

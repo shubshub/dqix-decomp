@@ -3,20 +3,20 @@
 
 struct Struct_020de0ec {
     unsigned char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char colorFlags_24_;
 };
 
-// USA: func_020de0ec
-extern "C" ARM void func_020de0ec(struct Struct_020de0ec* arg0) {
-    int var0 = rand() % 10000;
-    arg0->unknown_24_ = 0;
-    if (var0 < 25) {
-        arg0->unknown_24_ |= 4;
+// USA: PickLoadingSlimeColor_020de0ec
+extern "C" ARM void PickLoadingSlimeColor_020de0ec(struct Struct_020de0ec* slime) {
+    int roll = rand() % 10000;
+    slime->colorFlags_24_ = 0;
+    if (roll < 25) {
+        slime->colorFlags_24_ |= 4;
         return;
     }
-    if (var0 < 200) {
-        arg0->unknown_24_ |= 2;
+    if (roll < 200) {
+        slime->colorFlags_24_ |= 2;
     } else {
-        arg0->unknown_24_ |= 1;
+        slime->colorFlags_24_ |= 1;
     }
 }

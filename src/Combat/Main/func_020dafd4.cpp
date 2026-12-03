@@ -2,17 +2,17 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020dafd4_3;
-extern "C" void func_020dde3c(Struct_020dafd4_3* arg0);
-extern "C" void func_020dde90(void* arg0, short arg1);
-extern "C" void func_020dde98(void* arg0, short arg1);
-extern "C" void func_020dde84(char* arg0, int arg1, int arg2);
-extern "C" void func_020ddff4(void* arg0, int arg1);
+extern "C" void InitLoadingSlime_020dde3c(Struct_020dafd4_3* slime);
+extern "C" void SetLoadingSlimeAppearFrame_020dde90(void* slime, short frame);
+extern "C" void SetLoadingSlimeDisappearFrame_020dde98(void* slime, short frame);
+extern "C" void SetLoadingSlimePosition_020dde84(char* slime, int x, int y);
+extern "C" void SetLoadingSlimeGrowthStep_020ddff4(void* slime, int growthStep);
 
 struct Struct_020dafd4;
-extern "C" void func_020db0c4(Struct_020dafd4* arg0);
+extern "C" void ResetLoadingIndicatorState_020db0c4(Struct_020dafd4* indicator);
 
-extern unsigned char data_020ee688[];
-extern unsigned char data_020ee68b[];
+extern unsigned char gLoadingSlimeAppearFrames_020ee688[];
+extern unsigned char gLoadingSlimeDisappearFrames_020ee68b[];
 
 struct Struct_020dafd4_2 {
     unsigned short unknown_0_;
@@ -63,12 +63,12 @@ extern "C" ARM void func_020dafd4(Struct_020dafd4_4* arg0) {
     arg0->unknown_54_ = 0;
     for (int var0 = 0; var0 < 3; var0++) {
         Struct_020dafd4_2* var1 = &arg0->unknown_70_[var0];
-        func_020dde3c((Struct_020dafd4_3*)var1);
-        func_020dde90(var1, data_020ee688[var0]);
-        func_020dde98(var1, data_020ee68b[var0]);
-        func_020dde84((char*)var1, (var0 * 0x12 + 0xbc) & 0xff, 0xa4);
-        func_020ddff4(var1, (int)(((long long)(var0 << 12) * 0x28 + 0x800) >> 12) + 0x85 + 0x300);
+        InitLoadingSlime_020dde3c((Struct_020dafd4_3*)var1);
+        SetLoadingSlimeAppearFrame_020dde90(var1, gLoadingSlimeAppearFrames_020ee688[var0]);
+        SetLoadingSlimeDisappearFrame_020dde98(var1, gLoadingSlimeDisappearFrames_020ee68b[var0]);
+        SetLoadingSlimePosition_020dde84((char*)var1, (var0 * 0x12 + 0xbc) & 0xff, 0xa4);
+        SetLoadingSlimeGrowthStep_020ddff4(var1, (int)(((long long)(var0 << 12) * 0x28 + 0x800) >> 12) + 0x85 + 0x300);
     }
     arg0->unknown_6e_ = 0;
-    func_020db0c4((Struct_020dafd4*)arg0);
+    ResetLoadingIndicatorState_020db0c4((Struct_020dafd4*)arg0);
 }

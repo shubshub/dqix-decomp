@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020ddff4
-extern "C" ARM void func_020ddff4(void* arg0, int arg1) {
-    *(int*)((char*)arg0 + 0x20) = arg1;
+// USA: SetLoadingSlimeGrowthStep_020ddff4
+extern "C" ARM void SetLoadingSlimeGrowthStep_020ddff4(void* slime, int growthStep) {
+    *(int*)((char*)slime + 0x20) = growthStep;
 }

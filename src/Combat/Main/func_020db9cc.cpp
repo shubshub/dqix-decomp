@@ -5,12 +5,12 @@
 #endif
 
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
-extern "C" void func_020db264(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetLoadingIndicatorRequest_020db264(void* indicator, int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 struct Struct_020db264;
-extern "C" void func_020db360(struct Struct_020db264* arg0, int arg1);
+extern "C" void SetLoadingIndicatorOAMUpload_020db360(struct Struct_020db264* indicator, int isOAMUploadEnabled);
 struct Struct_020db3f4_3;
 extern "C" void func_020db844(struct Struct_020db3f4_3* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_020db894(void* arg0);
+extern "C" void HideLoadingIndicator_020db894(void* indicator);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
 // USA: func_020db9cc
@@ -30,16 +30,16 @@ extern "C" ARM int func_020db9cc(void* arg0, int arg1, int arg2, int arg3) {
             *(short*)(var0 + 0x66) = (short)arg2;
             *(short*)(var0 + 0x68) = (arg3 << 1) + 4;
             if (*(short*)(var0 + 0x68) >= 0 && *(short*)(var0 + 0x6a) == arg2) {
-                func_020db264(arg0, 1, *(unsigned char*)(var0 + 0x52), *(unsigned char*)(var0 + 0x53), *(unsigned char*)(var0 + 0x54));
+                SetLoadingIndicatorRequest_020db264(arg0, 1, *(unsigned char*)(var0 + 0x52), *(unsigned char*)(var0 + 0x53), *(unsigned char*)(var0 + 0x54));
                 var1 = 0;
                 *(short*)(var0 + 0x68) = 0;
             }
         }
     } else {
-        func_020db894(arg0);
-        func_020db264(arg0, 0, 0, 0, 0);
+        HideLoadingIndicator_020db894(arg0);
+        SetLoadingIndicatorRequest_020db264(arg0, 0, 0, 0, 0);
         func_020db844((struct Struct_020db3f4_3*)arg0, arg1, arg2, arg3);
-        func_020db360((struct Struct_020db264*)arg0, var1);
+        SetLoadingIndicatorOAMUpload_020db360((struct Struct_020db264*)arg0, var1);
         var1 = 0;
     }
 

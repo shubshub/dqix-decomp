@@ -2,27 +2,27 @@
 
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
 struct Struct_020db264;
-extern "C" void func_020db360(struct Struct_020db264* arg0, int arg1);
-extern "C" int func_020db9a8(struct Struct_020db264* arg0);
+extern "C" void SetLoadingIndicatorOAMUpload_020db360(struct Struct_020db264* indicator, int isOAMUploadEnabled);
+extern "C" int GetLoadingIndicatorScreen_020db9a8(struct Struct_020db264* indicator);
 extern "C" void RestoreVCounterInterrupt_020d8694(void);
 
-// USA: func_020db264
-extern "C" ARM void func_020db264(void* arg0, int arg1, int arg2, int arg3, int arg4) {
-    char* var0 = (char*)arg0;
-    if (*(unsigned char*)(var0 + 0x50) != 0 && arg1 != 0) {
+// USA: SetLoadingIndicatorRequest_020db264
+extern "C" ARM void SetLoadingIndicatorRequest_020db264(void* indicator, int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced) {
+    char* indicatorBytes = (char*)indicator;
+    if (*(unsigned char*)(indicatorBytes + 0x50) != 0 && isShown != 0) {
         return;
     }
     SaveAndDisableVCounterInterrupt_020d8654();
-    if (arg3 == 0) {
-        *(short*)(var0 + 0x66) = 0;
+    if (isScreenBlanked == 0) {
+        *(short*)(indicatorBytes + 0x66) = 0;
     }
-    *(unsigned char*)(var0 + 0x50) = (unsigned char)arg1;
-    *(unsigned char*)(var0 + 0x52) = (unsigned char)arg2;
-    int var1 = (arg1 == 0);
-    unsigned char var2 = (unsigned char)arg4;
-    *(unsigned char*)(var0 + 0x53) = (unsigned char)arg3;
-    *(unsigned char*)(var0 + 0x54) = var2;
-    func_020db360((struct Struct_020db264*)arg0, var1);
-    *(unsigned char*)(var0 + 0x3c) = func_020db9a8((struct Struct_020db264*)arg0);
+    *(unsigned char*)(indicatorBytes + 0x50) = (unsigned char)isShown;
+    *(unsigned char*)(indicatorBytes + 0x52) = (unsigned char)isFadeWaitSkipped;
+    int isHidden = (isShown == 0);
+    unsigned char isMainForced = (unsigned char)isMainScreenForced;
+    *(unsigned char*)(indicatorBytes + 0x53) = (unsigned char)isScreenBlanked;
+    *(unsigned char*)(indicatorBytes + 0x54) = isMainForced;
+    SetLoadingIndicatorOAMUpload_020db360((struct Struct_020db264*)indicator, isHidden);
+    *(unsigned char*)(indicatorBytes + 0x3c) = GetLoadingIndicatorScreen_020db9a8((struct Struct_020db264*)indicator);
     RestoreVCounterInterrupt_020d8694();
 }

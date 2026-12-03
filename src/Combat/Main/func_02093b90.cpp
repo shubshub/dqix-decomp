@@ -58,7 +58,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" char* func_0203bd08();
 extern "C" unsigned char IsMainScreenOnBottom_020938cc();
-extern "C" void func_0203be58(char*, int, int);
+extern "C" void SetOAMUploadEnabled_0203be58(char*, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_020941b0(Struct_02093b90_2*);
@@ -82,7 +82,7 @@ static inline unsigned char* inline_02093b90(Struct_02093b90_2* arg0) { return a
 // USA: func_02093b90
 extern "C" ARM void func_02093b90(Struct_02093b90_2* arg0, int arg1) {
     char* var0 = func_0203bd08();
-    func_0203be58(var0, IsMainScreenOnBottom_020938cc(), 1);
+    SetOAMUploadEnabled_0203be58(var0, IsMainScreenOnBottom_020938cc(), 1);
     GlobalFlags_02012de8* var1 = func_020d6c00();
     if (func_02046708(var1, 0x20)) {
         func_020941b0(arg0);
