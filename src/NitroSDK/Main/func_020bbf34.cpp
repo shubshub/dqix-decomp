@@ -2,7 +2,7 @@
 
 extern char data_0210f844;
 
-// USA: func_020bbf34
-extern "C" ARM void func_020bbf34(int arg0, int arg1) {
-    (&data_0210f844)[arg0 * 0x24] = (char)arg1;
+// USA: SetSoundGroupVolume_020bbf34
+extern "C" ARM void SetSoundGroupVolume_020bbf34(int groupIndex, int volume) {
+    (&data_0210f844)[groupIndex * 0x24] = (char)volume;
 }

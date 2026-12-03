@@ -6,10 +6,10 @@ extern "C" void func_020bcb70(Struct_020bcb70*);
 struct Struct_020bcbe0;
 extern "C" void func_020bcbe0(Struct_020bcbe0*, void*);
 struct Struct_020bc180_2;
-extern "C" void func_020c0260(Struct_020bc180_2*);
-extern "C" int func_020c022c(Struct_020bc180_2*);
+extern "C" void AdvanceVolumeFade_020c0260(Struct_020bc180_2*);
+extern "C" int GetVolumeFadeValue_020c022c(Struct_020bc180_2*);
 struct Struct_020bc2f0;
-extern "C" int func_020c0278(Struct_020bc2f0*);
+extern "C" int IsVolumeFadeFinished_020c0278(Struct_020bc2f0*);
 
 struct Struct_02110a4c_3 { unsigned char unknown_0_[0x174]; };
 extern struct Struct_02110a4c_3 data_02110a4c[];
@@ -42,9 +42,9 @@ LOOP_START:;
         if (((var5 << 30) >> 31) == 0) {
             goto LOOP_CONTINUE;
         }
-        func_020c0260((Struct_020bc180_2*)(var2 + 0xe8));
+        AdvanceVolumeFade_020c0260((Struct_020bc180_2*)(var2 + 0xe8));
         var1 = data_020ed82c[*(int*)(var2 + 0x154)];
-        int var6 = func_020c022c((Struct_020bc180_2*)(var2 + 0xe8));
+        int var6 = GetVolumeFadeValue_020c022c((Struct_020bc180_2*)(var2 + 0xe8));
         int var7 = data_020ed82c[var6 >> 8];
         int var8 = data_020ed82c[*(int*)(var2 + 0x158)];
         int var9 = var8 + (var7 + var1);
@@ -57,7 +57,7 @@ LOOP_START:;
         if (((var10 << 28) >> 31) == 0) {
             goto LOOP_CONTINUE;
         }
-        if (func_020c0278((Struct_020bc2f0*)(var2 + 0xe8)) == 0) {
+        if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)(var2 + 0xe8)) == 0) {
             goto LOOP_CONTINUE;
         }
         func_020bf1a0(var2);

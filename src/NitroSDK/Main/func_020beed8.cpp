@@ -67,8 +67,8 @@ struct Struct_020beed8_3 {
 extern "C" void* func_020bee20(void** arg0, int arg1, int arg2);
 extern "C" void func_020bffc4(void* arg0, unsigned int arg1);
 extern "C" void func_020beeac(struct Struct_020beeac_2* arg0);
-extern "C" void func_020c01ec(struct Struct_020beed8* arg0);
-extern "C" void func_020c0204(struct Struct_020bc180_2* arg0, int arg1, int arg2);
+extern "C" void ResetVolumeFade_020c01ec(struct Struct_020beed8* fade);
+extern "C" void StartVolumeFade_020c0204(struct Struct_020bc180_2* fade, int targetVolume, int fadeDuration);
 extern "C" int func_020bf29c(void* arg0, int arg1, int arg2);
 extern "C" void func_020bf2d4(void* arg0);
 extern "C" void func_020bcc4c(struct Struct_020bcc4c* arg0, int arg1, int arg2);
@@ -127,8 +127,8 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     var0->unknown_154_ = arg1->unknown_4_;
     var0->unknown_158_ = 127;
 
-    func_020c01ec((struct Struct_020beed8*)var0->unknown_e8_);
-    func_020c0204((struct Struct_020bc180_2*)var0->unknown_e8_, 127 << 8, 1);
+    ResetVolumeFade_020c01ec((struct Struct_020beed8*)var0->unknown_e8_);
+    StartVolumeFade_020c0204((struct Struct_020bc180_2*)var0->unknown_e8_, 127 << 8, 1);
 
     switch (var0->unknown_c0_) {
     case 0:

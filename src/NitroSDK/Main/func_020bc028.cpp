@@ -7,7 +7,7 @@ struct Struct_0210f3e4 {
 };
 extern Struct_0210f3e4 data_0210f3e4[16];
 
-extern "C" void func_020bc548(Struct_0210f3e4* arg0, int arg1);
+extern "C" void StopSoundSlot_020bc548(Struct_0210f3e4* slot, int fadeDuration);
 
 // USA: func_020bc028
 extern "C" ARM void func_020bc028(int arg0) {
@@ -15,7 +15,7 @@ extern "C" ARM void func_020bc028(int arg0) {
     Struct_0210f3e4* var1 = data_0210f3e4;
     do {
         if (var1->unknown_2c_ != 0) {
-            func_020bc548(var1, arg0);
+            StopSoundSlot_020bc548(var1, arg0);
         }
         var0++;
         var1++;

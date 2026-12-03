@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_020bc180_2 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; };
+struct Struct_020bc180_2 { int startVolume_0_; int targetVolume_4_; int elapsed_8_; int duration_c_; };
 
-// USA: func_020c022c
-extern "C" ARM int func_020c022c(struct Struct_020bc180_2* arg0) {
-    if (arg0->unknown_8_ >= arg0->unknown_c_) {
-        return arg0->unknown_4_;
+// USA: GetVolumeFadeValue_020c022c
+extern "C" ARM int GetVolumeFadeValue_020c022c(struct Struct_020bc180_2* fade) {
+    if (fade->elapsed_8_ >= fade->duration_c_) {
+        return fade->targetVolume_4_;
     }
-    return arg0->unknown_0_ + arg0->unknown_8_ * (arg0->unknown_4_ - arg0->unknown_0_) / arg0->unknown_c_;
+    return fade->startVolume_0_ + fade->elapsed_8_ * (fade->targetVolume_4_ - fade->startVolume_0_) / fade->duration_c_;
 }

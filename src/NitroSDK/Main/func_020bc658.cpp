@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/SignedAllocator.h"
 
-// USA: func_020bc658
-extern "C" ARM void func_020bc658(SignedAllocatorList* arg0, SignedAllocatorHeader* arg1) {
-    SignedAllocatorHeader* var0 = arg0->ElementAfter(NULL);
-    if (var0 != NULL) {
+// USA: InsertGroupSoundSlot_020bc658
+extern "C" ARM void InsertGroupSoundSlot_020bc658(SignedAllocatorList* slots, SignedAllocatorHeader* slot) {
+    SignedAllocatorHeader* followingSlot = slots->ElementAfter(NULL);
+    if (followingSlot != NULL) {
         do {
-            if (*((unsigned char*)arg1 + 0x3d) < *((unsigned char*)var0 + 0x3d)) break;
-            var0 = arg0->ElementAfter(var0);
-        } while (var0 != NULL);
+            if (*((unsigned char*)slot + 0x3d) < *((unsigned char*)followingSlot + 0x3d)) break;
+            followingSlot = slots->ElementAfter(followingSlot);
+        } while (followingSlot != NULL);
     }
-    arg0->InsertBefore(var0, arg1);
-    arg1->pPrevAllocator = (SignedAllocatorHeader*)arg0;
+    slots->InsertBefore(followingSlot, slot);
+    slot->pPrevAllocator = (SignedAllocatorHeader*)slots;
 }

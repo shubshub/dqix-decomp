@@ -1,22 +1,22 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/SignedAllocator.h"
 
-extern "C" void func_020bc658(SignedAllocatorList* arg0, SignedAllocatorHeader* arg1);
-extern "C" void func_020bc6a8(SignedAllocatorHeader* arg0);
+extern "C" void InsertGroupSoundSlot_020bc658(SignedAllocatorList* slots, SignedAllocatorHeader* slot);
+extern "C" void InsertActiveSoundSlot_020bc6a8(SignedAllocatorHeader* slot);
 
 extern SignedAllocatorList gActiveSoundList_0210f3d8;
 
-// USA: func_020bc870
-extern "C" ARM void func_020bc870(SignedAllocatorHeader* arg0, unsigned char arg1) {
-    SignedAllocatorList* var0 = (SignedAllocatorList*)arg0->pPrevAllocator;
-    if (var0 != NULL) {
-        var0->Remove(arg0);
-        arg0->pPrevAllocator = NULL;
+// USA: SetSoundSlotPriority_020bc870
+extern "C" ARM void SetSoundSlotPriority_020bc870(SignedAllocatorHeader* slot, unsigned char priority) {
+    SignedAllocatorList* groupSlots = (SignedAllocatorList*)slot->pPrevAllocator;
+    if (groupSlots != NULL) {
+        groupSlots->Remove(slot);
+        slot->pPrevAllocator = NULL;
     }
-    gActiveSoundList_0210f3d8.Remove(arg0);
-    *((unsigned char*)arg0 + 0x3d) = arg1;
-    if (var0 != NULL) {
-        func_020bc658(var0, arg0);
+    gActiveSoundList_0210f3d8.Remove(slot);
+    *((unsigned char*)slot + 0x3d) = priority;
+    if (groupSlots != NULL) {
+        InsertGroupSoundSlot_020bc658(groupSlots, slot);
     }
-    func_020bc6a8(arg0);
+    InsertActiveSoundSlot_020bc6a8(slot);
 }

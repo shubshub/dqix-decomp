@@ -5,50 +5,50 @@ struct Struct_020bc084;
 extern "C" void func_020bc084(struct Struct_020bc084** arg0);
 
 struct Struct_020bc2f0_2;
-extern "C" void func_020bc6fc(struct Struct_020bc2f0_2* arg0);
+extern "C" void StopSoundSlotNow_020bc6fc(struct Struct_020bc2f0_2* slot);
 
-extern "C" void func_020bc658(SignedAllocatorList* arg0, SignedAllocatorHeader* arg1);
-extern "C" SignedAllocatorHeader* func_020bc734(int arg0);
+extern "C" void InsertGroupSoundSlot_020bc658(SignedAllocatorList* slots, SignedAllocatorHeader* slot);
+extern "C" SignedAllocatorHeader* AllocateSoundSlot_020bc734(int priority);
 
 struct Struct_020bc454 {
-    void* unknown_0_;
+    void* pSlot_0_;
 };
 
 struct Struct_0210f824_3 {
-    SignedAllocatorList unknown_0_;
+    SignedAllocatorList slots_0_;
     char unknown_c_[0x18 - 0xc];
-    unsigned int unknown_18_;
+    unsigned int maxSlotCount_18_;
     char unknown_1c_[0x24 - 0x1c];
 };
 extern struct Struct_0210f824_3 data_0210f824[];
 
-// USA: func_020bc454
-extern "C" ARM void* func_020bc454(struct Struct_020bc454* arg0, int arg1, int arg2) {
-    struct Struct_0210f824_3* var0 = &data_0210f824[arg1];
+// USA: AllocateGroupSoundSlot_020bc454
+extern "C" ARM void* AllocateGroupSoundSlot_020bc454(struct Struct_020bc454* handle, int groupIndex, int priority) {
+    struct Struct_0210f824_3* group = &data_0210f824[groupIndex];
 
-    if (arg0->unknown_0_ != NULL) {
-        func_020bc084((struct Struct_020bc084**)arg0);
+    if (handle->pSlot_0_ != NULL) {
+        func_020bc084((struct Struct_020bc084**)handle);
     }
 
-    if (var0->unknown_0_.numElements >= var0->unknown_18_) {
-        SignedAllocatorHeader* var1 = var0->unknown_0_.ElementAfter(NULL);
-        if (var1 == NULL) {
+    if (group->slots_0_.numElements >= group->maxSlotCount_18_) {
+        SignedAllocatorHeader* lowestSlot = group->slots_0_.ElementAfter(NULL);
+        if (lowestSlot == NULL) {
             return NULL;
         }
-        if (arg2 < *((unsigned char*)var1 + 0x3d)) {
+        if (priority < *((unsigned char*)lowestSlot + 0x3d)) {
             return NULL;
         }
-        func_020bc6fc((struct Struct_020bc2f0_2*)var1);
+        StopSoundSlotNow_020bc6fc((struct Struct_020bc2f0_2*)lowestSlot);
     }
 
     {
-        SignedAllocatorHeader* var2 = func_020bc734(arg2);
-        if (var2 == NULL) {
+        SignedAllocatorHeader* slot = AllocateSoundSlot_020bc734(priority);
+        if (slot == NULL) {
             return NULL;
         }
-        func_020bc658(&var0->unknown_0_, var2);
-        *(void**)var2 = arg0;
-        arg0->unknown_0_ = var2;
-        return var2;
+        InsertGroupSoundSlot_020bc658(&group->slots_0_, slot);
+        *(void**)slot = handle;
+        handle->pSlot_0_ = slot;
+        return slot;
     }
 }

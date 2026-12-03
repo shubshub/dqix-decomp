@@ -26,12 +26,12 @@ struct Struct_020bc16c_2;
 struct Struct_020bc1ac;
 struct Struct_02061c04_19;
 
-extern "C" Struct_020bc5bc* func_020bc454(Struct_020bc454* arg0, int arg1, int arg2);
+extern "C" Struct_020bc5bc* AllocateGroupSoundSlot_020bc454(Struct_020bc454* handle, int groupIndex, int priority);
 extern "C" void* func_020bc5bc(int arg0, Struct_020bc5bc* arg1);
 extern "C" int func_020bded0(int arg0, unsigned long arg1, void* arg2, int arg3, void** arg4);
 extern "C" void func_020bc4ec(void* arg0);
 extern "C" void func_020bc4f8(Struct_020bc4f8_3* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_020bc16c(Struct_020bc16c_2* arg0, unsigned char arg1);
+extern "C" void SetSoundHandleVolume_020bc16c(Struct_020bc16c_2* handle, unsigned char volume);
 extern "C" void func_020bc1ac(Struct_020bc1ac* arg0, int arg1);
 extern "C" void func_020bc210(Struct_02061c04_19* arg0, int arg1, int arg2);
 
@@ -44,7 +44,7 @@ extern "C" ARM int func_020be924(void* arg0, int arg1, int arg2, int arg3,
     void* var2;
     int var3;
 
-    var0 = func_020bc454((Struct_020bc454*)arg0, arg1, arg3);
+    var0 = AllocateGroupSoundSlot_020bc454((Struct_020bc454*)arg0, arg1, arg3);
     if (var0 == NULL)
         return 0;
 
@@ -59,7 +59,7 @@ extern "C" ARM int func_020be924(void* arg0, int arg1, int arg2, int arg3,
     func_020bc4f8((Struct_020bc4f8_3*)var0, (int)((unsigned char*)arg5 + arg5->unknown_18_),
                                     arg4->unknown_0_, (int)var2);
 
-    func_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.unknown_2_);
+    SetSoundHandleVolume_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.unknown_2_);
     func_020bc1ac((Struct_020bc1ac*)arg0, arg4->unknown_4_.unknown_3_);
     func_020bc210((Struct_02061c04_19*)arg0, arg6, arg7);
     return 1;

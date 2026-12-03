@@ -18,14 +18,14 @@ struct Struct_0210f824_2 {
 };
 
 extern SignedAllocatorList gActiveSoundList_0210f3d8;
-extern SignedAllocatorList data_0210f3cc;
+extern SignedAllocatorList gFreeSoundList_0210f3cc;
 extern Struct_0210f3e4_2 data_0210f3e4[16];
 extern Struct_0210f824_2 data_0210f824[32];
 
 // USA: func_020bc23c
 extern "C" ARM void func_020bc23c(void) {
     gActiveSoundList_0210f3d8.Initialize(0x14);
-    data_0210f3cc.Initialize(0x14);
+    gFreeSoundList_0210f3cc.Initialize(0x14);
 
     {
         int var0 = 0;
@@ -33,7 +33,7 @@ extern "C" ARM void func_020bc23c(void) {
         do {
             var1->unknown_2c_ = 0;
             var1->unknown_3c_ = var0;
-            data_0210f3cc.InsertAtEnd((SignedAllocatorHeader*)var1);
+            gFreeSoundList_0210f3cc.InsertAtEnd((SignedAllocatorHeader*)var1);
             var1++;
             var0++;
         } while (var0 < 0x10);

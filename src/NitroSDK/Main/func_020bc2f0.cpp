@@ -3,10 +3,10 @@
 
 struct Struct_020bc180_2
 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int startVolume_0_;
+    int targetVolume_4_;
+    int elapsed_8_;
+    int duration_c_;
 };
 
 struct Struct_020bc2f0;
@@ -56,12 +56,12 @@ struct Struct_020bc2f0_4
 
 extern "C" unsigned long func_020d29f4();
 extern "C" int func_020d2718(unsigned int arg0);
-extern "C" void func_020bc79c(Struct_020bc2f0_4* arg0);
-extern "C" void func_020c0260(Struct_020bc180_2* arg0);
-extern "C" int func_020c022c(Struct_020bc180_2* arg0);
+extern "C" void ReleaseSoundSlot_020bc79c(Struct_020bc2f0_4* slot);
+extern "C" void AdvanceVolumeFade_020c0260(Struct_020bc180_2* fade);
+extern "C" int GetVolumeFadeValue_020c022c(Struct_020bc180_2* fade);
 extern "C" void func_020d1e70(int arg0, int arg1);
-extern "C" int func_020c0278(Struct_020bc2f0* arg0);
-extern "C" void func_020bc6fc(Struct_020bc2f0_2* arg0);
+extern "C" int IsVolumeFadeFinished_020c0278(Struct_020bc2f0* fade);
+extern "C" void StopSoundSlotNow_020bc6fc(Struct_020bc2f0_2* slot);
 extern "C" void func_020d1e30(int arg0);
 
 extern "C" SignedAllocatorList gActiveSoundList_0210f3d8;
@@ -105,16 +105,16 @@ extern "C" ARM void func_020bc2f0()
         {
             if ((var2 & (1 << var0->unknown_3c_)) == 0)
             {
-                func_020bc79c(var0);
+                ReleaseSoundSlot_020bc79c(var0);
                 continue;
             }
         }
 
-        func_020c0260(&var0->unknown_1c_);
+        AdvanceVolumeFade_020c0260(&var0->unknown_1c_);
 
         var3 = inline_020bc2f0(var0->unknown_40_) + inline_020bc2f0(var0->unknown_41_)
             + inline_020bc2f0(var0->unknown_4_->unknown_20_)
-            + inline_020bc2f0(func_020c022c(&var0->unknown_1c_) >> 8);
+            + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->unknown_1c_) >> 8);
 
         if (var3 < -32768)
             var3 = -32768;
@@ -129,8 +129,8 @@ extern "C" ARM void func_020bc2f0()
 
         if (var0->unknown_2c_ == 2)
         {
-            if (func_020c0278((Struct_020bc2f0*)&var0->unknown_1c_))
-                func_020bc6fc((Struct_020bc2f0_2*)var0);
+            if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&var0->unknown_1c_))
+                StopSoundSlotNow_020bc6fc((Struct_020bc2f0_2*)var0);
         }
 
         if (var0->unknown_2f_)

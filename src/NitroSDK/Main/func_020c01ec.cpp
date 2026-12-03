@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_020beed8 { int unknown_0_; int unknown_4_; int unknown_8_; int unknown_c_; };
+struct Struct_020beed8 { int startVolume_0_; int targetVolume_4_; int elapsed_8_; int duration_c_; };
 
-// USA: func_020c01ec
-extern "C" ARM void func_020c01ec(struct Struct_020beed8 *arg0) {
-    arg0->unknown_0_ = arg0->unknown_4_ = 0;
-    arg0->unknown_8_ = arg0->unknown_c_ = 0;
+// USA: ResetVolumeFade_020c01ec
+extern "C" ARM void ResetVolumeFade_020c01ec(struct Struct_020beed8 *fade) {
+    fade->startVolume_0_ = fade->targetVolume_4_ = 0;
+    fade->elapsed_8_ = fade->duration_c_ = 0;
 }

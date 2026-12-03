@@ -2,11 +2,11 @@
 
 struct Struct_020bc2f0 {
     char unknown_0_[8];
-    int unknown_8_;
-    int unknown_c_;
+    int elapsed_8_;
+    int duration_c_;
 };
 
-// USA: func_020c0278
-extern "C" ARM int func_020c0278(struct Struct_020bc2f0* arg0) {
-    return arg0->unknown_8_ >= arg0->unknown_c_;
+// USA: IsVolumeFadeFinished_020c0278
+extern "C" ARM int IsVolumeFadeFinished_020c0278(struct Struct_020bc2f0* fade) {
+    return fade->elapsed_8_ >= fade->duration_c_;
 }

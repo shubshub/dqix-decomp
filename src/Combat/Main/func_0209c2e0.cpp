@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_0209c2e0_2;
-extern "C" void func_020bc180(Struct_0209c2e0_2*, int, int);
-extern "C" void func_020bbf34(int, int);
+extern "C" void FadeSoundHandleVolume_020bc180(Struct_0209c2e0_2*, int, int);
+extern "C" void SetSoundGroupVolume_020bbf34(int, int);
 
 extern float data_020e8ec4[];
 
@@ -25,10 +25,10 @@ extern "C" ARM void SetMusicVolume_0209c2e0(Struct_0209c2e0* manager, int volume
     if (manager->isVolumeHalved_c8_1_) {
         trackVolume = trackVolume / 2;
     }
-    func_020bc180((Struct_0209c2e0_2*)((char*)manager + 0xbc), trackVolume, fadeDuration);
-    func_020bc180((Struct_0209c2e0_2*)((char*)manager + 0xc0), trackVolume, fadeDuration);
+    FadeSoundHandleVolume_020bc180((Struct_0209c2e0_2*)((char*)manager + 0xbc), trackVolume, fadeDuration);
+    FadeSoundHandleVolume_020bc180((Struct_0209c2e0_2*)((char*)manager + 0xc0), trackVolume, fadeDuration);
     int groupVolume = (int)((float)manager->volume_cd_ * data_020e8ec4[manager->volumeLevel_cc_ - 1]);
-    func_020bbf34(5, groupVolume);
-    func_020bbf34(7, groupVolume);
-    func_020bbf34(6, groupVolume);
+    SetSoundGroupVolume_020bbf34(5, groupVolume);
+    SetSoundGroupVolume_020bbf34(7, groupVolume);
+    SetSoundGroupVolume_020bbf34(6, groupVolume);
 }

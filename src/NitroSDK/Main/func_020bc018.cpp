@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" void* func_020bc548(void* arg0);
+extern "C" void* StopSoundSlot_020bc548(void* slot);
 
-// USA: func_020bc018
-extern "C" ARM void* func_020bc018(void* arg0, int) {
-    return func_020bc548(*(void**)arg0);
+// USA: StopSoundHandle_020bc018
+extern "C" ARM void* StopSoundHandle_020bc018(void* handle, int) {
+    return StopSoundSlot_020bc548(*(void**)handle);
 }
