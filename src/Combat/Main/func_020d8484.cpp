@@ -13,7 +13,7 @@ struct Struct_020d8484 {
     signed char unknown_3_;
 };
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     short unknown_4_;
     short unknown_6_;
 };

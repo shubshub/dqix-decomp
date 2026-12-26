@@ -12,8 +12,8 @@ struct Struct_ov023_021e67f4_3 {
 
 struct Struct_ov023_021e67f4_2 {
     char unknown_0_[4];
-    short unknown_4_;
-    short unknown_6_;
+    short drawX_4_;
+    short drawY_6_;
     char unknown_8_[0x15 - 8];
     unsigned char unknown_15_;
 };
@@ -72,8 +72,8 @@ extern "C" ARM void func_ov023_021e67f4(Struct_ov023_021e67f4* arg0)
     var3 = ((Struct_ov023_021e67f4_2*)((OBJSpriteSet::List*)((SpriteAnimationList_0205a254*)arg0->unknown_1360_))->GetSprite(0));
     if (var3 != NULL)
     {
-        var3->unknown_4_ = var1 - 8;
-        var3->unknown_6_ = var2 - 2;
+        var3->drawX_4_ = var1 - 8;
+        var3->drawY_6_ = var2 - 2;
     }
     ((OBJSpriteSet*)(arg0->unknown_135c_))->DrawAll();
 }

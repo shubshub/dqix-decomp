@@ -12,7 +12,7 @@ extern "C" ARM void ResetPacketNodeList_0205e16c(struct Struct_0202c7bc_2* list)
 
 struct Struct_0205e18c_2 {
     char unknown_0_[0x18];
-    struct Struct_0205e18c_2* unknown_18_;
+    struct Struct_0205e18c_2* pNext_18_;
 };
 struct Struct_0205e18c {
     struct Struct_0205e18c_2* pHead_0_;

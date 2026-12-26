@@ -15,11 +15,11 @@ struct Struct_ov017_021c6534 {
 };
 
 struct Struct_ov017_021c6534_2 {
-    unsigned short unknown_0_;
+    unsigned short fieldMonsterId_0_;
     unsigned short unknown_2_[3];
     unsigned char unknown_8_[3];
     Struct_ov017_021c6534 unknown_b_[3];
-    unsigned char unknown_e_;
+    unsigned char monsterKindCount_e_;
 };
 
 struct Struct_ov017_021c6534_3 {
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
 
     if (var1->unknown_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
     Struct_ov017_021c6534_2* var3 = &arg1->unknown_4_;
-    if (var1->unknown_8_ != var3->unknown_0_) return;
+    if (var1->unknown_8_ != var3->fieldMonsterId_0_) return;
 
     Struct_ov017_021c6534_6* var4 = (Struct_ov017_021c6534_6*)((char*)var2 + 0x1b0 + 0x8000);
     unsigned char var5[3];
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
         }
     }
     var4->unknown_1_4_ = var7;
-    var4->unknown_1_6_ = var3->unknown_e_;
+    var4->unknown_1_6_ = var3->monsterKindCount_e_;
     var4->unknown_0_ = var8;
     var4->unknown_1_0_ = var9;
 }

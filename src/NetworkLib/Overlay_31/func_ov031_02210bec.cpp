@@ -5,9 +5,9 @@
 #endif
 
 struct Struct_ov031_02210bec_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int messageSize_0_;
+    unsigned int signature_4_;
+    unsigned int messageType_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -52,9 +52,9 @@ extern "C" ARM void func_ov031_02210bec(void) {
     var0 = func_020d2ff0(data_ov031_0224e588->unknown_89_);
     var1 = var0 + 0x19;
     VectorizedMemset(var2, 0, sizeof(var2));
-    var3->unknown_0_ = var1;
-    var3->unknown_4_ = 0x44535359;
-    var3->unknown_8_ = 0xd3;
+    var3->messageSize_0_ = var1;
+    var3->signature_4_ = 0x44535359;
+    var3->messageType_8_ = 0xd3;
     var3->unknown_c_ = 0;
     var3->unknown_10_ = data_ov031_0224e588->unknown_28_;
     var3->unknown_14_ = data_ov031_0224e588->unknown_2c_;
@@ -64,11 +64,11 @@ extern "C" ARM void func_ov031_02210bec(void) {
         return;
     }
     var4 = ReceiveDataTransferMessage_ov031_022104e4(var2);
-    if (var4 < 0xc || var4 != var3->unknown_0_) {
+    if (var4 < 0xc || var4 != var3->messageSize_0_) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    switch (var3->unknown_8_) {
+    switch (var3->messageType_8_) {
     case 0xca:
         switch (var3->unknown_c_) {
         case 0x15:

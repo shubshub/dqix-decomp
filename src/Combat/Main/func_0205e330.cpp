@@ -30,7 +30,7 @@ extern "C" struct Struct_0205e1e4_2* PopPacketNode_0205e1e4(struct Struct_0205e1
 
 struct Struct_0205e18c_2 {
     char unknown_0_[0x18];
-    struct Struct_0205e18c_2* unknown_18_;
+    struct Struct_0205e18c_2* pNext_18_;
 };
 struct Struct_0205e18c {
     struct Struct_0205e18c_2* pHead_0_;

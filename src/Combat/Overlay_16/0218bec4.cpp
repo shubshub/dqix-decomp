@@ -19,15 +19,15 @@ struct Struct_ov016_0219d0c0 {
     int unknown_10_;
     volatile int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
-    unsigned int unknown_20_;
+    int frameIndex_1c_;
+    unsigned int framesSinceSkipCount_20_;
     unsigned int unknown_24_;
     int unknown_28_;
     short* unknown_2c_;
     short* unknown_30_;
     Struct_0200f374_2* unknown_34_;
     int unknown_38_;
-    int unknown_3c_;
+    int frameTickCount_3c_;
     unsigned long long unknown_40_;
     volatile long long unknown_48_;
     long long unknown_50_;
@@ -85,12 +85,12 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
     int var2;
     while (data_ov016_0219d0c0.unknown_14_ == 0) {
     }
-    while (data_ov016_0219d0c0.unknown_3c_ <= (var2 = data_ov016_0219d0c0.unknown_1c_)) {
+    while (data_ov016_0219d0c0.frameTickCount_3c_ <= (var2 = data_ov016_0219d0c0.frameIndex_1c_)) {
         SleepCurrentContext(1);
     }
     data_ov016_0219d0c0.unknown_4_ = 0;
-    if (data_ov016_0219d0c0.unknown_20_ < 2 ||
-        data_ov016_0219d0c0.unknown_3c_ - var2 <= 1) {
+    if (data_ov016_0219d0c0.framesSinceSkipCount_20_ < 2 ||
+        data_ov016_0219d0c0.frameTickCount_3c_ - var2 <= 1) {
         Struct_020e58dc_2* var3 = FindMovieSubtitle_020e58dc((Struct_020e58dc*)arg1, var2);
         func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
@@ -102,9 +102,9 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
         data_ov016_0219d0c0.unknown_14_ = 0;
     } else {
         SkipMovieFrame_ov016_0218e72c(arg0);
-        data_ov016_0219d0c0.unknown_20_ = 0;
+        data_ov016_0219d0c0.framesSinceSkipCount_20_ = 0;
     }
-    data_ov016_0219d0c0.unknown_1c_++;
-    data_ov016_0219d0c0.unknown_20_++;
+    data_ov016_0219d0c0.frameIndex_1c_++;
+    data_ov016_0219d0c0.framesSinceSkipCount_20_++;
 #endif
 }

@@ -24,7 +24,7 @@ extern struct Struct_ov023_021fda60 data_ov023_021fda60;
 
 extern unsigned char data_ov023_021ffa0c;
 
-struct Struct_ov023_021fda88 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_ov023_021fda88 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_ov023_021fda88 gItemInfoPanelStateMethods_ov023_021fda88[];
 
 // USA: UpdateItemInfoPanel_ov023_021dc488
@@ -41,14 +41,14 @@ extern "C" ARM int UpdateItemInfoPanel_ov023_021dc488(void* panel) {
  + 0x776
 #endif
 );
-    if (gItemInfoPanelStateMethods_ov023_021fda88[state].unknown_0_ == 0) return 1;
+    if (gItemInfoPanelStateMethods_ov023_021fda88[state].handlerAddress_0_ == 0) return 1;
     struct Struct_ov023_021fda88* stateMethod = &gItemInfoPanelStateMethods_ov023_021fda88[state];
-    void* adjustedThis = (char*)panel + ((int)stateMethod->unknown_4_ >> 1);
+    void* adjustedThis = (char*)panel + ((int)stateMethod->thisAdjustment_4_ >> 1);
     void* stateFunction;
-    if (stateMethod->unknown_4_ & 1) {
-        stateFunction = *(void**)((char*)*(void**)adjustedThis + stateMethod->unknown_0_);
+    if (stateMethod->thisAdjustment_4_ & 1) {
+        stateFunction = *(void**)((char*)*(void**)adjustedThis + stateMethod->handlerAddress_0_);
     } else {
-        stateFunction = (void*)stateMethod->unknown_0_;
+        stateFunction = (void*)stateMethod->handlerAddress_0_;
     }
     ((void(*)(void*))stateFunction)(adjustedThis);
     return 0;

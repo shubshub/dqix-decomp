@@ -41,13 +41,13 @@ struct Struct_ov000_0217df08_8 {
 struct Struct_ov000_0217df08_9 {
     char unknown_0_[0xb8];
     char unknown_b8_[0x90c - 0xb8];
-    int unknown_90c_;
+    int loadTaskId_90c_;
     char unknown_910_[0x950 - 0x910];
     int unknown_950_;
     unsigned char unknown_954_;
     unsigned char unknown_955_;
     char unknown_956_[0x1d3c - 0x956];
-    int unknown_1d3c_[8];
+    int enemyCombatantIndices_1d3c_[8];
     char unknown_1d5c_[0x1d60 - 0x1d5c];
     signed char unknown_1d60_[8];
     signed char unknown_1d68_;
@@ -253,17 +253,17 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
     BackgroundLoader* var24 = BackgroundLoader::GetInstance();
 
     if (arg0->unknown_1d70_ == 0) {
-        if (arg0->unknown_90c_ >= 0) {
-            var24->RemoveTask(arg0->unknown_90c_);
-            arg0->unknown_90c_ = -1;
+        if (arg0->loadTaskId_90c_ >= 0) {
+            var24->RemoveTask(arg0->loadTaskId_90c_);
+            arg0->loadTaskId_90c_ = -1;
         }
-        arg0->unknown_90c_ = var24->QueueLoadFileInGP2(gEnemyStatusMessagePath_ov000_02184070, gEnemyStatusMessageFileName_ov000_0218408a, 0);
+        arg0->loadTaskId_90c_ = var24->QueueLoadFileInGP2(gEnemyStatusMessagePath_ov000_02184070, gEnemyStatusMessageFileName_ov000_0218408a, 0);
         arg0->unknown_1d70_++;
     } else if (arg0->unknown_1d70_ == 1) {
-        if (var24->GetTaskStatus(arg0->unknown_90c_) != 0) {
+        if (var24->GetTaskStatus(arg0->loadTaskId_90c_) != 0) {
             void* var25;
             unsigned int var26;
-            var24->GetLoadedFileByID(arg0->unknown_90c_, &var25, &var26);
+            var24->GetLoadedFileByID(arg0->loadTaskId_90c_, &var25, &var26);
             if (var25 != 0) {
                 signed char var27 = 0;
                 signed char var28 = 0;
@@ -295,7 +295,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 int var41;
                 Struct_ov000_0217df08_2* var42;
                 for (var38 = 0; var38 < arg2; var38++) {
-                    Struct_ov000_0217df08_6* var43 = GetEnemyByIndex_0200fea4(var22, arg0->unknown_1d3c_[var38]);
+                    Struct_ov000_0217df08_6* var43 = GetEnemyByIndex_0200fea4(var22, arg0->enemyCombatantIndices_1d3c_[var38]);
                     if (var43 != 0) {
                         var42 = var43->pMonsterData_144_;
                         if (var42 == 0) {
@@ -310,10 +310,10 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 }
                 var40 = 0;
                 for (var39 = 0; var39 < arg2; var39++) {
-                    Struct_ov000_0217df08_6* var44 = GetEnemyByIndex_0200fea4(var22, arg0->unknown_1d3c_[var39]);
+                    Struct_ov000_0217df08_6* var44 = GetEnemyByIndex_0200fea4(var22, arg0->enemyCombatantIndices_1d3c_[var39]);
                     if (var44 != 0) {
                         int var45 = -1;
-                        var41 = func_ov000_0217ff34(arg0, arg0->unknown_1d3c_[var39], &var45);
+                        var41 = func_ov000_0217ff34(arg0, arg0->enemyCombatantIndices_1d3c_[var39], &var45);
                         if (var41 >= 0) {
                             ClearMessageParams_02046380(var23);
                             InitEnemyNoun_020e4ce8(&var32, var44, 1);
@@ -369,8 +369,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 var23->unknown_998_ = 1;
                 var23->unknown_30_ = -1;
             }
-            var24->RemoveTask(arg0->unknown_90c_);
-            arg0->unknown_90c_ = -1;
+            var24->RemoveTask(arg0->loadTaskId_90c_);
+            arg0->loadTaskId_90c_ = -1;
             arg0->unknown_1d70_++;
         }
     } else if (arg0->unknown_1d70_ == 2) {

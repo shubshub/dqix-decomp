@@ -14,9 +14,9 @@ enum { Enum_02043040_0 = 0 };
 // USA: func_02043040
 extern "C" ARM void func_02043040(MessageWindow_02021b84* arg0) {
     memset(arg0->unknown_2cc_, 0, sizeof(arg0->unknown_2cc_));
-    arg0->unknown_9b4_ = Enum_02043040_0;
+    arg0->usedGlyphSlotCount_9b4_ = Enum_02043040_0;
     for (int var0 = Enum_02043040_0; var0 < 0x80; ++var0) {
-        func_020416c0(&arg0->unknown_9b8_[var0]);
+        func_020416c0(&arg0->glyphSlots_9b8_[var0]);
         arg0->unknown_17b8_[var0] = 0;
     }
     arg0->scrollOffset_1868_ = 0;

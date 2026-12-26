@@ -886,7 +886,7 @@ struct Struct_ov031_02201550 {
     unsigned int unknown_24_;
     unsigned int unknown_28_;
     unsigned char unknown_2c_[0x10];
-    unsigned int unknown_3c_;
+    unsigned int receiveBufferSize_3c_;
     unsigned char unknown_40_[4];
     unsigned int unknown_44_;
     unsigned char unknown_48_[4];
@@ -933,7 +933,7 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
     *(unsigned short*)(var0 + 0xa) = SwapBytes16_02201550(var4);
     var0[0xc] = (var1 >> 2) << 4;
     var0[0xd] = arg3;
-    unsigned short var5 = (unsigned short)(arg2->unknown_3c_ - arg2->unknown_44_);
+    unsigned short var5 = (unsigned short)(arg2->receiveBufferSize_3c_ - arg2->unknown_44_);
     *(unsigned short*)(var0 + 0xe) = SwapBytes16_02201550(var5);
     *(unsigned short*)(var0 + 0x10) = 0;
     *(unsigned short*)(var0 + 0x12) = 0;
@@ -1133,7 +1133,7 @@ struct Struct_ov031_02201c84 {
 	unsigned char unknown_4_[0x8 - 4];
 	unsigned char unknown_8_;
 	unsigned char unknown_9_;
-	unsigned short unknown_a_;
+	unsigned short localPort_a_;
 	unsigned char unknown_c_[0x18 - 0xc];
 	unsigned short unknown_18_;
 	unsigned char unknown_1a_[0x1c - 0x1a];
@@ -1163,7 +1163,7 @@ extern "C" ARM void* func_ov031_02201c84(Struct_ov031_02201c84_3* arg0, Struct_o
 			if (var0->unknown_8_ == 1) {
 				unsigned short var2 = arg1->unknown_2_;
 				unsigned short var3 = (unsigned short)((var2 >> 8) | (var2 << 8));
-				if (var0->unknown_a_ == var3) {
+				if (var0->localPort_a_ == var3) {
 					if (var0->unknown_18_ != 0) {
 						unsigned short var4 = arg1->unknown_0_;
 						unsigned short var5 = (unsigned short)((var4 >> 8) | (var4 << 8));
@@ -1418,15 +1418,15 @@ extern "C" ARM void func_ov031_0220225c(Struct_ov031_0220225c* arg0, void* arg1,
 }
 
 struct Struct_ov031_02202334 {
-    ProcessorContext* unknown_0_;
+    ProcessorContext* pContext_0_;
     int unknown_4_;
     unsigned char unknown_8_;
     char unknown_9_[0x1b];
-    unsigned int unknown_24_;
+    unsigned int receiveSequence_24_;
     char unknown_28_[4];
-    unsigned short unknown_2c_;
+    unsigned short remoteWindow_2c_;
     char unknown_2e_[2];
-    unsigned int unknown_30_;
+    unsigned int acknowledgedSequence_30_;
 };
 struct Struct_ov031_02202334_2 { unsigned short unknown_0_[2]; unsigned short dataPositionHigh_4_; unsigned short dataPositionLow_6_; unsigned short acknowledgedPositionHigh_8_; unsigned short acknowledgedPositionLow_a_; unsigned short unknown_c_; unsigned short unknown_e_; };
 
@@ -1440,15 +1440,15 @@ extern "C" ARM void func_ov031_02202334(void* arg0, Struct_ov031_02202334_2* arg
         return;
     }
     CycleCurrentPriorityContexts();
-    var0->unknown_24_ = (((unsigned int)Swap16_02202334(arg1->dataPositionHigh_4_) << 16) | Swap16_02202334(arg1->dataPositionLow_6_)) + 1;
-    var0->unknown_30_ = ((unsigned int)Swap16_02202334(arg1->acknowledgedPositionHigh_8_) << 16) | Swap16_02202334(arg1->acknowledgedPositionLow_a_);
-    var0->unknown_2c_ = Swap16_02202334(arg1->unknown_e_);
+    var0->receiveSequence_24_ = (((unsigned int)Swap16_02202334(arg1->dataPositionHigh_4_) << 16) | Swap16_02202334(arg1->dataPositionLow_6_)) + 1;
+    var0->acknowledgedSequence_30_ = ((unsigned int)Swap16_02202334(arg1->acknowledgedPositionHigh_8_) << 16) | Swap16_02202334(arg1->acknowledgedPositionLow_a_);
+    var0->remoteWindow_2c_ = Swap16_02202334(arg1->unknown_e_);
     ReadTCPSegmentSizeLimit_ov031_02201e70(arg1, var0);
     SendAcknowledgement_ov031_02201f84((int)var0, 0);
     var0->unknown_8_ = 4;
     if (var0->unknown_4_ == 1) {
         var0->unknown_4_ = 0;
-        MarkContextReadyAndSwitch(var0->unknown_0_);
+        MarkContextReadyAndSwitch(var0->pContext_0_);
     }
 }
 

@@ -28,8 +28,8 @@ struct KeyMenuCursor_0205bf3c : MenuCursor_0205c4a8 {
     unsigned char hasColumnWrap_3c_;
     unsigned char hasRowWrap_3d_;
 };
-struct Struct_020e7dc4 { int unknown_0_[4]; };
-struct Struct_020e7db8 { unsigned short unknown_0_[5]; };
+struct Struct_020e7dc4 { int steps_0_[4]; };
+struct Struct_020e7db8 { unsigned short keys_0_[5]; };
 struct Struct_020e7db0 { unsigned char unknown_0_[4]; };
 extern "C" void ResetKeyMenuCursorInput_0205bf3c(KeyMenuCursor_0205bf3c*);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
@@ -48,8 +48,8 @@ extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, 
     unsigned char repeatInterval = cursor->repeatInterval_3a_;
     Struct_020e7db8 directionKeys = data_020e7db8;
     int i = 0;
-    while (directionKeys.unknown_0_[i] != 0xffff && cursor->heldKey_34_ == 0) {
-        unsigned short key = directionKeys.unknown_0_[i];
+    while (directionKeys.keys_0_[i] != 0xffff && cursor->heldKey_34_ == 0) {
+        unsigned short key = directionKeys.keys_0_[i];
         if (g_keyManager.TestKeysPressed(key)) {
             if (cursor->isVerticalKeyHeld_36_ | cursor->isHorizontalKeyHeld_37_) {
                 ResetKeyMenuCursorInput_0205bf3c(cursor);
@@ -60,7 +60,7 @@ extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, 
             Struct_020e7db0 isHorizontalKey = gKeyMenuHorizontalKeyFlags_020e7db4;
             cursor->heldKey_34_ = key;
             cursor->repeatTimer_38_ = repeatDelay;
-            cursor->step_30_ = steps.unknown_0_[i];
+            cursor->step_30_ = steps.steps_0_[i];
             cursor->isVerticalKeyHeld_36_ = isVerticalKey.unknown_0_[i];
             cursor->isHorizontalKeyHeld_37_ = isHorizontalKey.unknown_0_[i];
             if (cursor->heldKey_34_ == 0x40 || cursor->heldKey_34_ == 0x80) {

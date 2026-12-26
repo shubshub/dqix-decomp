@@ -23,7 +23,7 @@ struct Struct_ov024_021e0d00_2 {
 };
 
 struct Struct_ov024_021e0d00_3 {
-	GameObject unknown_0_;
+	GameObject gameObject_0_;
 	char unknown_13c_[0x188 - 0x13c];
 	unsigned short unknown_188_;
 	unsigned short unknown_18a_;
@@ -59,8 +59,8 @@ extern "C" ARM void* func_ov024_021e0d00(struct Struct_ov024_021e0d00* arg0, int
 		AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, (unsigned short)arg3->unknown_24_0_);
 		return var2;
 	}
-	var0->unknown_0_.currentStats_->primaryStats.currHP = 0;
-	func_02088f68((struct Struct_02088f68*)var0->unknown_0_.currentStats_);
+	var0->gameObject_0_.currentStats_->primaryStats.currHP = 0;
+	func_02088f68((struct Struct_02088f68*)var0->gameObject_0_.currentStats_);
 	void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 	if (!var3) return 0;
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var3, var0, 0, 0, 0, 0);

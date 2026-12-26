@@ -8,7 +8,7 @@ struct Struct_ov024_021ea584_3 {
     unsigned char unknown_8e54_[4];
     int unknown_8e58_;
     unsigned char unknown_8e5c_[0x26];
-    signed char unknown_8e82_;
+    signed char chainSide_8e82_;
     signed char unknown_8e83_;
 };
 struct Struct_ov024_021ea584 {
@@ -59,13 +59,13 @@ extern "C" ARM void func_ov024_021ea584(Struct_ov024_021ea584* arg0, int arg1, i
     }
     if (arg3->unknown_2f_3_) {
         if (inline_ov000_02169850(arg1)) {
-            if (arg0->pBattle_10_->unknown_8e82_ != 1) arg0->pBattle_10_->unknown_8e83_ = 0;
+            if (arg0->pBattle_10_->chainSide_8e82_ != 1) arg0->pBattle_10_->unknown_8e83_ = 0;
             else if (arg0->pBattle_10_->unknown_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
-            arg0->pBattle_10_->unknown_8e82_ = 1;
+            arg0->pBattle_10_->chainSide_8e82_ = 1;
         } else {
-            if (arg0->pBattle_10_->unknown_8e82_ != 2) arg0->pBattle_10_->unknown_8e83_ = 0;
+            if (arg0->pBattle_10_->chainSide_8e82_ != 2) arg0->pBattle_10_->unknown_8e83_ = 0;
             else if (arg0->pBattle_10_->unknown_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
-            arg0->pBattle_10_->unknown_8e82_ = 2;
+            arg0->pBattle_10_->chainSide_8e82_ = 2;
         }
         if (arg3->unknown_4_0_ != arg0->pBattle_10_->unknown_8e52_) arg0->pBattle_10_->unknown_8e83_ = 0;
         arg0->pBattle_10_->unknown_8e52_ = arg3->unknown_4_0_;

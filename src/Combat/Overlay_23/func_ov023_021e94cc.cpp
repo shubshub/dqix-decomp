@@ -10,8 +10,8 @@ extern "C" ARM void SetScriptRefInt_ov017_021d6134(ScriptValue_ov001_0216089c* v
 extern "C" GameObject* GetScriptPartyMember_ov023_021e8f28(int memberRef);
 
 struct Struct_ov023_021e94cc {
-    ScriptValue_ov001_0215f344 unknown_0_; // offset 0
-    ScriptValue_ov001_0215f344 unknown_8_;  // offset 8
+    ScriptValue_ov001_0215f344 memberRef_0_; // offset 0
+    ScriptValue_ov001_0215f344 statIndex_8_;  // offset 8
     ScriptValue_ov001_0216089c unknown_10_;             // offset 0x10
 };
 
@@ -32,12 +32,12 @@ extern "C" ARM int func_ov023_021e94cc(Struct_ov023_021e94cc* arg0) {
  enum { Enum_ov023_021e94cc_336=0x150 };
 #endif
     GameState::GetInstance();
-    int var0 = GetScriptValueAsInt_ov017_021d60f4(&arg0->unknown_0_);
+    int var0 = GetScriptValueAsInt_ov017_021d60f4(&arg0->memberRef_0_);
     GameObject* var1 = GetScriptPartyMember_ov023_021e8f28(var0);
     if (var1 == 0) {
         return 0;
     }
-    int var2 = GetScriptValueAsInt_ov017_021d60f4(&arg0->unknown_8_);
+    int var2 = GetScriptValueAsInt_ov017_021d60f4(&arg0->statIndex_8_);
     switch (var2) {
     case 0: {
         unsigned short var3 = (*(struct Struct_ov023_021e94cc_3**)((char*)var1 + Enum_ov023_021e94cc_336))->unknown_0_.unknown_0_0_;

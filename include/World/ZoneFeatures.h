@@ -196,9 +196,9 @@ public:
     int bmdjPlacementCount_4_;
     int bmdjPlacementCapacity_8_;
 
-    Struct_0201c96c* unknown_c_;
+    Struct_0201c96c* pBoxes_c_;
     int unknown_10_;
-    int unknown_14_;
+    int boxCapacity_14_;
 
     Struct_0201cb60_3* pExits_18_;
     int exitCount_1c_;
@@ -208,9 +208,9 @@ public:
     int featureCount_28_;
     int featureCapacity_2c_;
 
-    TileFeaturePlacementData* unknown_30_;
+    TileFeaturePlacementData* pTileFeaturePlacements_30_;
     int unknown_34_;
-    int unknown_38_;
+    int tileFeaturePlacementCapacity_38_;
 
     Struct_02018300* pFirstFeatureByType_3c_[13];
 
@@ -221,8 +221,8 @@ public:
     uint16_t clearColor_7e_;
 
     unsigned short unknown_80_;
-    unsigned short unknown_82_;
-    Struct_0201dfcc* unknown_84_;
+    unsigned short facingBoxCapacity_82_;
+    Struct_0201dfcc* pFacingBoxes_84_;
 
     void AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocator* allocator);
     void func_0201e288(int arg0, SafeAllocator* arg1);

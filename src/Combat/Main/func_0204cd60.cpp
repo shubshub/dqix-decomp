@@ -37,8 +37,8 @@ struct Struct_0204cd60 {
 
 struct Struct_0204cd60_2 {
     int unknown_0_;
-    char unknown_4_;
-    signed char unknown_5_0_ : 6;
+    char width_4_;
+    signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];
 };
@@ -416,8 +416,8 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             var4 += GetFontKerning_020425e4(var11, var12, arg3);
             func_0204df9c(arg0, var10, var4, var5, var38, arg3);
             var11 = var12;
-            var50 = (unsigned char)(var10->unknown_4_ + 1);
-            var52 += var10->unknown_5_0_;
+            var50 = (unsigned char)(var10->width_4_ + 1);
+            var52 += var10->codeLength_5_0_;
         } else {
             if (var51 != ' ') {
                 func_0204df9c(arg0, GetFontGlyph_020425b4(0, arg3), var4, var5, var38, arg3);

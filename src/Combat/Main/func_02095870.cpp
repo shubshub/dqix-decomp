@@ -13,7 +13,7 @@ struct Struct_02109404_7 {
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     char unknown_3_[3];
-    unsigned short unknown_6_;
+    unsigned short entryCount_6_;
 };
 extern struct Struct_02109404_7 data_02109404;
 extern short data_020f13d8;
@@ -23,7 +23,7 @@ extern char gQuestScriptOpcodes_020f13fc[];
 extern "C" ARM int func_02095870(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, unsigned char* arg4) {
     char var0[0x430];
 
-    data_02109404.unknown_6_ = 0;
+    data_02109404.entryCount_6_ = 0;
     data_02109404.unknown_1_ = 0;
     data_02109404.unknown_2_ = 0;
     data_020f13d8 = (short)arg3;

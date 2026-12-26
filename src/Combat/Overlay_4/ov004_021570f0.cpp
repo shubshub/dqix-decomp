@@ -1984,7 +1984,7 @@ struct Struct_ov004_02159a2c { char unknown_0_[0x32]; short unknown_32_[4]; shor
 
 struct Struct_ov004_0216fb50 { int unknown_0_[4]; };
 extern Struct_ov004_0216fb50 data_ov004_0216fb50;
-struct Struct_ov004_02159a2c_2 { char unknown_0_[8]; unsigned int unknown_8_0_ : 4; };
+struct Struct_ov004_02159a2c_2 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 extern "C" int GetEquipRestrictions_020dd4c4(int, struct ItemData_020dd4c4_3*);
 extern "C" int func_ov004_02159bcc(void* arg0);
 
@@ -2001,7 +2001,7 @@ extern "C" ARM int func_ov004_02159a2c(void* arg0) {
     struct Struct_ov004_02159a2c_2* var4 = ((struct Struct_ov004_02159a2c_2*)FindItemData_020dedd0(var3, *(short*)var2));
     if (!var4) return 0;
 
-    int var5 = var4->unknown_8_0_ <= 7;
+    int var5 = var4->category_8_0_ <= 7;
     if (var5) {
         Struct_ov004_0216fb50 var6 = data_ov004_0216fb50;
         Struct_ov004_02159a2c* var7 = ((Struct_ov004_02159a2c*)data_ov004_021707e0);

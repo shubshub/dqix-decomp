@@ -61,7 +61,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
         for (unsigned char var7 = 0; var7 < var0->unknown_1772_; var7++) {
             var6 = var0->unknown_1752_[var7];
             if (!func_02069430(var0, var6)) {
-                Struct_0204166c* var8 = &var0->unknown_9b8_[var6];
+                Struct_0204166c* var8 = &var0->glyphSlots_9b8_[var6];
                 if (var8->bitmapIndex_8_ >= 0 &&
                     var8->unknown1_18_ != var1[var7]) {
                     var4 = 1;
@@ -96,7 +96,7 @@ extern char data_020f097c[];
 extern "C" void __clear(void*, int);
 struct Struct_0206ad74 {
     unsigned char unknown_0_[0x50];
-    char* unknown_50_;
+    char* pGlyphText_50_;
     unsigned char unknown_54_[0x74-0x54];
     int unknown_74_;
     int unknown_78_;
@@ -109,7 +109,7 @@ struct Struct_0206ad74 {
     short unknown_934_;
     short unknown_936_;
     unsigned char unknown_938_[0x1882-0x938];
-    unsigned short unknown_1882_[64];
+    unsigned short speakerNameGlyphCodes_1882_[64];
     char unknown_1902_[64];
     unsigned short unknown_1942_;
     short unknown_1944_;
@@ -137,7 +137,7 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     __clear(var5, sizeof(var5));
     unsigned char var6;
     char* var7;
-    char* var8 = arg0->unknown_50_;
+    char* var8 = arg0->pGlyphText_50_;
     char* var9 = strstr(var8, data_020f08dc);
     char* var10 = strstr(var8, data_020f0979);
     char* var11 = strstr(var8, data_020f097c);
@@ -189,8 +189,8 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     }
     if (!arg0->unknown_19c2_ && var1) var3 = strcmp(arg0->unknown_1902_, var5);
     if (var3) {
-        for (int var19 = 0; var19 < arg0->unknown_1942_; var19++) ReleaseMessageTextGlyph_0206b198((Struct_0204500c_4*)arg0, arg0->unknown_1882_[var19]);
-        memset(arg0->unknown_1882_, 0xff01, sizeof(arg0->unknown_1882_));
+        for (int var19 = 0; var19 < arg0->unknown_1942_; var19++) ReleaseMessageTextGlyph_0206b198((Struct_0204500c_4*)arg0, arg0->speakerNameGlyphCodes_1882_[var19]);
+        memset(arg0->speakerNameGlyphCodes_1882_, 0xff01, sizeof(arg0->speakerNameGlyphCodes_1882_));
         memset(arg0->unknown_1902_, 0, sizeof(arg0->unknown_1902_));
         memcpy(arg0->unknown_1902_, var5, var1);
         arg0->unknown_19c3_ = 0;

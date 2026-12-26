@@ -36,7 +36,7 @@ struct Struct_ov006_02156f04 {
 struct Struct_ov006_02156e54 {
     char unknown_0_[0x70];
     int loadTaskId_70_;
-    short unknown_74_;
+    short itemId_74_;
     short x_76_;
     short y_78_;
     unsigned char unknown_7a_;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov00
     arg0->unknown_12bb_ = 0;
     for (unsigned char var2 = 0; var2 < 4; var2++) {
         short var3 = arg1->itemId_70_;
-        var0->unknown_74_ = var3;
+        var0->itemId_74_ = var3;
         if (var3 > 0) {
             var0->unknown_7a_ = 1;
             int var4 = GetItemGraphicNumber_020de234(&arg1->unknown_0_, 0);

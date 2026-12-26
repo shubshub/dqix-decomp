@@ -129,7 +129,7 @@ struct CompanionCreationMenu_ov009_021842a0 {
     int unknown_d8c_;
     int loadTaskId_d90_;
     unsigned char loadState_d94_;
-    unsigned char unknown_d95_;
+    unsigned char isCompanion_d95_;
     unsigned char unknown_d96_[6];
     unsigned int flags_d9c_;
     signed char furthestSteps_da0_[2];

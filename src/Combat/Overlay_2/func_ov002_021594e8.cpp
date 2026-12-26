@@ -32,7 +32,7 @@ extern "C" int gSoundEffectManager_02108760;
 struct Struct_ov002_021594e8_3 {
     char *unknown_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 8;
+    unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
     unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
@@ -138,7 +138,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
         menu->unknown_1bbc_ = RG(0x17, 0x18);
     }
     if (isCastDone != 0) {
-        SpendMP_02048350((struct PartyMember_02048350_2 *) caster, actionData->unknown_8_0_);
+        SpendMP_02048350((struct PartyMember_02048350_2 *) caster, actionData->mpCost_8_0_);
         if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
             QueuePartyMemberStatusPacket_ov017_021c9e00(casterIndex, 0, 0, 1);
         }

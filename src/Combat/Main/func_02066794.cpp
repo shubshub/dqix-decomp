@@ -326,13 +326,13 @@ struct Struct_02067b28 {
     unsigned int unknown_6c_;
     unsigned int unknown_70_;
     char unknown_74_[0x7c4];
-    short unknown_934_, unknown_936_;
+    short unknown_934_, speakerNameFrameHeight_936_;
     char unknown_938_[0x7c];
     unsigned int unknown_9b4_;
     char unknown_9b8_[0xe00];
     unsigned char unknown_17b8_[0x80];
     char unknown_1838_[0x4a];
-    unsigned short unknown_1882_[16];
+    unsigned short speakerNameGlyphCodes_1882_[16];
     unsigned short unknown_1942_;
     short unknown_1946_;
     char unknown_1948_[0x12];
@@ -1970,7 +1970,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
                 else {
                     int var6 = arg0->unknown_1942_ * var4;
                     arg0->unknown_934_ = (short)(8 - (var6 & 7)) + (var6 + 18);
-                    arg0->unknown_936_ = 22;
+                    arg0->speakerNameFrameHeight_936_ = 22;
                 }
                 arg0->unknown_19c3_ = 1;
                 arg0->unknown_19c2_ = 1;
@@ -1983,7 +1983,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             int var8 = func_02045c00((MessageWindow_02045c00_2*)arg0, var0, var4);
             if (var8 < 0) {
                 unsigned short var9 = func_02046530(arg0, (unsigned short*)var0, var7, var4);
-                if (!arg0->unknown_19c2_) arg0->unknown_1882_[arg0->unknown_1942_] = var9;
+                if (!arg0->unknown_19c2_) arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = var9;
                 *var3 = var9;
                 ++arg0->unknown_6c_;
                 arg0->unknown_9b4_ = (arg0->unknown_9b4_ + 1) & 0x7f;
@@ -1991,7 +1991,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             }
             unsigned short var10 = var8;
             if (!arg0->unknown_19c2_) {
-                arg0->unknown_1882_[arg0->unknown_1942_] = var10;
+                arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = var10;
                 ++arg0->unknown_1942_;
                 arg0->unknown_1942_ &= 0xf;
             }
@@ -1999,7 +1999,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             if (arg0->unknown_17b8_[var10] < 255) ++arg0->unknown_17b8_[var10];
         } else {
             if (!arg0->unknown_19c2_) {
-                arg0->unknown_1882_[arg0->unknown_1942_] = 0xff19;
+                arg0->speakerNameGlyphCodes_1882_[arg0->unknown_1942_] = 0xff19;
                 ++arg0->unknown_1942_;
                 arg0->unknown_1942_ &= 0xf;
             }
@@ -3393,7 +3393,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
         for (unsigned char var7 = 0; var7 < var0->unknown_1772_; var7++) {
             var6 = var0->unknown_1752_[var7];
             if (!func_02069430(var0, var6)) {
-                Struct_0204166c* var8 = &var0->unknown_9b8_[var6];
+                Struct_0204166c* var8 = &var0->glyphSlots_9b8_[var6];
                 if (var8->bitmapIndex_8_ >= 0 &&
                     var8->unknown1_18_ != var1[var7]) {
                     var4 = 1;
@@ -3440,7 +3440,7 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     MessageWindow_02021b84* var0 = static_cast<MessageWindow_02021b84*>(arg0);
     if (arg2 >= 0x80) return;
     if (func_02069430(var0, arg2)) return;
-    Struct_0204166c* var1 = &var0->unknown_9b8_[arg2];
+    Struct_0204166c* var1 = &var0->glyphSlots_9b8_[arg2];
     if (var1->bitmapIndex_8_ < 0) return;
     if (var0->unknown_17b8_[arg2] == 0) return;
     if (arg1 != var1->unknown_1a_) return;
@@ -3448,7 +3448,7 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     var0->unknown_17b8_[arg2] = var2;
     if ((var2 & 0xff) != 0) return;
     func_02041bbc(var1);
-    var0->unknown_9b4_ = (var0->unknown_9b4_ - 1) & 0x7f;
+    var0->usedGlyphSlotCount_9b4_ = (var0->usedGlyphSlotCount_9b4_ - 1) & 0x7f;
 }
 
 extern "C" ARM void func_0206cba0(struct Struct_0206b224* arg0) {

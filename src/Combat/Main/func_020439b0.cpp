@@ -54,7 +54,7 @@ struct Struct_02042b98_3 {
 };
 
 struct TextWindow_020439b0_6 { char unknown_0_[8]; int pCharacterData_8_; char unknown_c_[0xa8-0xc]; short width_a8_, height_aa_, tileX_ac_, tileY_ae_; };
-struct Rect_02044074 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
+struct Rect_02044074 { unsigned short unknown_0_, y_2_, width_4_, height_6_; };
 struct Rect_020439b0_7 { short x_0_, y_2_, width_4_, height_6_; };
 union Struct_020439b0_8 { Rect_02044074 unknown_0_; Rect_020439b0_7 unknown1_0_; };
 #if defined(jpn)
@@ -248,7 +248,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             int i;
             for (i = 0; i < 0x80; i++) {
                 if (messageWindow->unknown_17b8_[i] != 0) {
-                    glyphEntry = &messageWindow->unknown_9b8_[i];
+                    glyphEntry = &messageWindow->glyphSlots_9b8_[i];
                     if (glyphEntry->isUploadPending_16_0_) {
                         if (messageWindow->isDrawnOnBG_19cc_ != 0 || (
 #if defined(jpn)

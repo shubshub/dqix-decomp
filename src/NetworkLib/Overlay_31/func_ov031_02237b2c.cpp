@@ -22,7 +22,7 @@ struct Struct_ov031_022492d8 {
     unsigned short unknown_2_;
     unsigned char unknown_4_[6];
 };
-struct Struct_ov031_0224931c { unsigned short unknown_0_, unknown_2_; };
+struct Struct_ov031_0224931c { unsigned short unknown_0_, height_2_; };
 extern const Struct_ov031_022492d8 data_ov031_022492d8;
 extern Struct_ov031_022276b4* gWifiSetupMessages_ov031_02290c4c;
 extern Dialog_ov031_02237b2c* gDialog_ov031_02290d10;
@@ -79,7 +79,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     gDialog_ov031_02290d10->pTextSprites_4_ = func_ov031_0223b8c4(0, textSpriteCount, 0);
     int drawFlags = func_ov031_022236d0();
     DrawTextInBox_ov031_0223c980(gDialog_ov031_02290d10->pTextLayer_10_, 0, 0,
-        gDialogTextBoxSizes_ov031_0224931c[layout].unknown_0_, gDialogTextBoxSizes_ov031_0224931c[layout].unknown_2_,
+        gDialogTextBoxSizes_ov031_0224931c[layout].unknown_0_, gDialogTextBoxSizes_ov031_0224931c[layout].height_2_,
         2, drawFlags, (void*)text);
     PlaceSpriteTextLayer_ov031_0223ca54(gDialog_ov031_02290d10->pTextLayer_10_, 256, 0, gDialog_ov031_02290d10->pTextSprites_4_, 0);
     func_ov031_0223cd30(0, 0, 31, 0);

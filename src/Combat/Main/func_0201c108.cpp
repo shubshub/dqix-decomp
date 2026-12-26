@@ -7,7 +7,7 @@ extern "C" ARM void* DestroySPRSprite_0201c108(void* element)
 {
     Struct_02012fa4* sprite = static_cast<Struct_02012fa4*>(element);
     ((SPRSprite*)(sprite))->Release();
-    ((SPRSprite::Names*)(&sprite->unknown_14_))->Reset();
+    ((SPRSprite::Names*)(&sprite->animationNames_14_))->Reset();
     sprite->~Struct_02012fa4();
     return element;
 }

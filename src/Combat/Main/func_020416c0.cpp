@@ -4,7 +4,7 @@
 #if defined(jpn)
 // USA: func_020416c0
 extern "C" ARM void func_02041bbc(Struct_0204166c* arg0) {
-    arg0->unknown_0_ = NULL;
+    arg0->pTextureData_0_ = NULL;
     arg0->textureVRAMOffset_4_ = 0;
     arg0->bitmapIndex_8_ = -1;
     arg0->x_c_ = 0;

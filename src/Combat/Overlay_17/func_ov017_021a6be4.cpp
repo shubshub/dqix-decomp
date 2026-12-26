@@ -5,7 +5,7 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     short unknown_4_;
     short unknown_6_;
 };

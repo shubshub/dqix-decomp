@@ -79,7 +79,7 @@ struct Struct_ov005_02157b74_2 {
     unsigned char unknown_3dab_;
     unsigned short unknown_3dac_;
     char unknown_3dae_[0x3dbb - 0x3dae];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     char unknown_3dbd_[0x3dcc - 0x3dbd];
     unsigned int unknown_3dcc_;
@@ -190,7 +190,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         if (arg2 == 0) {
             AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, data_ov005_0215cd38[arg0->unknown_3dbc_]);
         }
-        arg0->unknown_2d90_[arg0->unknown_3dbb_].unknown_0_ = -1;
+        arg0->unknown_2d90_[arg0->selectionIndex_3dbb_].unknown_0_ = -1;
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
         func_ov005_02155544(arg0);
         arg0->unknown_3dcc_ |= 0x10;
@@ -333,7 +333,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     arg0->unknown_3dcc_ |= 0x10;
     arg0->unknown_3da8_ = 0;
     arg0->unknown_3dac_ = arg0->unknown_3dbc_;
-    arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
+    arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
     SetSelectionFrameTargetPosition_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);
     SetSelectionFrameTargetSize_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);

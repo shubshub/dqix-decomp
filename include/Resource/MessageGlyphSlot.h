@@ -15,7 +15,7 @@ struct FontGlyph_020420e8 {
 
 
 struct Struct_0204166c {
-    unsigned char* unknown_0_;
+    unsigned char* pTextureData_0_;
     unsigned int textureVRAMOffset_4_;
     int bitmapIndex_8_;
     int x_c_;

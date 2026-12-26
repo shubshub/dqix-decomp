@@ -30,7 +30,7 @@ struct Struct_ov031_0224185c_5 {
     Struct_ov031_0224185c_5* unknown_4_;
     char* unknown_8_;
     char* unknown_c_;
-    int unknown_10_;
+    int valueLength_10_;
     int unknown_14_;
 };
 
@@ -51,7 +51,7 @@ struct Struct_ov031_0224185c_6 {
     Struct_ov031_0224185c_4* unknown_34_;
     Struct_ov031_0224185c_5* unknown_38_;
     void (*unknown_3c_)(int, Struct_ov031_0224185c_3*, void*);
-    int unknown_40_;
+    int requestMethod_40_;
     char unknown_44_[0x16];
 };
 
@@ -272,7 +272,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         var16 = GetStringLength_ov031_022415a8(var20->unknown_24_);
         var13 = 10;
 
-        switch (var20->unknown_40_) {
+        switch (var20->requestMethod_40_) {
         case 0:
             HTTP_SEND(gGetMethodPrefix_ov031_0224c794, 4);
             break;
@@ -311,7 +311,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             }
         }
 
-        if (var20->unknown_40_ == 1) {
+        if (var20->requestMethod_40_ == 1) {
             Struct_ov031_0224185c_5* var27;
             Struct_ov031_0224185c_5* var28;
             var18 = 0;
@@ -332,7 +332,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     var18 += GetStringLength_ov031_022415a8(var27->unknown_8_) + 0x29;
                     if (var27->unknown_14_ != 0) var18 += 0x4b;
                     var18 += 2;
-                    var18 += var27->unknown_10_;
+                    var18 += var27->valueLength_10_;
                     var18 += 2;
                     if (var27 == var20->unknown_38_->unknown_0_) break;
                     var27 = var27->unknown_4_;
@@ -358,7 +358,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
         HTTP_SEND(data_ov031_0224c7c4, 2);
 
-        if (var20->unknown_40_ == 1) {
+        if (var20->requestMethod_40_ == 1) {
             if (var11 != 0) {
                 Struct_ov031_0224185c_5* var29 = var20->unknown_38_;
                 while (var29 != 0) {
@@ -370,7 +370,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     HTTP_SEND(data_ov031_0224c844, 3);
                     if (var29->unknown_14_ != 0) HTTP_SEND(gBinaryContentHeader_ov031_02249500, 0x4b);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
-                    if (var29->unknown_10_ != 0) HTTP_SEND(var29->unknown_c_, var29->unknown_10_);
+                    if (var29->valueLength_10_ != 0) HTTP_SEND(var29->unknown_c_, var29->valueLength_10_);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
                     if (var29 == var20->unknown_38_->unknown_0_) break;
                     var29 = var29->unknown_4_;
@@ -500,7 +500,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         } else {
             var19 = 0;
         }
-        if (var20->unknown_40_ == 2) goto done;
+        if (var20->requestMethod_40_ == 2) goto done;
 
         if (var16 >= 0) {
             while (var16 > 0 && IsHTTPResponseBufferFull_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) == 0) {

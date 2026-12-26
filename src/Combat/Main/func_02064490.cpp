@@ -2,7 +2,7 @@
 
 struct Struct_02064490_3 {
     char unknown_0_[0xc];
-    struct Struct_02064490_3* unknown_c_;
+    struct Struct_02064490_3* pNext_c_;
 };
 
 struct Struct_02064490 {
@@ -35,7 +35,7 @@ extern "C" ARM struct Struct_02064490* FindMatchingTrigger_02064490(struct Struc
     int var1 = 1;
     struct Struct_02064490_3* var2;
     for (; var0 != NULL; var0 = var0->pNextSameType_10_) {
-        for (var2 = var0->pConditions_8_; var2 != NULL; var2 = var2->unknown_c_) {
+        for (var2 = var0->pConditions_8_; var2 != NULL; var2 = var2->pNext_c_) {
             if (IsConditionMet_0205faf4(flagManager, var2, triggerResult) == 0) {
                 var1 = 0;
                 break;

@@ -32,7 +32,7 @@ struct Struct_ov000_0215acb8_3 {
 
 struct ActionResult_ov000_021584e8 {
     char unknown_0_[0x20];
-    int unknown_20_;
+    int pNext_20_;
 };
 
 struct Struct_ov000_0215acb8_4 {
@@ -84,7 +84,7 @@ extern "C" ARM void QueueMPAbsorptionAction_ov000_0215acb8(struct Struct_ov000_0
     InitActionTarget_ov000_02157cdc(target);
     struct ActionResult_ov000_021584e8* result = &battle->absorptionResults_7f70_[battle->absorptionActionCount_8e0f_];
     memset(result, 0, 0x20);
-    result->unknown_20_ = 0;
+    result->pNext_20_ = 0;
     action->actionId_0_ = 0x3af;
     actor->combatantIndex_20_ = combatantIndex;
     actor->currHP_22_ = combatant->currentStats_->primaryStats.currHP;

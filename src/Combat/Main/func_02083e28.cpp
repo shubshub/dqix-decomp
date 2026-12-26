@@ -63,7 +63,7 @@ struct Struct_02083e28 {
 };
 
 struct Struct_02083e28_2 {
-    struct Struct_02083e28_10 unknown_0_[3];
+    struct Struct_02083e28_10 bonuses_0_[3];
 };
 
 struct PartyMemberData_02083e28_3 {
@@ -165,15 +165,15 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
     float var12;
     var12 = var11 = blockChance = var9 = 0.0f;
     struct Struct_02083e28_2* seedBonus = &memberData->seedBonuses_850_[memberData->vocation_950_];
-    strength += seedBonus->unknown_0_[0].unknown_0_0_;
-    agility += seedBonus->unknown_0_[0].unknown_1_2_;
-    resilience += seedBonus->unknown_0_[0].unknown_2_4_;
-    deftness += seedBonus->unknown_0_[1].unknown_0_0_;
-    charm += seedBonus->unknown_0_[1].unknown_1_2_;
-    magicalMending += seedBonus->unknown_0_[1].unknown_2_4_;
-    magicalMight += seedBonus->unknown_0_[2].unknown_0_0_;
-    maxHP += seedBonus->unknown_0_[2].unknown_1_2_;
-    maxMP += seedBonus->unknown_0_[2].unknown_2_4_;
+    strength += seedBonus->bonuses_0_[0].unknown_0_0_;
+    agility += seedBonus->bonuses_0_[0].unknown_1_2_;
+    resilience += seedBonus->bonuses_0_[0].unknown_2_4_;
+    deftness += seedBonus->bonuses_0_[1].unknown_0_0_;
+    charm += seedBonus->bonuses_0_[1].unknown_1_2_;
+    magicalMending += seedBonus->bonuses_0_[1].unknown_2_4_;
+    magicalMight += seedBonus->bonuses_0_[2].unknown_0_0_;
+    maxHP += seedBonus->bonuses_0_[2].unknown_1_2_;
+    maxMP += seedBonus->bonuses_0_[2].unknown_2_4_;
     if (strength > 999) strength = 999;
     if (resilience > 999) resilience = 999;
     if (charm > 999) charm = 999;

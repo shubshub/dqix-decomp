@@ -70,7 +70,7 @@ extern "C" ARM void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* ar
                     short var14 = var11 * 2 + 7;
                     if (var12 == 10) {
                         bool var15 = true;
-                        if (arg0->unknown_d95_ == 0 && var11 == 4) var15 = false;
+                        if (arg0->isCompanion_d95_ == 0 && var11 == 4) var15 = false;
                         if (var15) {
                             short var16 = 3;
                             if (var11 == 5) var16 = 4;
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov023_021da274(CompanionCreationMenu_ov009_021842a0* ar
             ((BGLayer*)(&arg0->bgLayers_158_[2]))->CleanIndexBufferCache((const void*)(NULL));
         } else if (var3 == 9) {
             unsigned int var17 = 0;
-            if (arg0->unknown_d95_ == 0) var17 = 1;
+            if (arg0->isCompanion_d95_ == 0) var17 = 1;
             ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(var17, 0, 0, 0, 14, 32, 10, 0xffff);
             ((BGLayer*)((BGLayer_0204b8d0*)&arg0->bgLayers_158_[3]))->BlitSpriteByIndex(2, 0, 0, 24, 9, 8, 7, 0xffff);
             ((BGLayer*)((Struct_0204b9b8*)&arg0->bgLayers_158_[2]))->SetPaletteInRegion(2, 7, 28, 12, 1);
@@ -129,7 +129,7 @@ struct Struct_02000c9c_65 {
 
 struct Struct_ov023_021da274_3 {
     char unknown_0_[0xc0];
-    Struct_ov023_021da274_2* unknown_c0_;
+    Struct_ov023_021da274_2* pKeyboard_c0_;
     char unknown_c4_[0x158 - 0xc4];
     Struct_02000c9c_65 unknown_158_;
     char unknown_178_[0x198 - 0x178];
@@ -202,8 +202,8 @@ extern "C" ARM void func_ov023_021da274(Struct_ov023_021da274_3* arg0) {
                 ((BGLayer*)(WIN(arg0->unknown_1b8_)))->BlitSpriteByIndex(3, 0, 0, 0, 0xe, 0x20, 0xa, 0xffff);
             } else {
                 var30 = 0;
-                unsigned char var31 = arg0->unknown_c0_->unknown_1e_;
-                unsigned char var32 = arg0->unknown_c0_->unknown_20_;
+                unsigned char var31 = arg0->pKeyboard_c0_->unknown_1e_;
+                unsigned char var32 = arg0->pKeyboard_c0_->unknown_20_;
                 while (1) {
                     unsigned char var33 = data_ov023_021fd532[var30 * 3];
                     if (var33 == 0) break;
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov023_021da274(Struct_ov023_021da274_3* arg0) {
                     var30++;
                 }
                 ((BGLayer*)((Struct_0204b9b8*)&arg0->unknown_198_))->SetPaletteInRegion(2, 7, 0x1c, 0xc, 1);
-                Struct_ov023_021da274* var34 = arg0->unknown_c0_->unknown_0_;
+                Struct_ov023_021da274* var34 = arg0->pKeyboard_c0_->unknown_0_;
                 if (var34 != NULL) {
                     short var35 = var34->unknown_0_;
                     short var36 = var34->unknown_2_;

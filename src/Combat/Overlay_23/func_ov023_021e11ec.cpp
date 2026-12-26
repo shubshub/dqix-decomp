@@ -18,9 +18,9 @@ extern "C" void func_ov023_021e12cc(struct Struct_021e12cc* arg0);
 extern "C" void func_ov023_021e1410(void* arg0, struct Struct_021e12cc* arg1);
 
 struct Struct_ov023_021ffa34_2 {
-    short unknown_0_;
+    short idFilterCount_0_;
     short unknown_2_;
-    short* unknown_4_;
+    short* pIdFilter_4_;
     int unknown_8_;
     void* unknown_c_;
 };
@@ -31,11 +31,11 @@ extern "C" ARM int func_ov023_021e11ec(void* arg0) {
     struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
     short var1 = (short)((Script::Parameter*)var0)->ToInt();
 
-    if (gItemSortListScriptContext_ov023_021ffa34.unknown_4_ != 0 && gItemSortListScriptContext_ov023_021ffa34.unknown_0_ != 0) {
+    if (gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_ != 0 && gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_ != 0) {
         int var2 = 0;
         short var3;
-        for (var3 = 0; var3 < gItemSortListScriptContext_ov023_021ffa34.unknown_0_; var3++) {
-            if (var1 == gItemSortListScriptContext_ov023_021ffa34.unknown_4_[var3]) {
+        for (var3 = 0; var3 < gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_; var3++) {
+            if (var1 == gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_[var3]) {
                 var2 = 1;
                 break;
             }

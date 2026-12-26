@@ -54,7 +54,7 @@ struct Struct_02015ef4_8 {
     unsigned short unknown_e_;
     unsigned short unknown_10_;
     short unknown_12_;
-    signed char unknown_14_;
+    signed char openerObjectIndex_14_;
     char unknown_15_;
     unsigned char unknown_16_;
     unsigned char unknown_17_;
@@ -116,7 +116,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
             return 0;
         }
         HideOpenerChestLootSprites_020159c0((Struct_020159c0_2*)arg0, (signed char)var4);
-        if (var1->unknown_14_ == var5) {
+        if (var1->openerObjectIndex_14_ == var5) {
             if (var9->unknown_4_2_ == 1) {
                 Struct_020e6e88 var10 = gGoldSpritePath_020e6e88;
                 var1->unknown_12_ = var3->QueueLoadFile(var10.unknown_0_, 0);
@@ -146,7 +146,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         GameResources* var16 = GetGameResources();
         QueueNode_02015438** var17 = (QueueNode_02015438**)var16->unknown_ptr_array_36fc[0];
         if (var14 && GetQueueHeadType_02046b24(var17) != 4) {
-            Struct_02012fa4* var18 = &reinterpret_cast<Struct_02012fa4*>((arg0->unk_5f0 + 0x10))[var1->unknown_14_];
+            Struct_02012fa4* var18 = &reinterpret_cast<Struct_02012fa4*>((arg0->unk_5f0 + 0x10))[var1->openerObjectIndex_14_];
             var1->unknown_20_ = var18;
             ((SPRSprite*)(var18))->Reset();
             var1->unknown_20_->unknown_84_2_ = 1;

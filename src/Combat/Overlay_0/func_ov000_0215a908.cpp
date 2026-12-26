@@ -6,7 +6,7 @@ struct BattleAction_ov000_0215767c_7 { short unknown_0_; char unknown_2_[0x26]; 
 struct BattleAction_ov000_0215767c_5;
 struct ActionActor_ov000_0215767c_6 { char unknown_0_[0x1c]; short drainedCombatantIndex_1c_; char unknown_1e_[2]; short combatantIndex_20_; unsigned short currHP_22_; unsigned short currMP_24_; char unknown_26_[0xa]; ActionActor_ov000_0215767c_6* pNext_30_; };
 struct ActionTarget_ov000_0215767c_4 { char unknown_0_[0xc]; short rageTargetIndex_c_; short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; char unknown_18_[8]; ActionTarget_ov000_0215767c_4* pNext_20_; };
-struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* unknown_20_; };
+struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* pNext_20_; };
 struct Struct_ov000_0215a908 {
     char unknown_0_[0x6060];
     BattleAction_ov000_0215767c_7 rageActions_6060_[20];
@@ -69,7 +69,7 @@ extern "C" ARM void QueueRageAction_ov000_0215a908(Struct_ov000_0215a908* battle
     InitActionTarget_ov000_02157cdc(target);
     ActionResult_ov000_021584e8* result = &battle->rageResults_6a60_[battle->rageResultCount_8e0e_];
     memset(result, 0, 0x20);
-    result->unknown_20_ = 0;
+    result->pNext_20_ = 0;
     action->unknown_0_ = 0x399;
     actor->combatantIndex_20_ = enemyIndex;
     actor->currHP_22_ = enemy->currentStats_->primaryStats.currHP;

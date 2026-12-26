@@ -20,7 +20,7 @@ struct Struct_020bbf84 {
 
 struct Struct_0210f824 {
     char unknown_0_[0xc];
-    SignedAllocatorList unknown_c_;
+    SignedAllocatorList freeHeapEntries_c_;
     char unknown_18_[0xc];
 };
 extern struct Struct_0210f824 gSoundGroups_0210f824[];
@@ -39,6 +39,6 @@ extern "C" ARM int func_020bbf84(int arg0, struct Struct_020bbf84_2* arg1, unsig
         return 0;
     }
     var0->unknown_8_ = var1;
-    gSoundGroups_0210f824[arg0].unknown_c_.InsertAtEnd((SignedAllocatorHeader*)var0);
+    gSoundGroups_0210f824[arg0].freeHeapEntries_c_.InsertAtEnd((SignedAllocatorHeader*)var0);
     return 1;
 }

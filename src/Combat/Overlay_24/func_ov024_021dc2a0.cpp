@@ -25,7 +25,7 @@ struct Struct_ov024_021dc2a0_2 {unsigned int unknown_0_0_:5;unsigned int unknown
 struct Struct_ov024_021dc2a0_3 {unsigned int unknown_0_0_:10;unsigned int unknown_1_2_:10;unsigned int unknown_2_4_:10;unsigned int unknown_3_6_:2;};
 struct Struct_ov024_021dc2a0_4 {char unknown_0_[4];Struct_ov024_021dc2a0 unknown_4_;char unknown_8_[0x10];Struct_ov024_021dc2a0_2 unknown_18_;char unknown_1c_[8];Struct_ov024_021dc2a0_3 unknown_24_;};
 struct Struct_ov024_021dc2a0_5 {unsigned short unknown_0_;};
-struct Struct_ov024_021dc2a0_6 {char unknown_0_[4];Struct_ov024_021dc2a0_5* unknown_4_;char unknown_8_[8];void* unknown_10_;int unknown_14_;};
+struct Struct_ov024_021dc2a0_6 {char unknown_0_[4];Struct_ov024_021dc2a0_5* unknown_4_;char unknown_8_[8];void* unknown_10_;int successCount_14_;};
 struct Struct_ov024_021dc2a0_7 {char unknown_0_[0x188];unsigned short unknown_188_;unsigned short unknown_18a_;};
 // USA: func_ov024_021dc2a0
 extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg1,int arg2,Struct_ov024_021dc2a0_4* arg3,int arg4,int arg5,unsigned char arg6){
@@ -70,7 +70,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
                                 AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)arg0->unknown_4_, (ActionTarget_ov000_0215767c_4*)var10);
                                 var6++;
                                 ((unsigned char*)arg0->unknown_10_)[0x8e01]++;
-                                arg0->unknown_14_++;
+                                arg0->successCount_14_++;
                             }
                         }
                     }

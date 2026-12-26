@@ -26,7 +26,7 @@ struct Struct_ov003_0216af14_2 {
     unsigned char unknown_14_[Enum_ov003_0216af14_4800 - 0x14];
     void* unknown_12c0_;
     unsigned char unknown_12c4_[Enum_ov003_0216af14_4820 - Enum_ov003_0216af14_4804];
-    SafeAllocator unknown_12d4_;
+    SafeAllocator serviceAllocator_12d4_;
     unsigned char unknown_12e8_[Enum_ov003_0216af14_5098 - Enum_ov003_0216af14_4820 - sizeof(SafeAllocator)];
     unsigned char unknown_13ea_;
     unsigned char unknown_13eb_;
@@ -56,9 +56,9 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
         if (arg0->unknown_4_ == 3) {
             if (UpdateInn_ov003_0215c924(arg0->unknown_14_, 1) != 1) return 1;
             CloseInn_ov003_0215c800(arg0->unknown_14_);
-            void* var1 = arg0->unknown_12d4_.GetSignedAllocator();
+            void* var1 = arg0->serviceAllocator_12d4_.GetSignedAllocator();
             if (var1 != 0) {
-                arg0->unknown_12d4_.Destroy();
+                arg0->serviceAllocator_12d4_.Destroy();
                 func_02012da4(&gMainHeap_02114e20, var1);
             }
         }

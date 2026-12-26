@@ -5,7 +5,7 @@ struct Struct_ov031_02211bd4 {
 	char unknown_0_[4];
 	unsigned short unknown_4_;
 	unsigned short unknown_6_;
-	unsigned short unknown_8_;
+	unsigned short dmaChannel_8_;
 	unsigned short unknown_a_;
 	unsigned char unknown_c_;
 	char unknown_d_[0x10 - 0xd];
@@ -21,7 +21,7 @@ extern "C" void func_ov031_02207ce0(int);
 extern "C" ARM void func_ov031_02211bd4(Struct_ov031_02211bd4* arg0, unsigned short arg1, int arg2, int arg3) {
 	if (gNetworkConnectionState_ov031_0224e5b4.unknown_4_ != NULL) return;
 	VectorizedMemset(arg0, 0, 0x64);
-	arg0->unknown_8_ = arg1;
+	arg0->dmaChannel_8_ = arg1;
 	arg0->unknown_a_ = 1;
 	arg0->unknown_4_ = 1;
 	arg0->unknown_6_ = 0;

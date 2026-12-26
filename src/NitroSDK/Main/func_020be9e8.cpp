@@ -67,7 +67,7 @@ struct Struct_02110a4c {
     int unknown_118_;
     int unknown_11c_;
     int unknown_120_;
-    unsigned char unknown_124_;
+    unsigned char playerChannelCount_124_;
     unsigned char unknown_125_;
     unsigned char unknown_126_[6];
     void* unknown_12c_;
@@ -143,7 +143,7 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
         NitroVM_Initialize(&var1->unknown_5c_);
         func_020bc8d0(&var1->unknown_0_);
         var1->unknown_148_ = var0;
-        var1->unknown_124_ = 0;
+        var1->playerChannelCount_124_ = 0;
         var1->unknown_12c_ = NULL;
         var1->unknown_130_ = 0;
         var1->unknown_120_ = 0;

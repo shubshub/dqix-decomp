@@ -19,8 +19,8 @@ struct Struct_ov027_021dc680_2 {
 
 struct Struct_ov027_021dc680_3 {
 	unsigned char unknown_0_[8];
-	unsigned int unknown_8_;
-	unsigned short unknown_c_;
+	unsigned int gameId_8_;
+	unsigned short sessionId_c_;
 	unsigned short unknown_e_;
 	unsigned short unknown_10_;
 	unsigned short unknown_12_;
@@ -136,8 +136,8 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	var0->unknown_12_ = 0;
 	var0->unknown_16_ = 1;
 	var0->unknown_14_ = 0;
-	var0->unknown_8_ = arg2;
-	var0->unknown_c_ = arg3;
+	var0->gameId_8_ = arg2;
+	var0->sessionId_c_ = arg3;
 	var0->unknown_18_ = func_ov027_021dc618() + 200;
 	var0->unknown_10_ = 15;
 	var0->unknown_50c_ = 0;

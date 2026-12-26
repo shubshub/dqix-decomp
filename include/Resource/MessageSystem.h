@@ -66,8 +66,8 @@ struct MessageWindow_02021b84 {
     int unknown_9a4_;
     unsigned char unknown_878_[8];
     int unknown_880_;
-    int unknown_9b4_;
-    Struct_0204166c unknown_9b8_[0x80];
+    int usedGlyphSlotCount_9b4_;
+    Struct_0204166c glyphSlots_9b8_[0x80];
     unsigned char unknown_17b8_[0x80];
     int npcIndex_1838_;
     int savedNPCFacing_183c_;
@@ -215,8 +215,8 @@ struct MessageWindow_02021b84 {
     int unknown_9a4_;
     unsigned char unknown_9a8_[0x8];
     int unknown_9b0_;
-    int unknown_9b4_;
-    Struct_0204166c unknown_9b8_[0x80];
+    int usedGlyphSlotCount_9b4_;
+    Struct_0204166c glyphSlots_9b8_[0x80];
     unsigned char unknown_17b8_[0x80];
     int npcIndex_1838_;
     int savedNPCFacing_183c_;

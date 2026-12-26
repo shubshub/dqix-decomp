@@ -49,14 +49,14 @@ struct Struct_ov017_021a1d98_3 {
 };
 
 struct Struct_ov017_021c8f3c {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_0_ : 2;
+    unsigned char payloadKind_4_0_ : 2;
     unsigned char unknown_5_;
     union {
         Struct_ov017_021c8f3c_2 unknown_0_;
         Struct_ov017_021c8f3c_3 unknown1_0_;
-    } unknown_6_;
+    } payload_6_;
 };
 
 // USA: func_ov017_021c8f3c
@@ -89,13 +89,13 @@ extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
     var1.state_a_ = var3->unknown_130_;
 
     void* var5 = func_0202ae24();
-    var2.unknown_0_ = 0x83;
-    var2.unknown_4_0_ = 0;
-    func_ov017_021c90b4(&var2.unknown_6_.unknown_0_, &var0);
+    var2.kind_0_ = 0x83;
+    var2.payloadKind_4_0_ = 0;
+    func_ov017_021c90b4(&var2.payload_6_.unknown_0_, &var0);
     QueueOutgoingPacket_0205e330(var5, &var2, 0);
 
-    var2.unknown_0_ = 0x83;
-    var2.unknown_4_0_ = 1;
-    CopyFieldMonsterPlacement_ov017_021c90f8(&var2.unknown_6_.unknown1_0_, &var1);
+    var2.kind_0_ = 0x83;
+    var2.payloadKind_4_0_ = 1;
+    CopyFieldMonsterPlacement_ov017_021c90f8(&var2.payload_6_.unknown1_0_, &var1);
     QueueOutgoingPacket_0205e330(var5, &var2, 0);
 }

@@ -26,7 +26,7 @@ struct Struct_ov000_0215b5a0_2 {
 struct Struct_ov000_0215b5a0_3 { unsigned short actionId_0_; char unknown_2_[0xb - 2]; unsigned char flags_b_; };
 struct Struct_ov000_0215b5a0_4 { char unknown_0_[0x1c]; short drainedCombatantIndex_1c_; short unknown_1e_; unsigned short combatantIndex_20_, currHP_22_, currMP_24_; char unknown_26_[0x30 - 0x26]; int pNext_30_; };
 struct Struct_ov000_0215b5a0_5 { char unknown_0_[0xe]; short combatantIndices_e_[4]; char unknown_16_; unsigned char indexCount_17_; };
-struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; int unknown_20_; };
+struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; int pNext_20_; };
 struct BattleAction_ov000_0215440c { unsigned short unknown_0_; char unknown_2_[9 - 2]; unsigned char targetCount_9_; };
 
 struct Struct_02010088;
@@ -102,7 +102,7 @@ extern "C" ARM void RaiseFeelTheBurnTension_ov000_0215b5a0(Struct_ov000_0215b5a0
         InitActionTarget_ov000_02157cdc(newTarget);
         newResult = GetNextActionResult_ov000_0215e958(battle);
         if (!newResult) continue;
-        memset(newResult, 0, 0x20); newResult->unknown_20_ = 0;
+        memset(newResult, 0, 0x20); newResult->pNext_20_ = 0;
         newAction->actionId_0_ = 0x3a0;
         unsigned long long resultFlags = 0;
         resultFlags |= 1ULL << 36;
@@ -148,7 +148,7 @@ extern "C" ARM void RaiseFeelTheBurnTension_ov000_0215b5a0(Struct_ov000_0215b5a0
         InitActionTarget_ov000_02157cdc(newTarget);
         newResult = GetNextActionResult_ov000_0215e958(battle);
         if (!newResult) continue;
-        memset(newResult, 0, 0x20); newResult->unknown_20_ = 0;
+        memset(newResult, 0, 0x20); newResult->pNext_20_ = 0;
         int isPartyMember = inline_ov000_021537b8(combatantIndex);
         newAction->actionId_0_ = isPartyMember ? 0x39c : 0x39d;
         newActor->combatantIndex_20_ = targetIndices[i];

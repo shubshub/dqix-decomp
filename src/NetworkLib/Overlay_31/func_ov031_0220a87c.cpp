@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_0200fd14_2 {
-    unsigned char unknown_0_;
+    unsigned char contentType_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
@@ -33,7 +33,7 @@ static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int 
         arg1 -= var1;
         VectorizedInvertedMemcpy(arg2, var5->unknown_5_ + var1, var2);
         arg2 += var2;
-        var5->unknown_0_ = 0x17;
+        var5->contentType_0_ = 0x17;
         var5->unknown_1_ = 3;
         var5->unknown_2_ = 0;
         var5->unknown_3_ = var0 >> 8;

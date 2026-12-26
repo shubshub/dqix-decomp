@@ -12,7 +12,7 @@ struct Struct_ov031_02206410_3 {
 };
 struct Struct_ov031_02206410 {
     unsigned char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short localPort_a_;
     unsigned char unknown_c_[0x5c];
     Struct_ov031_02206410_3* pSendWorker_68_;
     unsigned char unknown_6c_[7];
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
     if (arg0->socketType_73_ == 1) {
         if (arg0->unknown_74_ == 0) {
             arg0->unknown_74_ = func_ov031_02203078();
-            arg0->unknown_a_ = arg0->unknown_74_;
+            arg0->localPort_a_ = arg0->unknown_74_;
         }
         var1->unknown_24_ = arg0->unknown_74_;
         if (arg0->unknown_78_ == 0 || arg5 != 0) {

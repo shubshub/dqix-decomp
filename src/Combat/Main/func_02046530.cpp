@@ -42,7 +42,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
     unsigned char var2 = var0->unknown_3_;
     unsigned char* var3 = data_02107800.unknown_30_;
     unsigned char* var4 = arg0->unknown_17b8_;
-    Struct_0204166c* var5 = arg0->unknown_9b8_;
+    Struct_0204166c* var5 = arg0->glyphSlots_9b8_;
     int var6 = arg0->func_02042a90(arg0->unknown_2cc_, 4);
     if (var6 < 0) {
         return 0;

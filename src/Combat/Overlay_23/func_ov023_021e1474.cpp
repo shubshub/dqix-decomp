@@ -35,8 +35,8 @@ struct Struct_ov023_021e1474_2 {
 
 struct Struct_ov002_0215b2c8 {
     int unknown_0_;
-    Struct_ov023_021e1474_2* unknown_4_;
-    short unknown_8_;
+    Struct_ov023_021e1474_2* pEntries_4_;
+    short entryCount_8_;
 };
 
 // USA: func_ov023_021e1474
@@ -46,8 +46,8 @@ extern "C" ARM void func_ov023_021e1474(Struct_ov002_0215b2c8* arg0, struct Item
     GetItemTableSlotCount_020deb08((struct ItemTable_020deb08*)arg1);
 
     Struct_ov023_021e1474_2* var0;
-    Struct_ov023_021e1474_2* var1 = arg0->unknown_4_;
-    short var2 = arg0->unknown_8_;
+    Struct_ov023_021e1474_2* var1 = arg0->pEntries_4_;
+    short var2 = arg0->entryCount_8_;
     for (short var3 = 0; var3 < var2; var3++) {
         var0 = &var1[var3];
         Struct_ov023_021e1474* var4 = (Struct_ov023_021e1474*)FindItemData_020dedd0(arg1, var0->unknown_8_);

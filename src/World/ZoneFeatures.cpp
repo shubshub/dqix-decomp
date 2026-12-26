@@ -661,9 +661,9 @@ void Struct_020134e0::AllocateBMDJPlacements_0201e25c(int capacity, SafeAllocato
 
 void Struct_020134e0::func_0201e288(int arg0, SafeAllocator* arg1)
 {
-    unknown_30_ = (TileFeaturePlacementData*)arg1->Allocate(arg0 * sizeof(TileFeaturePlacementData));
+    pTileFeaturePlacements_30_ = (TileFeaturePlacementData*)arg1->Allocate(arg0 * sizeof(TileFeaturePlacementData));
     unknown_34_ = 0;
-    unknown_38_ = arg0;
+    tileFeaturePlacementCapacity_38_ = arg0;
 }
 
 void Struct_020134e0::RunZoneFeatureScript_0201e2b4(SafeAllocator* allocator, const void* fileData, unsigned int fileSize)
@@ -695,10 +695,10 @@ void Struct_020134e0::AppendBMDJPlacement_0201e304(const Struct_020146fc& placem
 
 void Struct_020134e0::func_0201e3c4(const TileFeaturePlacementData& arg0)
 {
-    if (unknown_34_ >= unknown_38_)
+    if (unknown_34_ >= tileFeaturePlacementCapacity_38_)
         return;
 
-    TileFeaturePlacementData& var0 = unknown_30_[unknown_34_];
+    TileFeaturePlacementData& var0 = pTileFeaturePlacements_30_[unknown_34_];
     var0.unknown_0_ = arg0.unknown_0_;
     COPY_ARRAY(var0.directionBitmasks, arg0.directionBitmasks);
     COPY_ARRAY(var0.tilename, arg0.tilename);
@@ -708,16 +708,16 @@ void Struct_020134e0::func_0201e3c4(const TileFeaturePlacementData& arg0)
 
 void Struct_020134e0::func_0201e480(int arg0, SafeAllocator *arg1)
 {
-    unknown_c_ = (Struct_0201c96c*)arg1->Allocate(arg0 * sizeof(Struct_0201c96c));
+    pBoxes_c_ = (Struct_0201c96c*)arg1->Allocate(arg0 * sizeof(Struct_0201c96c));
     unknown_10_ = 0;
-    unknown_14_ = arg0;
+    boxCapacity_14_ = arg0;
 }
 
 void Struct_020134e0::func_0201e4b0(const Struct_0201c96c& arg0)
 {
-    if (unknown_10_ >= unknown_14_)
+    if (unknown_10_ >= boxCapacity_14_)
         return;
-    Struct_0201c96c& var0 = unknown_c_[unknown_10_];
+    Struct_0201c96c& var0 = pBoxes_c_[unknown_10_];
 
     COPY_ARRAY(var0.unknown_0_, arg0.unknown_0_);
     COPY_ARRAY(var0.unknown_18_, arg0.unknown_18_);
@@ -762,17 +762,17 @@ void Struct_020134e0::AllocateZoneFeatures_0201e634(int capacity, SafeAllocator 
 
 void Struct_020134e0::func_0201e878(Struct_0201dfcc* arg0, unsigned short arg1)
 {
-    unknown_84_ = arg0;
-    unknown_82_ = arg1;
+    pFacingBoxes_84_ = arg0;
+    facingBoxCapacity_82_ = arg1;
     unknown_80_ = 0;
 }
 
 void Struct_020134e0::func_0201e88c(const Struct_0201dfcc& arg0)
 {
-    if (unknown_84_ == NULL)
+    if (pFacingBoxes_84_ == NULL)
         return;
 
-    Struct_0201dfcc& var0 = unknown_84_[unknown_80_++];
+    Struct_0201dfcc& var0 = pFacingBoxes_84_[unknown_80_++];
     var0.unknown_0_ = arg0.unknown_0_;
     var0.unknown_c_ = arg0.unknown_c_;
     var0.unknown_18_ = arg0.unknown_18_;

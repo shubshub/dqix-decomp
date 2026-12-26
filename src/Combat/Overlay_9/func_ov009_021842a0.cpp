@@ -22,7 +22,7 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7e8_ = (Sprite_0205ac40_2*)arg1->Allocate(0x3e8);
     var0->unknown_7ec_ = (SpriteAnimationList_0205a254*)arg1->Allocate(8);
-    if (var0->unknown_d95_ != 0) return;
+    if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
     var0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
     var0->unknown_b4_->ResetAllocatorPointer();

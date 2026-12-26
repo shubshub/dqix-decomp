@@ -17,7 +17,7 @@ struct Struct_02018300_4 {
     char unknown_0_[0xb2];
     short unknown_b2_;
 };
-struct Struct_020e6e74 { int unknown_0_[5]; };
+struct Struct_020e6e74 { int soundEffectIndices_0_[5]; };
 struct Struct_02018300_5 {
     char unknown_0_[0xc];
     int unknown_c_;
@@ -124,7 +124,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     }
     if (isSoundPlayed) {
         Struct_020e6e74 doorSounds = data_020e6e74;
-        PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, doorSounds.unknown_0_[door->typeData_2c_.unknown1_0_.unknown_2_0_], 0);
+        PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, doorSounds.soundEffectIndices_0_[door->typeData_2c_.unknown1_0_.unknown_2_0_], 0);
     }
     if (isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
         GameObject* protagonist = GameState::GetInstance()->GetProtagonist();

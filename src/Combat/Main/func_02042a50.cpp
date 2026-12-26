@@ -25,7 +25,7 @@ extern "C" ARM char* func_02043110(int arg0, int arg1) {
         var0 = GetFontSetForFontSize_020429bc(arg0);
     }
     if (var0 == NULL) return NULL;
-    if (var0->unknown_6_ <= arg1) return NULL;
-    return var0->unknown_c_ + arg1 * var0->unknown_0_;
+    if (var0->glyphCount_6_ <= arg1) return NULL;
+    return var0->pGlyphData_c_ + arg1 * var0->bytesPerGlyph_0_;
 }
 #endif

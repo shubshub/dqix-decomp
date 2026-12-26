@@ -15,8 +15,8 @@ struct Struct_0201c4d4_2 {
 };
 
 struct Struct_0201c1f8 {
-    unsigned char* unknown_0_;
-    int unknown_4_;
+    unsigned char* pEntries_0_;
+    int entryCapacity_4_;
     int unknown_8_;
     struct Struct_0201c4d4_2* unknown_c_;
     int unknown_10_;
@@ -29,9 +29,9 @@ struct Struct_0201c1f8 {
 extern "C" ARM void func_0201c4d4(struct Struct_0201c1f8* arg0, struct Struct_0201c4d4_2* arg1) {
     struct Struct_0201c4d4_2* var0;
 
-    if (arg0->unknown_0_) {
-        if (arg0->unknown_8_ < arg0->unknown_4_) {
-            (arg0->unknown_0_ + 0x1f)[(arg0->unknown_8_ - 1) * 0x20]++;
+    if (arg0->pEntries_0_) {
+        if (arg0->unknown_8_ < arg0->entryCapacity_4_) {
+            (arg0->pEntries_0_ + 0x1f)[(arg0->unknown_8_ - 1) * 0x20]++;
         }
     }
 

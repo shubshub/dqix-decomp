@@ -31,7 +31,7 @@ struct Struct_ov024_021fc068_6* GetCombatantByID(int unused, int id);
 
 struct Struct_ov024_021fc068_7 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int id_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	unsigned int unknown_8_0_ : 8;
 	unsigned int unknown_9_0_ : 2;
@@ -82,9 +82,9 @@ extern "C" ARM void func_ov024_021fc068(struct Struct_ov024_021fc068_2* arg0) {
 	if (var1->unknown_9_0_ == 1) return;
 	GetCombatantByID((int)arg0->unknown_0_, (short)arg0->unknown_128_);
 	float var2 = 50.0f;
-	if (var1->unknown_4_0_ == 0x27) {
+	if (var1->id_4_0_ == 0x27) {
 		var2 = 100.0f;
-	} else if (var1->unknown_4_0_ == 0x26 || var1->unknown_4_0_ == 0x54) {
+	} else if (var1->id_4_0_ == 0x26 || var1->id_4_0_ == 0x54) {
 		var2 = 50.0f;
 	}
 	struct Struct_ov024_021fc068_4 var3;

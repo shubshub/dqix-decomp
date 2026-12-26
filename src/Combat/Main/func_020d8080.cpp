@@ -8,7 +8,7 @@ struct QueueNode_0204693c {
     signed char isRunning_3_;
 };
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     short unknown_4_;
     short unknown_6_;
 };

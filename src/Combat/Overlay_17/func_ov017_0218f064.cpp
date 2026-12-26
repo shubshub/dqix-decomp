@@ -56,7 +56,7 @@ struct Struct_ov017_0218f064_5 {
     char unknown_158_[0x17a];
     unsigned char unknown_2d2_;
 };
-struct Struct_ov017_0218f064_7 { Object3D unknown_0_[11]; };
+struct Struct_ov017_0218f064_7 { Object3D partObjects_0_[11]; };
 #if defined(jpn)
 enum { Enum_ov017_0218f064_720 = 0x2c4, Enum_ov017_0218f064_724 = 0x2c8, Enum_ov017_0218f064_760 = 0x2ec };
 #else
@@ -170,31 +170,31 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     if (hasPartObjects) {
         Struct_ov017_0218f064_7* partObjects = (Struct_ov017_0218f064_7*)allocator->Allocate(0x764);
         if (!partObjects) func_020c9be0();
-        partObjects->unknown_0_[0].Initialize();
-        partObjects->unknown_0_[2].Initialize();
-        partObjects->unknown_0_[1].Initialize();
-        partObjects->unknown_0_[3].Initialize();
-        partObjects->unknown_0_[4].Initialize();
-        partObjects->unknown_0_[5].Initialize();
-        Object3D* var18 = &partObjects->unknown_0_[6];
+        partObjects->partObjects_0_[0].Initialize();
+        partObjects->partObjects_0_[2].Initialize();
+        partObjects->partObjects_0_[1].Initialize();
+        partObjects->partObjects_0_[3].Initialize();
+        partObjects->partObjects_0_[4].Initialize();
+        partObjects->partObjects_0_[5].Initialize();
+        Object3D* var18 = &partObjects->partObjects_0_[6];
         var18->Initialize();
-        Object3D* var19 = &partObjects->unknown_0_[7];
+        Object3D* var19 = &partObjects->partObjects_0_[7];
         var19->Initialize();
-        partObjects->unknown_0_[8].Initialize();
-        Object3D* var20 = &partObjects->unknown_0_[9];
+        partObjects->partObjects_0_[8].Initialize();
+        Object3D* var20 = &partObjects->partObjects_0_[9];
         var20->Initialize();
-        Object3D* var21 = &partObjects->unknown_0_[10];
+        Object3D* var21 = &partObjects->partObjects_0_[10];
         var21->Initialize();
         int partIndexBase = memberIndex * 12;
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x13, (GameObject*)&partObjects->unknown_0_[0]);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x14, (GameObject*)&partObjects->unknown_0_[1]);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x15, (GameObject*)&partObjects->unknown_0_[2]);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x16, (GameObject*)&partObjects->unknown_0_[3]);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x17, (GameObject*)&partObjects->unknown_0_[5]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x13, (GameObject*)&partObjects->partObjects_0_[0]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x14, (GameObject*)&partObjects->partObjects_0_[1]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x15, (GameObject*)&partObjects->partObjects_0_[2]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x16, (GameObject*)&partObjects->partObjects_0_[3]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x17, (GameObject*)&partObjects->partObjects_0_[5]);
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x18, (GameObject*)var18);
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x19, (GameObject*)var19);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1a, (GameObject*)&partObjects->unknown_0_[8]);
-        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1b, (GameObject*)&partObjects->unknown_0_[4]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1a, (GameObject*)&partObjects->partObjects_0_[8]);
+        SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1b, (GameObject*)&partObjects->partObjects_0_[4]);
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1c, (GameObject*)var20);
         SetGameObjectByIndex_0200fd38(gameState, partIndexBase + 0x1d, (GameObject*)var21);
     }

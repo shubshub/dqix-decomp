@@ -6,7 +6,7 @@ struct BattleAction_ov000_0215767c_7 { short unknown_0_; char unknown_2_[0x26]; 
 struct BattleAction_ov000_0215767c_5;
 struct ActionActor_ov000_0215767c_6 { char unknown_0_[0x1c]; short drainedCombatantIndex_1c_; char unknown_1e_[2]; short combatantIndex_20_; unsigned short currHP_22_; unsigned short currMP_24_; char unknown_26_[0xa]; ActionActor_ov000_0215767c_6* pNext_30_; };
 struct ActionTarget_ov000_0215767c_4 { char unknown_0_[0xe]; short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; char unknown_18_[8]; ActionTarget_ov000_0215767c_4* pNext_20_; };
-struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* unknown_20_; };
+struct ActionResult_ov000_021584e8 { char unknown_0_[0x20]; ActionResult_ov000_021584e8* pNext_20_; };
 struct Struct_ov000_0215a908 { char unknown_0_[0x8e00]; unsigned char actorCount_8e00_; unsigned char targetCount_8e01_; unsigned char resultCount_8e02_; char unknown_8e03_[0x21]; int actionCount_8e24_; };
 struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short rageTargetIndex_2e_; };
 struct Struct_02010088;
@@ -65,7 +65,7 @@ extern "C" ARM void EndRageAtGoneTargets_ov000_0215c4cc(Struct_ov000_0215a908* b
         ActionResult_ov000_021584e8* result = GetNextActionResult_ov000_0215e958(battle);
         if (!result) continue;
         memset(result, 0, 0x20);
-        result->unknown_20_ = 0;
+        result->pNext_20_ = 0;
         action->unknown_0_ = 0x3ab;
         actor->combatantIndex_20_ = enemyIndices[i];
         actor->currHP_22_ = enemy->currentStats_->primaryStats.currHP;

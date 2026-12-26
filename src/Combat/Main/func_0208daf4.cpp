@@ -33,8 +33,8 @@ struct Struct_0208daf4 {
 };
 
 struct Struct_02108fc8 {
-    int unknown_0_;
-    unsigned short* unknown_4_;
+    int isFound_0_;
+    unsigned short* pZoneId_4_;
     struct Struct_0208daf4* unknown_8_;
 };
 
@@ -47,7 +47,7 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
     unsigned short var5;
     struct Struct_0201d530* var6;
 
-    if (gZoneEntryEventScriptContext_02108fc8.unknown_0_ == 1) {
+    if (gZoneEntryEventScriptContext_02108fc8.isFound_0_ == 1) {
         return 0;
     }
 
@@ -55,7 +55,7 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
     var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 1)))->ToInt();
     var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 2)))->ToInt();
 
-    var5 = *gZoneEntryEventScriptContext_02108fc8.unknown_4_;
+    var5 = *gZoneEntryEventScriptContext_02108fc8.pZoneId_4_;
     if (var1 != var5 && var2 != var5) {
         return 0;
     }
@@ -76,6 +76,6 @@ extern "C" ARM int func_0208daf4(struct Struct_0201d530* arg0) {
     var6 = (Struct_0201d530*)((Script::Parameter*)(arg0 + 6))->ToVec3fix((Vector3i*)gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_1c_);
     gZoneEntryEventScriptContext_02108fc8.unknown_8_->unknown_28_ = (unsigned short)(int)(4096.0f * ((Script::Parameter*)var6)->ToFloat());
 
-    gZoneEntryEventScriptContext_02108fc8.unknown_0_ = 1;
+    gZoneEntryEventScriptContext_02108fc8.isFound_0_ = 1;
     return 1;
 }

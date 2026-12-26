@@ -8,13 +8,13 @@ struct Struct_020429e4 {
 };
 
 struct Struct_0203bebc {
-    unsigned short unknown_0_;
+    unsigned short bytesPerGlyph_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     char unknown_4_[2];
-    short unknown_6_;
-    Struct_020429e4* unknown_8_;
-    char* unknown_c_;
+    short glyphCount_6_;
+    Struct_020429e4* pGlyphCodes_8_;
+    char* pGlyphData_c_;
 };
 
 typedef Struct_0203bebc Struct_0203bebc;

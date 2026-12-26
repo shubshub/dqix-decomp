@@ -69,13 +69,13 @@ struct Struct_020bf79c_3 {
     unsigned int unknown_160_;
     void* unknown_164_;
     void* unknown_168_;
-    Type_01ff8b48_2 unknown_16c_;
+    Type_01ff8b48_2 readFunction_16c_;
     void* unknown_170_;
 };
 
 struct Struct_020bf79c_2 {
     void* unknown_0_[2];
-    Struct_020bf79c_3* unknown_8_;
+    Struct_020bf79c_3* pPlayer_8_;
     int unknown_c_;
     int unknown_10_;
     void* unknown_14_[6];
@@ -130,7 +130,7 @@ static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
 
 // USA: func_020bf79c
 extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
-    Struct_020bf79c_3* var0 = arg0->unknown_8_;
+    Struct_020bf79c_3* var0 = arg0->pPlayer_8_;
     int var1;
     long var2;
     unsigned int var3;
@@ -245,7 +245,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                     var16 = data_021103b0.unknown_8_;
                 }
 
-                var17 = var0->unknown_16c_(var0, var16, var12, var9 + var13 * var5);
+                var17 = var0->readFunction_16c_(var0, var16, var12, var9 + var13 * var5);
 
                 if (var17 != var12) {
                     var11 = 0;

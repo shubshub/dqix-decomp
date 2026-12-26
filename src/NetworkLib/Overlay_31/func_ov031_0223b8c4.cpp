@@ -7,8 +7,8 @@
 
 
 struct Struct_ov031_0223b8c4 {
-    Struct_ov031_0223b8c4* unknown_0_;
-    Struct_ov031_0223b8c4* unknown_4_;
+    Struct_ov031_0223b8c4* pPrevious_0_;
+    Struct_ov031_0223b8c4* pNext_4_;
     unsigned char* unknown_8_;
     unsigned char unknown_c_;
     char unknown_d_[3];
@@ -42,7 +42,7 @@ extern "C" ARM Struct_ov031_0223b8c4* func_ov031_0223b8c4(int arg0, int arg1, in
         var1 = &inline_ov031_0223b8c4(arg0)->unknown_200_;
         if (var1 != &inline_ov031_0223b8c4(arg0)->unknown_210_) {
             do {
-                Struct_ov031_0223b8c4* var3 = var1->unknown_4_;
+                Struct_ov031_0223b8c4* var3 = var1->pNext_4_;
                 unsigned char* var4 = var1->unknown_8_ + var1->unknown_c_ * 8;
                 if (var4 + arg1 * 8 <= var3->unknown_8_) {
                     var0->unknown_8_ = var4;
@@ -57,7 +57,7 @@ extern "C" ARM Struct_ov031_0223b8c4* func_ov031_0223b8c4(int arg0, int arg1, in
         var1 = &inline_ov031_0223b8c4(arg0)->unknown_210_;
         if (var1 != &inline_ov031_0223b8c4(arg0)->unknown_200_) {
             do {
-                Struct_ov031_0223b8c4* var5 = var1->unknown_0_;
+                Struct_ov031_0223b8c4* var5 = var1->pPrevious_0_;
                 unsigned char* var6 = var1->unknown_8_ - arg1 * 8;
                 if (var6 >= var5->unknown_8_ + var5->unknown_c_ * 8) {
                     var0->unknown_8_ = var6;

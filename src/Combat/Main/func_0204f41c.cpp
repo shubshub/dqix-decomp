@@ -8,7 +8,7 @@ struct Struct_0204f41c_2 {
 struct Struct_0204f41c {
     int unknown_0_;
     signed char unknown_4_;
-    signed char unknown_5_0_ : 6;
+    signed char codeLength_5_0_ : 6;
 };
 
 extern "C" int ParseTextTag_0204fc40(Struct_0204f41c_2* textWindow, const char** readPosition, const char* keyword, short* values, int valueCount);
@@ -102,7 +102,7 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
             short var11 = arg1 + var8;
             if (*arg6 < var11) *arg6 = var11;
             if (*arg7 < var10) *arg7 = var10;
-            var4 += var9->unknown_5_0_;
+            var4 += var9->codeLength_5_0_;
         } else {
             if (*var4 != ' ') {
                 func_0204df9c(arg0, GetFontGlyph_020425b4(0, arg8), arg1, arg2, var5, arg8);

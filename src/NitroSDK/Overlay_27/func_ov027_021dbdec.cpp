@@ -13,11 +13,11 @@ struct Struct_ov027_021dbdec {
 };
 
 struct Struct_ov027_021dbdec_2 {
-    unsigned short unknown_0_;
+    unsigned short commandId_0_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short eventType_8_;
     unsigned char unknown_a_[6];
     unsigned char unknown_10_[0x36 - 0x10];
     unsigned short unknown_36_;
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     Struct_ov027_021dbdec_2* var0 = (Struct_ov027_021dbdec_2*)arg0;
     Struct_ov027_021dbdec_4* var1 = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_;
 
-    switch (var0->unknown_0_) {
+    switch (var0->commandId_0_) {
     case 0:
         if (var0->unknown_2_ != 0) {
             var1->unknown_51c_(0x100, var0);
@@ -153,7 +153,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         if (var0->unknown_2_ != 0) {
             var1->unknown_51c_(0x100, var0);
         } else {
-            switch (var0->unknown_8_) {
+            switch (var0->eventType_8_) {
             case 3:
                 return;
 
@@ -244,7 +244,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
             var1->unknown_5e0_ = 0;
             var1->unknown_51c_(0xb, var0);
         } else {
-            switch (var0->unknown_8_) {
+            switch (var0->eventType_8_) {
             case 6:
                 var1->unknown_52a_ = 0;
                 var1->unknown_528_ = 1;

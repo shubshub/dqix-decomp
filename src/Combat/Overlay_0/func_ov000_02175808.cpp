@@ -22,14 +22,14 @@ struct Struct_ov000_021735d0_3 {
     char unknown_24_[0x158];
     int selectedMemberIndex_17c_;
     char unknown_180_[8];
-    TextWindowManager_0205d6a0 unknown_188_;
+    TextWindowManager_0205d6a0 windowManager_188_;
 #if defined(jpn)
     char unknown_18c_[0x1f98-0x18c];
 #else
     char unknown1_18c_[0x1d60-0x18c];
 #endif
     unsigned char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    signed char windowStackTop_1d68_;
     char unknown_1d69_[4];
     unsigned char unknown_1d6d_;
     char unknown_1d6e_[0x13];
@@ -79,10 +79,10 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
         Struct_ov000_02175808* var11 = FindPartyMemberPanel_ov000_02161318(arg0, var8->memberObjectIndices_f78_[var10]);
         if (var11) var11->unknown_10_[var11->unknown_18_] = 13;
     }
-    CloseTextWindows_0205d6a0(&arg0->unknown_188_, 1);
+    CloseTextWindows_0205d6a0(&arg0->windowManager_188_, 1);
     arg0->unknown_1d6d_ = 0;
-    ++arg0->unknown_1d68_;
-    arg0->unknown_1d60_[arg0->unknown_1d68_] = 0x17;
+    ++arg0->windowStackTop_1d68_;
+    arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0x17;
     int var12 = GetSelectedMemberPanel_ov000_0217f8c0(arg0);
     OpenPanelMenu_ov000_02176634(arg0, var12, 0x17, data_ov000_02183ff0, data_ov000_02184288[1]);
     arg0->unknown_1d81_ = 0;

@@ -25,7 +25,7 @@ extern "C" void* InitNoun_020e46c4(void* noun);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 
 struct Struct_ov004_02170010_2 {
-    short unknown_0_;
+    short medalsNeeded_0_;
     short unknown_2_;
 };
 extern struct Struct_ov004_02170010_2 gMiniMedalRewards_ov004_02170010[];
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
             func_020dcf7c(arg1->unknown_2_, gItemNounBuffers_ov004_02171024.unknown_4_);
             *(void**)((char*)var2 + 0x18) = gItemNounBuffers_ov004_02171024.unknown_4_;
 #endif
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, arg1->unknown_0_);
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, arg1->medalsNeeded_0_);
         }
     }
     return 0;

@@ -42,7 +42,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     short unknown_4_;
     short unknown_6_;
 };

@@ -35,7 +35,7 @@ struct Struct_ov017_021d15b0_4 { char unknown_0_[0x3b84]; void* unknown_3b84_; }
 struct Struct_ov017_021d1118 {
     char unknown_0_[4];
     unsigned char unknown_4_[14];
-    unsigned char unknown_12_0_ : 2;
+    unsigned char recipientIndex_12_0_ : 2;
     unsigned char unknown_12_2_ : 2;
     unsigned char unknown_12_4_ : 4;
     unsigned char unknown_13_0_ : 2;
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
     void* var0 = arg3->unknown_3b84_;
     int var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (!arg1->unknown_13_7_) {
-        if (var1 == arg1->unknown_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);
+        if (var1 == arg1->recipientIndex_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);
         return;
     }
     if (arg1->unknown_13_0_ == 2) {
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, S
         return;
     }
     if (arg1->unknown_13_0_ != 0) return;
-    if (arg1->unknown_12_2_ == 0 && var1 != arg1->unknown_12_0_) return;
+    if (arg1->unknown_12_2_ == 0 && var1 != arg1->recipientIndex_12_0_) return;
     Struct_ov017_021d15b0* var4 = arg2->unknown_74c0_;
     for (int var5 = 0; var5 < 3; var5++, var4++) {
         if (var4->unknown_6_ != arg0) continue;

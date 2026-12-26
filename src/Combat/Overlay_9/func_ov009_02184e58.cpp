@@ -1321,9 +1321,9 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var2 == -3)
         {
-            if (arg0->unknown_d95_ == 1)
+            if (arg0->isCompanion_d95_ == 1)
                 arg0->flags_d9c_ &= ~0x400;
-            else if (arg0->unknown_d95_ == 0)
+            else if (arg0->isCompanion_d95_ == 0)
                 #if defined(jpn)
                 *((unsigned char*)var0 + 0x6174) = 0;
 #else

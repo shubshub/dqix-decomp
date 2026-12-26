@@ -17,9 +17,9 @@ struct Struct_ov000_02180bac {
     int unknown_14_;
     int unknown_18_;
     char unknown_1c_[0x22 - 0x1c];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x26 - 0x23];
-    unsigned char unknown_26_;
+    unsigned char priority_26_;
     char unknown_27_[0x28 - 0x27];
 };
 
@@ -49,11 +49,11 @@ extern "C" ARM void func_ov000_02180bac(struct Struct_ov000_02180bac_2* arg0) {
         var0->unknown_14_ = arg0->unknown_930_ << 12;
         var0->unknown_18_ = 0x2000;
 #if defined(jpn)
-        var0->unknown_22_ = 0x44;
+        var0->destinationObjIndex_22_ = 0x44;
 #else
-        var0->unknown_22_ = 0x48;
+        var0->destinationObjIndex_22_ = 0x48;
 #endif
-        var0->unknown_26_ = 1;
+        var0->priority_26_ = 1;
         ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var0));
     }
     int var1 = (arg0->unknown_1d72_ & 0x400) ? 1 : 0;
@@ -66,11 +66,11 @@ extern "C" ARM void func_ov000_02180bac(struct Struct_ov000_02180bac_2* arg0) {
         var2->unknown_14_ = 0xc8000;
         var2->unknown_18_ = gWirelessMenuSpriteYPositions_ov000_021836a0[var3] << 12;
 #if defined(jpn)
-        var2->unknown_22_ = 0x78;
+        var2->destinationObjIndex_22_ = 0x78;
 #else
-        var2->unknown_22_ = 0;
+        var2->destinationObjIndex_22_ = 0;
 #endif
-        var2->unknown_26_ = 0;
+        var2->priority_26_ = 0;
         ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));
     }
 }

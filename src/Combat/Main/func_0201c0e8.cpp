@@ -7,7 +7,7 @@
 extern "C" ARM void* ConstructSPRSprite_0201c0e8(void* element)
 {
     Struct_02012fa4* sprite = new (element) Struct_02012fa4;
-    ((SPRSprite::Names*)(&sprite->unknown_14_))->Reset();
+    ((SPRSprite::Names*)(&sprite->animationNames_14_))->Reset();
     ((SPRSprite*)(sprite))->Reset();
     return element;
 }

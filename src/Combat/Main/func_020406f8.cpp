@@ -16,23 +16,23 @@ struct Struct_020406f8_2 {
 
 struct NPC_0203de84_2 {
     char unknown_0_[0x14];
-    struct Struct_020406f8* unknown_14_;
-    struct Struct_020406f8_2* unknown_18_;
-    struct Struct_020406f8_2* unknown_1c_;
+    struct Struct_020406f8* pSprite_14_;
+    struct Struct_020406f8_2* pModelObject_18_;
+    struct Struct_020406f8_2* pGameObject_1c_;
 };
 
 // USA: GetNPCPosition_020406f8
 extern "C" ARM void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc) {
-    if (npc->unknown_14_ != NULL) {
-        *outPosition = npc->unknown_14_->position_4_;
+    if (npc->pSprite_14_ != NULL) {
+        *outPosition = npc->pSprite_14_->position_4_;
         return;
     }
-    if (npc->unknown_18_ != NULL) {
-        *outPosition = npc->unknown_18_->position_44_;
+    if (npc->pModelObject_18_ != NULL) {
+        *outPosition = npc->pModelObject_18_->position_44_;
         return;
     }
-    if (npc->unknown_1c_ != NULL) {
-        *outPosition = npc->unknown_1c_->position_44_;
+    if (npc->pGameObject_1c_ != NULL) {
+        *outPosition = npc->pGameObject_1c_->position_44_;
         return;
     }
     {

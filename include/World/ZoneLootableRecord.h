@@ -17,7 +17,7 @@ struct Struct_02012fa4
     unsigned int unknown_8_;
     unsigned int unknown_c_;
     unsigned int unknown_10_;
-    SPRSpriteNames_0204719c unknown_14_;
+    SPRSpriteNames_0204719c animationNames_14_;
     unsigned int unknown_1c_[25];
     unsigned short tint_80_;
     unsigned short alpha_82_;

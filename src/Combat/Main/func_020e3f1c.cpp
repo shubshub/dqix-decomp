@@ -148,7 +148,7 @@ extern "C" void CloseMessageWindow_02043124(void* window);
 extern AllocatorUnion gMainHeap_02114e20;
 #if defined(jpn)
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     void* unknown_4_;
 };
 struct StringList_02072a68_2;

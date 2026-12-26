@@ -7,7 +7,7 @@ extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int isFromFront);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 
-struct OAMAllocation_ov031_02222ce4 { unsigned char unknown_0_[8]; void* unknown_8_; unsigned char oamCount_c_; };
+struct OAMAllocation_ov031_02222ce4 { unsigned char unknown_0_[8]; void* pOAMEntries_8_; unsigned char oamCount_c_; };
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 
 // USA: func_ov031_02223720

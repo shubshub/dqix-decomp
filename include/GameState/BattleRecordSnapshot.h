@@ -78,12 +78,12 @@ struct BattleRecords_02061c04 {
     unsigned int unknown_40_0_ : 24;
     unsigned int unknown_43_0_ : 8;
     unsigned int unknown_44_;
-    unsigned int unknown_48_;
+    unsigned int metalExperience_48_;
     unsigned char unknown_4c_[0x1c];
     PlayTimes_02061c04_2 unknown_68_;
     unsigned int unknown_70_[5];
-    unsigned int unknown_84_0_ : 10;
-    unsigned int unknown_85_2_ : 16;
+    unsigned int vocationChangeCount_84_0_ : 10;
+    unsigned int protagonistDefeatCount_85_2_ : 16;
     unsigned int unknown_87_2_ : 6;
     unsigned int unknown_88_0_ : 24;
     unsigned int unknown_8b_0_ : 8;

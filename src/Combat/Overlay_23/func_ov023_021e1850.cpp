@@ -7,8 +7,8 @@
 #include "Resource/Script.h"
 
 struct Struct_ov023_021ffa34 {
-    short unknown_0_;
-    int unknown_4_;
+    short idFilterCount_0_;
+    int pIdFilter_4_;
     int unknown_8_;
     int unknown_c_;
 };
@@ -25,8 +25,8 @@ extern "C" ARM void func_ov023_021e1850(int arg0, int arg1, const char* arg2, in
     if (var2 != NULL) {
         gItemSortListScriptContext_ov023_021ffa34.unknown_c_ = arg0;
         gItemSortListScriptContext_ov023_021ffa34.unknown_8_ = arg1;
-        gItemSortListScriptContext_ov023_021ffa34.unknown_4_ = arg3;
-        gItemSortListScriptContext_ov023_021ffa34.unknown_0_ = arg4;
+        gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_ = arg3;
+        gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_ = arg4;
         var1.Initialize();
         var1.SetOpcodeLookup(data_ov023_021fdc78);
         var1.Load(var2, var0);

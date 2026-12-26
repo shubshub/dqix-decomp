@@ -7,12 +7,12 @@
 extern unsigned short gSpriteTextureSizes_020e7a0c[];
 
 struct Struct_0203fd5c {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short offsetX_0_;
+    unsigned short offsetY_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     int unknown_8_;
-    char* unknown_c_;
+    char* pData_c_;
 };
 
 struct Struct_0203fd5c_2 {
@@ -25,11 +25,11 @@ struct Struct_0203fd5c_2 {
 };
 
 struct Struct_0203fd5c_3 {
-    char* unknown_0_;
+    char* pName_0_;
     unsigned int unknown_4_;
-    void* unknown_8_;
-    void* unknown_c_;
-    void* unknown_10_;
+    void* pNextFrameIndices_8_;
+    void* pFrameDurations_c_;
+    void* pFrameTextureIndices_10_;
 };
 
 struct Struct_0203fd5c_4 {
@@ -82,8 +82,8 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             var2->unknown_c_ = 0;
             var3 = var2->unknown_8_;
             for (; var4 < var7; var4++, var3++) {
-                memcpy(&var3->unknown_0_, arg3 + var1, 2);
-                memcpy(&var3->unknown_2_, arg3 + (var1 + 2), 2);
+                memcpy(&var3->offsetX_0_, arg3 + var1, 2);
+                memcpy(&var3->offsetY_2_, arg3 + (var1 + 2), 2);
                 memcpy(&var3->unknown_4_, arg3 + (var1 + 4), 2);
                 memcpy(&var3->unknown_6_, arg3 + (var1 + 6), 2);
                 var1 += 8;
@@ -92,7 +92,7 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
                     var3->unknown_8_ = var11 / 2;
                 else
                     var3->unknown_8_ = var11;
-                var3->unknown_c_ = arg3 + var1;
+                var3->pData_c_ = arg3 + var1;
                 var1 += var3->unknown_8_;
                 var2->unknown_c_ += var3->unknown_8_;
             }
@@ -103,9 +103,9 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             var9 = 0;
             var3 = var2->unknown_8_;
             for (; var4 < var7; var4++, var3++) {
-                char* var12 = var3->unknown_c_;
-                var3->unknown_c_ = var2->unknown_10_ + var9;
-                memcpy(var3->unknown_c_, var12, var3->unknown_8_);
+                char* var12 = var3->pData_c_;
+                var3->pData_c_ = var2->unknown_10_ + var9;
+                memcpy(var3->pData_c_, var12, var3->unknown_8_);
                 var9 += var3->unknown_8_;
             }
         }
@@ -132,7 +132,7 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             if (var14 % 4 != 0)
                 var14 = (var14 / 4 + 1) * 4;
             char* var15 = (char*)arg2->Allocate(var14);
-            var13->unknown_0_ = var15;
+            var13->pName_0_ = var15;
             strcpy(var15, var10);
         }
         for (var6 = 0; var6 < arg0->unknown_18_; var6++) {
@@ -141,14 +141,14 @@ extern "C" ARM void func_0203fd5c(Struct_0203fd5c_4* arg0, char* arg1, SafeAlloc
             unsigned int var17 = var16->unknown_4_;
             unsigned int var18 = var17 * 4;
             var1 += 4;
-            var16->unknown_8_ = arg2->Allocate(var18);
-            var16->unknown_c_ = arg2->Allocate(var18);
-            var16->unknown_10_ = arg2->Allocate(var18);
-            memcpy(var16->unknown_8_, arg3 + var1, var18);
+            var16->pNextFrameIndices_8_ = arg2->Allocate(var18);
+            var16->pFrameDurations_c_ = arg2->Allocate(var18);
+            var16->pFrameTextureIndices_10_ = arg2->Allocate(var18);
+            memcpy(var16->pNextFrameIndices_8_, arg3 + var1, var18);
             var1 += var17 * 4;
-            memcpy(var16->unknown_c_, arg3 + var1, var18);
+            memcpy(var16->pFrameDurations_c_, arg3 + var1, var18);
             var1 += var17 * 4;
-            memcpy(var16->unknown_10_, arg3 + var1, var18);
+            memcpy(var16->pFrameTextureIndices_10_, arg3 + var1, var18);
             var1 += var17 * 4;
         }
         arg0->unknown_0_ = 1;

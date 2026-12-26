@@ -27,7 +27,7 @@ struct ActionEffect_ov024_021f9874_6 {
 
 struct RankedAction_ov024_021f9874_7 {
     unsigned short actionId_0_;
-    signed char unknown_2_;
+    signed char itemIndex_2_;
     unsigned char unknown_3_;
     float score_4_;
     unsigned short mpCost_8_;
@@ -405,7 +405,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     {
         struct ActionListEntry_ov024_021f9874* candidate = tacticAI->pCandidate_648_;
         rankEntry.actionId_0_ = candidate->actionId_0_;
-        rankEntry.unknown_2_ = candidate->itemIndex_2_;
+        rankEntry.itemIndex_2_ = candidate->itemIndex_2_;
         rankEntry.unknown_3_ = candidate->unknown_3_;
         rankEntry.targetGroup_a_ = targetGroup;
         rankEntry.targetIndex_b_ = targetIndex;

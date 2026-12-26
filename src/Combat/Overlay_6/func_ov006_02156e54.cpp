@@ -36,7 +36,7 @@ struct Struct_ov006_02156e54_2 {
 struct Struct_ov006_02156e54 {
     Struct_ov006_02156e54_2 unknown_0_;
     int loadTaskId_70_;
-    short unknown_74_;
+    short itemId_74_;
     short x_76_;
     short y_78_;
     unsigned char unknown_7a_;

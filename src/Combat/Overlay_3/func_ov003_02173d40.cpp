@@ -52,7 +52,7 @@ extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* sav
 struct BGControlSave_02074bf4;
 extern "C" void RestoreSubBGControl_02074bf4(struct BGControlSave_02074bf4* save);
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     short unknown_4_;
     short unknown_6_;
 };

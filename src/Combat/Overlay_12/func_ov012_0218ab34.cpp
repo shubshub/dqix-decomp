@@ -22,7 +22,7 @@ struct Struct_ov012_0218ab34 {
 struct Struct_ov003_0215f4e4 {
     Struct_ov003_0215f4e4_2* pSelectedKey_0_;
     Struct_ov012_0218ab34* unknown_4_;
-    char* unknown_8_;
+    char* pText_8_;
     int textWidthLimit_c_;
     int unknown_10_;
     int textLengthLimit_14_;

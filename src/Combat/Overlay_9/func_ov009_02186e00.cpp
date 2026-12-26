@@ -97,7 +97,7 @@ struct Struct_ov003_0215f4e4_2 {
 struct Struct_ov003_0215f4e4 {
     Struct_ov003_0215f4e4_2* pSelectedKey_0_;
     void* unknown_4_;
-    char* unknown_8_;
+    char* pText_8_;
     int textWidthLimit_c_;
     int unknown_10_;
     int textLengthLimit_14_;
@@ -114,7 +114,7 @@ struct Struct_ov003_0215f4e4 {
 
     void inline_ov009_02186e00(char* arg0, int arg1)
     {
-        unknown_8_ = arg0;
+        pText_8_ = arg0;
         unknown_10_ = arg1;
     }
 };

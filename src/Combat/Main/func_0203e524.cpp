@@ -31,9 +31,9 @@ struct Struct_020406f8_2 {
 
 struct NPC_0203de84_2 {
     char unknown_0_[0x14];
-    struct Struct_020406f8* unknown_14_;
-    struct Struct_020406f8_2* unknown_18_;
-    struct Struct_020406f8_2* unknown_1c_;
+    struct Struct_020406f8* pSprite_14_;
+    struct Struct_020406f8_2* pModelObject_18_;
+    struct Struct_020406f8_2* pGameObject_1c_;
 };
 
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);

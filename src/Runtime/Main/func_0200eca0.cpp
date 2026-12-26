@@ -21,7 +21,7 @@ struct Struct_0200eca0 {
 
 struct Struct_0200eca0_3 {
     int unknown_0_;
-    const char* unknown_4_;
+    const char* pAcceptedType_4_;
     int unknown_8_;
     int unknown_c_;
 };
@@ -51,7 +51,7 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
         if (!arg0->pCatchRecord_c_) CallExceptionFailureHandler_0200efb8();
     }
     unsigned char* var2 = func_0200ea68(arg0, &var0, &var1);
-    var1.unknown_4_ = (const char*)(var2[1] | var2[2] << 8 | var2[3] << 16 | var2[4] << 24);
+    var1.pAcceptedType_4_ = (const char*)(var2[1] | var2[2] << 8 | var2[3] << 16 | var2[4] << 24);
     void* var3 = ReadUnsignedVariableLengthInt_0200d9e4(var2 + 5, &var1.unknown_8_);
     ReadSignedVariableLengthInt_0200d958(var3, &var1.unknown_c_);
     UnwindStackToAction_0200df80(arg0, &var0, var2);

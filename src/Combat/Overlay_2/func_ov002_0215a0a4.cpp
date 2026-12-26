@@ -23,7 +23,7 @@ struct Struct_ov002_02157d40_2;
 struct Struct_ov002_02157d40_6 {
     void* unknown_0_;
     unsigned char unknown_4_[12];
-    void* unknown_10_;
+    void* pTargetNoun_10_;
 };
 struct Struct_ov002_0215a0a4_5 {
     char* unknown_0_;
@@ -33,9 +33,9 @@ struct Struct_ov002_0215a0a4_5 {
 };
 struct Struct_ov002_0215a0a4_6 {
     unsigned char unknown_0_[Enum_ov002_0215a0a4_3000];
-    int unknown_bb8_;
-    int unknown_bbc_;
-    int unknown_bc0_;
+    int activeWindowId_bb8_;
+    int nextWindowId_bbc_;
+    int windowStep_bc0_;
     unsigned char unknown_bc4_[12];
     char* unknown_bd0_;
     char* unknown_bd4_;
@@ -171,9 +171,9 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
             arg0->unknown_1c28_ = 0x2333;
             arg0->unknown_2488_ = 0x2334;
         }
-        arg0->unknown_1000_.unknown_bb8_ = Enum_ov002_0215a0a4_38;
-        arg0->unknown_1000_.unknown_bbc_ = Enum_ov002_0215a0a4_17;
-        arg0->unknown_1000_.unknown_bc0_ = 0;
+        arg0->unknown_1000_.activeWindowId_bb8_ = Enum_ov002_0215a0a4_38;
+        arg0->unknown_1000_.nextWindowId_bbc_ = Enum_ov002_0215a0a4_17;
+        arg0->unknown_1000_.windowStep_bc0_ = 0;
         if (var12) {
             SpendMP_02048350((Struct_ov002_02157d40_8*)var3, var9->unknown_8_0_);
             if (IsLocalWirelessOn_0202b7d8(var2)) QueuePartyMemberStatusPacket_ov017_021c9e00(arg0->unknown_1c20_, 0, 0, 1);
@@ -201,7 +201,7 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
                     SetMessageString_02046574(var8, 2, inline_ov002_0215a0a4(var0));
 #if !defined(jpn)
                     InitPartyMemberNoun_020e4bf4(arg0->unknown_14_, var6[var10]);
-                    var8->unknown_10_ = arg0->unknown_14_;
+                    var8->pTargetNoun_10_ = arg0->unknown_14_;
 #endif
                     SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var8, 9, var0->obj3D_.unknown_4_);
                     FORMAT(var8, 0xc, ((int)((StringList*)(&arg0->unknown_20_))->GetString(var13)), var5 + Enum_ov002_0215a0a4_2144);
@@ -219,7 +219,7 @@ extern "C" ARM void func_ov002_0215a0a4(Struct_ov002_0215a0a4* arg0, Struct_ov00
             SetMessageString_02046574(var8, 2, inline_ov002_0215a0a4(var0));
 #if !defined(jpn)
             InitPartyMemberNoun_020e4bf4(arg0->unknown_14_, var0->obj3D_.unknown_4_);
-            var8->unknown_10_ = arg0->unknown_14_;
+            var8->pTargetNoun_10_ = arg0->unknown_14_;
 #endif
         }
         AppendText_02042058(var5 + Enum_ov002_0215a0a4_2144, (const char*)((int)((StringList*)(&arg0->unknown_20_))->GetString(0x2333)));

@@ -183,8 +183,8 @@ struct NPCSprite_02040774 { char unknown_0_[4]; int positionX_4_; int positionY_
 struct NPC_0203d028_15 {
     char unknown_0_[0x14];
     struct NPCSprite_02040774* pSprite_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
+    void* pModelObject_18_;
+    void* pGameObject_1c_;
 };
 extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15* npc, int x, int y, int z);
 

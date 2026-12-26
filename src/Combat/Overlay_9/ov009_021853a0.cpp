@@ -921,7 +921,7 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7e8_ = (Sprite_0205ac40_2*)arg1->Allocate(0x3e8);
     var0->unknown_7ec_ = (SpriteAnimationList_0205a254*)arg1->Allocate(8);
-    if (var0->unknown_d95_ != 0) return;
+    if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
     var0->unknown_b8_ = (SafeAllocator*)arg1->Allocate(0x28);
     var0->unknown_b4_->ResetAllocatorPointer();
@@ -1917,9 +1917,9 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
         }
         if (var2 == -3)
         {
-            if (arg0->unknown_d95_ == 1)
+            if (arg0->isCompanion_d95_ == 1)
                 arg0->flags_d9c_ &= ~0x400;
-            else if (arg0->unknown_d95_ == 0)
+            else if (arg0->isCompanion_d95_ == 0)
                 *((unsigned char*)var0 + 0x6174) = 0;
             SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
             return;
@@ -3337,7 +3337,7 @@ extern "C" ARM int func_ov009_0218aab0(CompanionCreationMenu_ov009_021842a0* arg
         var1 = arg0->nameLengths_d8a_[arg0->gender_da3_] - 1;
     } else if (memcmp(var0, data_ov009_0218bc85, 2) == 0) {
     } else if (memcmp(var0, data_ov009_0218bc88, 2) == 0) {
-        if (arg0->unknown_d95_ == 1) {
+        if (arg0->isCompanion_d95_ == 1) {
             func_ov009_0218b850(arg0);
             arg0->flags_d9c_ |= 0x8000;
         }

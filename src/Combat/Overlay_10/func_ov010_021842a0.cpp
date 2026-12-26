@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct StringList_020727d8 {
-    void* unknown_0_;
+    void* pEntries_0_;
     void* unknown_4_;
 };
 
