@@ -12,8 +12,8 @@ extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2* manager, int jingl
 
 extern struct MusicManager_02109bf4_2 gMusicManager_02109bf4;
 
-// USA: func_ov001_02163744
-extern "C" ARM int func_ov001_02163744(int arg0) {
-	QueueJingle_0209c830(&gMusicManager_02109bf4, GetScriptValueAsInt_ov017_021d60f4(arg0));
+// USA: RunQueueJingleScriptCommand_ov001_02163744
+extern "C" ARM int RunQueueJingleScriptCommand_ov001_02163744(int args) {
+	QueueJingle_0209c830(&gMusicManager_02109bf4, GetScriptValueAsInt_ov017_021d60f4(args));
 	return 1;
 }

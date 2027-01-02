@@ -28,42 +28,42 @@ struct Struct_ov001_02161754 { int objectType_0_; int objectIndex_4_; char unkno
 struct Struct_ov001_02165880_47 { char unknown_0_[4]; struct Struct_ov001_02161754* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_47 data_ov001_02165880;
 
-// USA: func_ov001_02161754
-extern "C" ARM int func_ov001_02161754(void* arg0) {
-    int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    if (var0 < 0) {
+// USA: RunRemoveEventObjectNPCScriptCommand_ov001_02161754
+extern "C" ARM int RunRemoveEventObjectNPCScriptCommand_ov001_02161754(void* args) {
+    int actorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    if (actorIndex < 0) {
         return 0;
     }
-    if (data_ov001_02165880.pEventObjectSlots_4_[var0].objectType_0_ != 6 && data_ov001_02165880.pEventObjectSlots_4_[var0].objectType_0_ != 2) {
-        return 0;
-    }
-
-    void* var1 = GetNPCManager_0203cf4c();
-    struct NPCManager_0203dce4_2* var2 = (struct NPCManager_0203dce4_2*)var1;
-    struct NPC_0203dce4* var3 = GetNPCByIndex_0203dce4(var2, data_ov001_02165880.pEventObjectSlots_4_[var0].objectIndex_4_);
-    if (var3 == NULL) {
+    if (data_ov001_02165880.pEventObjectSlots_4_[actorIndex].objectType_0_ != 6 && data_ov001_02165880.pEventObjectSlots_4_[actorIndex].objectType_0_ != 2) {
         return 0;
     }
 
-    if (*(int*)((char*)var3 + 0x14) != 0) {
-        int var4 = GetNPCData_02040528(&var3->flags_0_);
-        struct NPCSpriteCache_0204027c_2* var5 = (struct NPCSpriteCache_0204027c_2*)GetNPCSpriteCache_0203d004(var1);
-        char var6[0x10];
+    void* npcManagerAddress = GetNPCManager_0203cf4c();
+    struct NPCManager_0203dce4_2* npcManager = (struct NPCManager_0203dce4_2*)npcManagerAddress;
+    struct NPC_0203dce4* npc = GetNPCByIndex_0203dce4(npcManager, data_ov001_02165880.pEventObjectSlots_4_[actorIndex].objectIndex_4_);
+    if (npc == NULL) {
+        return 0;
+    }
+
+    if (*(int*)((char*)npc + 0x14) != 0) {
+        int npcData = GetNPCData_02040528(&npc->flags_0_);
+        struct NPCSpriteCache_0204027c_2* spriteCache = (struct NPCSpriteCache_0204027c_2*)GetNPCSpriteCache_0203d004(npcManagerAddress);
+        char spriteFileName[0x10];
 #if defined(jpn)
-        sprintf(var6, gNPCSpriteFileNameFormat_ov001_021657d4, var4 + 16);
+        sprintf(spriteFileName, gNPCSpriteFileNameFormat_ov001_021657d4, npcData + 16);
 #else
-        sprintf(var6, gNPCSpriteFileNameFormat_ov001_021657d4, var4 + 4);
+        sprintf(spriteFileName, gNPCSpriteFileNameFormat_ov001_021657d4, npcData + 4);
 #endif
-        int var7 = FindNPCSpriteSlotByName_02040404(var5, var6);
-        ReleaseNPCSpriteSlot_0204039c((struct Struct_0204039c*)var5, var7);
+        int spriteSlotIndex = FindNPCSpriteSlotByName_02040404(spriteCache, spriteFileName);
+        ReleaseNPCSpriteSlot_0204039c((struct Struct_0204039c*)spriteCache, spriteSlotIndex);
     } else {
-        if (var3->pModelObject_18_ != 0) {
-            ((Object3D*)((unsigned char*)var3->pModelObject_18_))->Destroy();
-            ResetNPCModelObject_0204128c((struct Struct_0203d028_10*)var3->pModelObject_18_);
+        if (npc->pModelObject_18_ != 0) {
+            ((Object3D*)((unsigned char*)npc->pModelObject_18_))->Destroy();
+            ResetNPCModelObject_0204128c((struct Struct_0203d028_10*)npc->pModelObject_18_);
         }
     }
 
-    ResetNPC_02040504(&var3->flags_0_);
-    SetNPCByIndex_0203dd10((Struct_0203dd10*)var2, data_ov001_02165880.pEventObjectSlots_4_[var0].objectIndex_4_, 0);
+    ResetNPC_02040504(&npc->flags_0_);
+    SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, data_ov001_02165880.pEventObjectSlots_4_[actorIndex].objectIndex_4_, 0);
     return 1;
 }

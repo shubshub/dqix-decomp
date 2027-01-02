@@ -4,17 +4,17 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(int actorIndex);
 extern "C" void* QueueActorPathStartCommand_ov001_0215a42c(void* actorState, int arg1);
 
-// USA: func_ov001_0215c4fc
-extern "C" ARM int func_ov001_0215c4fc(void* arg0, int arg1) {
-    int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    void* var1 = GetEventActorState_ov001_0215ab20(var0);
-    if (var1 == NULL) {
+// USA: RunStartActorPathScriptCommand_ov001_0215c4fc
+extern "C" ARM int RunStartActorPathScriptCommand_ov001_0215c4fc(void* args, int argCount) {
+    int actorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    void* actorState = GetEventActorState_ov001_0215ab20(actorIndex);
+    if (actorState == NULL) {
         return 0;
     }
     int var2 = 0;
-    if (arg1 >= 2) {
-        var2 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
+    if (argCount >= 2) {
+        var2 = GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x8);
     }
-    QueueActorPathStartCommand_ov001_0215a42c(var1, var2);
+    QueueActorPathStartCommand_ov001_0215a42c(actorState, var2);
     return 1;
 }

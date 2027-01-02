@@ -74,7 +74,7 @@ extern "C" void UpdateNextPageMarker_020456d0(Struct_020456d0*);
 extern "C" void UpdateMessageAutoAdvance_02065920(unsigned char*, unsigned int);
 extern "C" void UpdateMessageWindowChoice_020676e0(void* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
-extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
+extern "C" void SetFieldRecoveryRequest_ov017_0218d7b0(unsigned char* gameResources, char* recoveryRequest);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void func_ov016_0218b5c0(int arg0, signed char arg1);
@@ -301,7 +301,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 var2.hasAilmentCure_1_ = window->isAilmentCureSkipped_19c7_ == 0;
                 var2.recoveryAmount_2_ = *(unsigned short*)(windowView + REGION_VALUE(0x174e, 0x187e));
                 var2.isWholeParty_4_ = 1;
-                func_ov017_0218d7b0(((unsigned char*)GetGameResources()), (char*)&var2);
+                SetFieldRecoveryRequest_ov017_0218d7b0(((unsigned char*)GetGameResources()), (char*)&var2);
                 *(int*)(windowView + REGION_VALUE(0x44, 0x78)) = *(int*)(windowView + REGION_VALUE(0x44, 0x78)) + 1;
                 return;
             } else if (glyphCode == REGION_VALUE(0xff1e, 0xff1c)) {

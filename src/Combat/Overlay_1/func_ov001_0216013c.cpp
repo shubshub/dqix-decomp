@@ -25,34 +25,34 @@ struct Struct_ov001_0216013c_2 {
     void* pSprite_14_;
 };
 
-// USA: func_ov001_0216013c
-extern "C" ARM int func_ov001_0216013c(int arg0) {
-    arg0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    int var0 = data_ov001_02165880.pEventObjectSlots_4_[arg0].objectType_0_;
+// USA: RunStopActorMoveAnimationScriptCommand_ov001_0216013c
+extern "C" ARM int RunStopActorMoveAnimationScriptCommand_ov001_0216013c(int args) {
+    args = GetScriptValueAsInt_ov017_021d60f4(args);
+    int objectType = data_ov001_02165880.pEventObjectSlots_4_[args].objectType_0_;
 
-    if (var0 == 2 || var0 == 6) {
-        void* var1 = 0;
+    if (objectType == 2 || objectType == 6) {
+        void* npc = 0;
         if (data_ov001_02165880.pEventObjectSlots_4_ != 0) {
-            var1 = data_ov001_02165880.pEventObjectSlots_4_[arg0].pObject_c_;
+            npc = data_ov001_02165880.pEventObjectSlots_4_[args].pObject_c_;
         }
-        if (var1 == 0) {
+        if (npc == 0) {
             return 0;
         }
-        if (((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_ != 0) {
-            SetNPCSpriteWalkAnimationEnabled_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_, 0);
+        if (((struct Struct_ov001_0216013c_2*)npc)->pSprite_14_ != 0) {
+            SetNPCSpriteWalkAnimationEnabled_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)npc)->pSprite_14_, 0);
         }
-        if (((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_ != 0) {
-            SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->pSprite_14_, 1.0f);
+        if (((struct Struct_ov001_0216013c_2*)npc)->pSprite_14_ != 0) {
+            SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)npc)->pSprite_14_, 1.0f);
         }
-    } else if (var0 == 1 || var0 == 0 || (unsigned int)(var0 - 4) <= 1) {
-        void* var2 = 0;
+    } else if (objectType == 1 || objectType == 0 || (unsigned int)(objectType - 4) <= 1) {
+        void* object = 0;
         if (data_ov001_02165880.pEventObjectSlots_4_ != 0) {
-            var2 = data_ov001_02165880.pEventObjectSlots_4_[arg0].pObject_c_;
+            object = data_ov001_02165880.pEventObjectSlots_4_[args].pObject_c_;
         }
-        if (var2 == 0) {
+        if (object == 0) {
             return 0;
         }
-        ((Object3D*)var2)->MaybeSetRegularAnimation((char const*)&gStandAnimationName_ov001_02165769, 0);
+        ((Object3D*)object)->MaybeSetRegularAnimation((char const*)&gStandAnimationName_ov001_02165769, 0);
     }
 
     return 1;

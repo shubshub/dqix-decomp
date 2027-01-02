@@ -11,11 +11,11 @@ static const int kName=0x4136, kFlag=0x413b;
 static const int kName=0x4356, kFlag=0x435b;
 #endif
 
-// USA: func_ov017_0218d7b0
-extern "C" ARM void func_ov017_0218d7b0(unsigned char* arg0, char* arg1) {
-	if (!arg1) return;
-	ClearFieldRecoveryRequest_ov017_0218d7fc(arg0 + kName);
-	memcpy(arg0 + kName, arg1, 6);
-	arg0[kFlag] = 1;
+// USA: SetFieldRecoveryRequest_ov017_0218d7b0
+extern "C" ARM void SetFieldRecoveryRequest_ov017_0218d7b0(unsigned char* gameResources, char* recoveryRequest) {
+	if (!recoveryRequest) return;
+	ClearFieldRecoveryRequest_ov017_0218d7fc(gameResources + kName);
+	memcpy(gameResources + kName, recoveryRequest, 6);
+	gameResources[kFlag] = 1;
 	QueueWirelessLockRequest_020e3368((unsigned char*)GetWirelessLockTable_020e2ff8(), 1);
 }

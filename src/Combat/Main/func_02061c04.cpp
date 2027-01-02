@@ -118,7 +118,7 @@ extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
 extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int, int, int);
 extern "C" void SetCurrentTriggerAreaId_ov017_02198f70(void*, int);
 extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520(void);
-extern "C" void func_ov017_0218d7b0(unsigned char*, char*);
+extern "C" void SetFieldRecoveryRequest_ov017_0218d7b0(unsigned char*, char*);
 struct Struct_02061c04_14 { unsigned int unknown_0_0_ : 17; unsigned int unknown_2_1_ : 1; };
 
 struct FlagManager_0205faf4_3;
@@ -1292,7 +1292,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var17.recoveryAmount_10_ = action->unknown_8_;
         var17.unknown_12_ = (action->unknown_a_ == 0);
         void *var186 = GetGameResources();
-        func_ov017_0218d7b0((unsigned char*)var186, (char*)&var17.unknown_e_);
+        SetFieldRecoveryRequest_ov017_0218d7b0((unsigned char*)var186, (char*)&var17.unknown_e_);
         return 1;
     }
     case 0xd6: {

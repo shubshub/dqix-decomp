@@ -6,47 +6,47 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 extern "C" int TryChooseEnemyActionSlot_0208a03c(void* actionChooser, int slotIndex, int actorIndex, int* targetCount, int targetIndices);
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(int battle, int actorIndex, int actionId, int targetIndices);
 
-// USA: func_0208a5d8
-extern "C" ARM int func_0208a5d8(int* arg0, int arg1, int* arg2, int arg3) {
-    unsigned char var0;
-    GameState* var1;
-    GameObject* var2;
-    struct ModifiableCombatStats* var3;
-    unsigned char* var4;
-    char* var5;
-    struct Random* var6;
-    unsigned char var7;
-    unsigned char var8;
-    unsigned char var9;
-    unsigned char var10;
-    unsigned char var11;
+// USA: ChoosePairCyclingEnemyAction_0208a5d8
+extern "C" ARM int ChoosePairCyclingEnemyAction_0208a5d8(int* actionChooser, int actorIndex, int* targetCount, int targetIndices) {
+    unsigned char i;
+    GameState* gameState;
+    GameObject* enemy;
+    struct ModifiableCombatStats* currentStats;
+    unsigned char* pairIndex;
+    char* monsterBattleData;
+    struct Random* random;
+    unsigned char isOddSlotFirst;
+    unsigned char isOddSlotSecond;
+    unsigned char evenSlotIndex;
+    unsigned char firstSlotIndex;
+    unsigned char secondSlotIndex;
 
-    var1 = GameState::GetInstance();
-    var2 = GetEnemyByIndex_0200fea4(var1, arg1);
-    var5 = *(char**)((char*)var2 + 0x148);
-    var3 = var2->currentStats_;
-    var4 = (unsigned char*)((char*)var3 + 0x38);
-    *var4 = *var4 % 3u;
-    var0 = 0;
-    var6 = (struct Random*)*arg0;
+    gameState = GameState::GetInstance();
+    enemy = GetEnemyByIndex_0200fea4(gameState, actorIndex);
+    monsterBattleData = *(char**)((char*)enemy + 0x148);
+    currentStats = enemy->currentStats_;
+    pairIndex = (unsigned char*)((char*)currentStats + 0x38);
+    *pairIndex = *pairIndex % 3u;
+    i = 0;
+    random = (struct Random*)*actionChooser;
 
-    while (var0 < 3) {
-        var7 = NextRandom(var6) & 1;
-        var8 = var7 ^ 1;
-        var9 = *var4 * 2;
-        var10 = var9 + var7;
-        var11 = var9 + var8;
-        *var4 = *var4 + 1;
-        *var4 = *var4 % 3u;
-        if (TryChooseEnemyActionSlot_0208a03c(arg0, var10, arg1, arg2, arg3) != 0) {
-            return *(unsigned short*)(var5 + var10 * 2 + 0x18);
+    while (i < 3) {
+        isOddSlotFirst = NextRandom(random) & 1;
+        isOddSlotSecond = isOddSlotFirst ^ 1;
+        evenSlotIndex = *pairIndex * 2;
+        firstSlotIndex = evenSlotIndex + isOddSlotFirst;
+        secondSlotIndex = evenSlotIndex + isOddSlotSecond;
+        *pairIndex = *pairIndex + 1;
+        *pairIndex = *pairIndex % 3u;
+        if (TryChooseEnemyActionSlot_0208a03c(actionChooser, firstSlotIndex, actorIndex, targetCount, targetIndices) != 0) {
+            return *(unsigned short*)(monsterBattleData + firstSlotIndex * 2 + 0x18);
         }
-        if (TryChooseEnemyActionSlot_0208a03c(arg0, var11, arg1, arg2, arg3) != 0) {
-            return *(unsigned short*)(var5 + var11 * 2 + 0x18);
+        if (TryChooseEnemyActionSlot_0208a03c(actionChooser, secondSlotIndex, actorIndex, targetCount, targetIndices) != 0) {
+            return *(unsigned short*)(monsterBattleData + secondSlotIndex * 2 + 0x18);
         }
-        var0 = var0 + 1;
+        i = i + 1;
     }
-    *arg2 = 0;
-    *arg2 = CollectEnemyActionTargets_ov000_02154a04(*arg0, arg1, 2, arg3);
+    *targetCount = 0;
+    *targetCount = CollectEnemyActionTargets_ov000_02154a04(*actionChooser, actorIndex, 2, targetIndices);
     return 2;
 }

@@ -5,8 +5,8 @@ struct Struct_ov001_0215942c { int unknown_0_; struct Struct_ov001_02157964_3 po
 
 extern "C" void AddActorMotionPoint_ov001_02157964(void*, struct Struct_ov001_02157964_3);
 
-// USA: func_ov001_0215942c
-extern "C" ARM int func_ov001_0215942c(struct Struct_ov001_0215942c* arg0, void* arg1) {
-    AddActorMotionPoint_ov001_02157964((char*)arg1 + 0x11c, arg0->position_4_);
+// USA: UpdateActorPathPointCommand_ov001_0215942c
+extern "C" ARM int UpdateActorPathPointCommand_ov001_0215942c(struct Struct_ov001_0215942c* command, void* actorState) {
+    AddActorMotionPoint_ov001_02157964((char*)actorState + 0x11c, command->position_4_);
     return 0;
 }

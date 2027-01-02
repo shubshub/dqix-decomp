@@ -6,26 +6,26 @@ extern "C" void SetScriptRefFloat_ov017_021d6148(void* value, float number);
 
 struct Struct_ov001_0215ffc0 { char unknown_0_[0x80]; int rotationX_80_, rotationY_84_, rotationZ_88_; };
 
-// USA: func_ov001_0215ffc0
-extern "C" ARM int func_ov001_0215ffc0(char* arg0, int arg1) {
-    char* var0 = arg0;
-    arg0 = arg0 + 8;
-    int var1 = GetScriptValueAsInt_ov017_021d60f4(var0);
-    Struct_ov001_0215ffc0* var2 = (Struct_ov001_0215ffc0*)GetEventActorState_ov001_0215ab20(var1);
-    if (var2 == NULL) return 0;
-    float var3 = (float)var2->rotationX_80_ / 4096.0f;
-    float var4 = (float)var2->rotationY_84_ / 4096.0f;
-    float var5 = (float)var2->rotationZ_88_ / 4096.0f;
-    if (arg1 >= 2) {
-        SetScriptRefFloat_ov017_021d6148(arg0, var3);
-        arg0 += 8;
+// USA: SetScriptRefToActorRotation_ov001_0215ffc0
+extern "C" ARM int SetScriptRefToActorRotation_ov001_0215ffc0(char* args, int argCount) {
+    char* actorIndexArg = args;
+    args = args + 8;
+    int actorIndex = GetScriptValueAsInt_ov017_021d60f4(actorIndexArg);
+    Struct_ov001_0215ffc0* actorState = (Struct_ov001_0215ffc0*)GetEventActorState_ov001_0215ab20(actorIndex);
+    if (actorState == NULL) return 0;
+    float rotationX = (float)actorState->rotationX_80_ / 4096.0f;
+    float rotationY = (float)actorState->rotationY_84_ / 4096.0f;
+    float rotationZ = (float)actorState->rotationZ_88_ / 4096.0f;
+    if (argCount >= 2) {
+        SetScriptRefFloat_ov017_021d6148(args, rotationX);
+        args += 8;
     }
-    if (arg1 >= 3) {
-        SetScriptRefFloat_ov017_021d6148(arg0, var4);
-        arg0 += 8;
+    if (argCount >= 3) {
+        SetScriptRefFloat_ov017_021d6148(args, rotationY);
+        args += 8;
     }
-    if (arg1 >= 4) {
-        SetScriptRefFloat_ov017_021d6148(arg0, var5);
+    if (argCount >= 4) {
+        SetScriptRefFloat_ov017_021d6148(args, rotationZ);
     }
     return 1;
 }

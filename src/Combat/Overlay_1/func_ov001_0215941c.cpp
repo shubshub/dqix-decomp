@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_0215941c
-extern "C" ARM int func_ov001_0215941c(char* arg0, char* arg1) {
-	*(int*)(arg1 + 0x1dc) = *(int*)(arg0 + 0x10);
+// USA: UpdateActorPathDurationCommand_ov001_0215941c
+extern "C" ARM int UpdateActorPathDurationCommand_ov001_0215941c(char* command, char* actorState) {
+	*(int*)(actorState + 0x1dc) = *(int*)(command + 0x10);
 	return 0;
 }

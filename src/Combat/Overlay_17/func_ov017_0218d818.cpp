@@ -12,7 +12,7 @@ extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" void ClearFieldRecoveryRequest_ov017_0218d7fc(unsigned char* recoveryRequest);
 struct WirelessLock_0208ab34_2;
 extern "C" void func_020e3468(struct WirelessLock_0208ab34_2* arg0, int arg1);
-extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
+extern "C" void SetFieldRecoveryRequest_ov017_0218d7b0(unsigned char* gameResources, char* recoveryRequest);
 
 extern "C" void RecoverFieldParty_ov017_0218d2f0(int hasRevival, int hasAilmentCure, int recoveryAmount, int isWholeParty);
 
@@ -31,6 +31,6 @@ extern "C" ARM void UpdateFieldRecoveryRequest_ov017_0218d818(unsigned char* gam
 		recoveryRequest[0] = *(unsigned short*)(gameResources + Enum_ov017_0218d818_17238);
 		recoveryRequest[1] = *(unsigned short*)(gameResources + Enum_ov017_0218d818_17240);
 		recoveryRequest[2] = *(unsigned short*)(gameResources + Enum_ov017_0218d818_17242);
-		func_ov017_0218d7b0(gameResources, (char*)recoveryRequest);
+		SetFieldRecoveryRequest_ov017_0218d7b0(gameResources, (char*)recoveryRequest);
 	}
 }

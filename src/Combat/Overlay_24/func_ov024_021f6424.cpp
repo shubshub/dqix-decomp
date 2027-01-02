@@ -9,32 +9,32 @@ extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
 extern unsigned short gInitialPartyCombatantIndices_ov024_021feb04;
 
-// USA: func_ov024_021f6424
-extern "C" ARM int func_ov024_021f6424(int* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-	unsigned short var0[4];
-	unsigned short* var1 = var0;
-	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feb04;
-	int var3 = 4;
+// USA: SelectPartyTargetsForSweetBreath_ov024_021f6424
+extern "C" ARM int SelectPartyTargetsForSweetBreath_ov024_021f6424(int* targetSelector, int actorIndex, int actionData, int* count, void* targetIndices) {
+	unsigned short partyIndices[4];
+	unsigned short* destination = partyIndices;
+	unsigned short* source = &gInitialPartyCombatantIndices_ov024_021feb04;
+	int remaining = 4;
 	do {
-		unsigned short* var4 = var1++;
-		*var4 = *var2++;
-	} while (--var3);
+		unsigned short* slot = destination++;
+		*slot = *source++;
+	} while (--remaining);
 
-	int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var0, 4, 1);
-	if (var5 <= 0) return 0;
-	if (!IsReverseCycleOnFewMembers_ov024_021ede2c(arg0)) return 0;
+	int partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(*targetSelector, partyIndices, 4, 1);
+	if (partyCount <= 0) return 0;
+	if (!IsReverseCycleOnFewMembers_ov024_021ede2c(targetSelector)) return 0;
 
 	int var6 = 0;
-	for (int var7 = 0; var7 < var5; var7++) {
-		GameObject* var8 = GetCombatantByID(*arg0, *(short*)&var0[var7]);
-		if (var8 && !IsAsleep_020882f8((unsigned char*)var8->currentStats_)) {
+	for (int i = 0; i < partyCount; i++) {
+		GameObject* member = GetCombatantByID(*targetSelector, *(short*)&partyIndices[i]);
+		if (member && !IsAsleep_020882f8((unsigned char*)member->currentStats_)) {
 			var6 = 1;
 			break;
 		}
 	}
 	if (!var6) return 0;
 
-	*arg3 = var5;
-	memcpy(arg4, var0, 8);
+	*count = partyCount;
+	memcpy(targetIndices, partyIndices, 8);
 	return 1;
 }
