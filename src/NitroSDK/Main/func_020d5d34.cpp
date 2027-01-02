@@ -34,12 +34,12 @@ struct WirelessRecordShare_020d5d34
 extern "C" int CheckWirelessState_020d424c(int stateCount, ...);
 extern "C" void func_020ca458(unsigned long value, void* dst, unsigned long size);
 extern "C" int SetWirelessReceiveCallback_020d4770(unsigned short receiverIndex, Type_020d42e0 callback, void* callbackData);
-extern "C" int func_020d59bc(Type_020d42e0 arg0, void* arg1, const unsigned short* arg2,
-                             unsigned short arg3, unsigned short arg4, unsigned short arg5,
+extern "C" int SendWirelessData_020d59bc(Type_020d42e0 callback, void* callbackData, const unsigned short* sendData,
+                             unsigned short size, unsigned short consoleMask, unsigned short receiverIndex,
                              unsigned short arg6);
-extern "C" void func_020d6318(void* arg0);
+extern "C" void HandleWirelessRecordShareSendResult_020d6318(void* replyRecord);
 extern "C" void func_020d63f0(void* arg0);
-extern "C" void func_020d651c(void* arg0);
+extern "C" void HandleWirelessRecordShareGuestEvent_020d651c(void* notice);
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 extern "C" unsigned short GetWirelessConnectedMask_020d46fc();
 extern "C" unsigned char CountSetBits_020d1ae4(unsigned int bits);
@@ -95,7 +95,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
         {
             int sendResult;
             recordShare->receiveIndex_808_ = (recordShare->receiveIndex_808_ + 1) & 3;
-            sendResult = func_020d59bc(func_020d6318, recordShare, (unsigned short*)&recordShare->buffers_0_[i], recordShare->packetSize_814_,
+            sendResult = SendWirelessData_020d59bc(HandleWirelessRecordShareSendResult_020d6318, recordShare, (unsigned short*)&recordShare->buffers_0_[i], recordShare->packetSize_814_,
                                 recordShare->consoleMask_80e_ & connectedMask, recordShare->receiverIndex_816_, 1);
             if (sendResult == 7)
             {
@@ -112,7 +112,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
     else
     {
         recordShare->sendIndex_80a_ = 3;
-        SetWirelessReceiveCallback_020d4770(receiverIndex, func_020d651c, recordShare);
+        SetWirelessReceiveCallback_020d4770(receiverIndex, HandleWirelessRecordShareGuestEvent_020d651c, recordShare);
     }
     return 0;
 }

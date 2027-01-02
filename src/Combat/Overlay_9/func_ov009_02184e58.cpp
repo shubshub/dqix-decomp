@@ -605,11 +605,11 @@ struct Struct_ov009_02185634_6 {
     char unknown_a4_[0xa8 - 0xa4];
     char itemTable_c8_[0xc0 - 0xa8];
     char stringList_e0_[0xd8 - 0xc0];
-    int unknown_d8_;
+    int pTextBuffer_d8_;
     char unknown_dc_[0xee - 0xdc];
     short unknown_ee_;
     char unknown_f0_[0xf8 - 0xf0];
-    SafeAllocator* unknown_f8_;
+    SafeAllocator* pBannedWordAllocator_f8_;
 #else
     SafeAllocator allocators_0_[9];
     SafeAllocator* pModelAllocator_b4_;
@@ -778,7 +778,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, var4, &var5);
         menu->allocators_0_[5].Reset();
         ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(var4), var5);
-        menu->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
+        menu->pTextBuffer_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
         func_020de848(menu->itemTable_c8_);
         func_020e0484(menu->itemTable_c8_, &menu->allocators_0_[4], gItemDataPath_020f2a38, gCompanionCreationItemIds_ov009_0218ab48, 0x29, 1);
 #else
@@ -1223,7 +1223,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
 #if defined(jpn)
         func_ov009_02185888(menu->unknown_dc_);
         InitBannedWordChecker_ov009_021847ec(menu->unknown_dc_);
-        menu->unknown_f8_ = &menu->allocators_0_[7];
+        menu->pBannedWordAllocator_f8_ = &menu->allocators_0_[7];
         menu->unknown_ee_ = 1;
         func_ov009_02185c58(menu->unknown_dc_);
 #endif

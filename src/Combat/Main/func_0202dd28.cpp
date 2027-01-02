@@ -3,7 +3,7 @@
 extern "C" int StopWirelessRecordShare_020d5f88(void* recordShare);
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 extern "C" int ResetWirelessDriver_020d5004(int callback);
-extern "C" void func_0202d614(unsigned short* arg0);
+extern "C" void HandleLocalWirelessResetResult_0202d614(unsigned short* replyRecord);
 
 extern char gLocalWirelessLink_021015a0;
 extern char gWirelessRecordShare_02102be0;
@@ -18,7 +18,7 @@ extern "C" ARM void ResetLocalWirelessLink_0202dd28(void) {
     }
 
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
-    int result = ResetWirelessDriver_020d5004((int)func_0202d614);
+    int result = ResetWirelessDriver_020d5004((int)HandleLocalWirelessResetResult_0202d614);
     if (result == 2) {
         result = 1;
     } else {

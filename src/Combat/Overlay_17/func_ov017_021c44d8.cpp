@@ -15,7 +15,7 @@ struct Struct_ov017_021c44d8 {
     unsigned char skinColor_7_;
     unsigned char gender_8_;
     unsigned char unknown_9_;
-    short unknown_a_;
+    short armModelId_a_;
     short widthScale_c_;
     short heightScale_e_;
     signed char recipientIndex_10_;
@@ -28,32 +28,32 @@ struct Struct_ov017_021c44d8_2 {
     unsigned char eyeColor_14_4_ : 4;
     unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
-    short unknown_16_;
+    short armModelId_16_;
     short widthScale_18_;
     short heightScale_1a_;
 };
 
-// USA: func_ov017_021c44d8
-extern "C" ARM void func_ov017_021c44d8(int arg0, struct Struct_ov017_021c44d8* arg1, GameState* arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
-    if (arg1->recipientIndex_10_ >= 0) {
-        signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-        if (arg1->recipientIndex_10_ != var0) return;
+// USA: HandlePartyMemberBodyAppearancePacket_ov017_021c44d8
+extern "C" ARM void HandlePartyMemberBodyAppearancePacket_ov017_021c44d8(int senderIndex, struct Struct_ov017_021c44d8* packet, GameState* gameState, int gameResources, struct LocalWireless_0202c1a4* wireless) {
+    if (packet->recipientIndex_10_ >= 0) {
+        signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+        if (packet->recipientIndex_10_ != protagonistObjectIndex) return;
     }
-    unsigned char var1 = arg1->memberIndex_4_;
-    signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-    if (var1 == var2) return;
+    unsigned char memberIndex = packet->memberIndex_4_;
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (memberIndex == protagonistObjectIndex) return;
 
-    GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var1);
-    if (!var3) return;
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMemberBase) return;
 
-    struct Struct_ov017_021c44d8_2* var4 = (struct Struct_ov017_021c44d8_2*)GetAppearance_02052e2c((struct Struct_02052e2c*)var3);
-    if (!var4) return;
+    struct Struct_ov017_021c44d8_2* appearance = (struct Struct_ov017_021c44d8_2*)GetAppearance_02052e2c((struct Struct_02052e2c*)partyMemberBase);
+    if (!appearance) return;
 
-    var4->hairColor_15_0_ = arg1->hairColor_5_;
-    var4->eyeColor_14_4_ = arg1->eyeColor_6_;
-    var4->skinColor_14_1_ = arg1->skinColor_7_;
-    var4->gender_14_0_ = arg1->gender_8_;
-    var4->unknown_16_ = arg1->unknown_a_;
-    var4->widthScale_18_ = arg1->widthScale_c_;
-    var4->heightScale_1a_ = arg1->heightScale_e_;
+    appearance->hairColor_15_0_ = packet->hairColor_5_;
+    appearance->eyeColor_14_4_ = packet->eyeColor_6_;
+    appearance->skinColor_14_1_ = packet->skinColor_7_;
+    appearance->gender_14_0_ = packet->gender_8_;
+    appearance->armModelId_16_ = packet->armModelId_a_;
+    appearance->widthScale_18_ = packet->widthScale_c_;
+    appearance->heightScale_1a_ = packet->heightScale_e_;
 }

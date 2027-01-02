@@ -123,7 +123,7 @@ struct Struct_020aaf84_6 {
     char unknown_0_[0x543c];
     char unknown_543c_[0x7c];
     char unknown_54b8_[0x5a68 - 0x54b8];
-    unsigned char unknown_5a68_;
+    unsigned char errorType_5a68_;
     char unknown_5a69_[0x5c0c - 0x5a69];
     char unknown_5c0c_[0x110];
     char unknown_5d1c_[0x6fbc - 0x5d1c];
@@ -150,7 +150,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     Struct_020aaf84_7* body;
     gameState = GameState::GetInstance();
     gameStateView = (Struct_020aaf84_6*)gameState;
-    gameStateView->unknown_5a68_ = 0;
+    gameStateView->errorType_5a68_ = 0;
     isLoadSucceeded = 1;
     if (!ReadSaveHeader_020a94f8(&header, isQuickSave != 0)) isLoadSucceeded = 0;
     BackgroundLoader::AddLockGlobal();
@@ -161,7 +161,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     if (!ReadSaveMemory_02075910(bodyOffset, body, 0x6f60, 0)) isLoadSucceeded = 0;
     if (!strcmp(header.formatVersion_8_, gSaveFormatVersion_020f1bf0) && isLoadSucceeded) {
         if (ComputeCRC32_01ff85b8(body->partyData_4_, 0x6f5c) != body->checksum_0_) {
-            gameStateView->unknown_5a68_ = isQuickSave ? 3 : 2;
+            gameStateView->errorType_5a68_ = isQuickSave ? 3 : 2;
             isLoadSucceeded = 0;
         }
     }

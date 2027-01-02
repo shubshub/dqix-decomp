@@ -8,7 +8,7 @@ struct Struct_0203bb6c_2 {
 
 struct Struct_0203bb6c {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short tileAttributes_4_;
 };
 
 // JPN: func_0203bb6c
@@ -23,6 +23,6 @@ extern "C" ARM void func_0203bb6c(Struct_0203bb6c_2* arg0, Struct_0203bb6c* arg1
     } else {
         arg1->unknown_0_ = ((arg5 & 0x1ff) << 16) | ((arg6 & 0xff) | 0x4000 | 0x80000000) | arg2;
     }
-    arg1->unknown_4_ = (unsigned short)(var0 | ((arg3 & 3) << 10) | ((arg7 & 0xf) << 12));
+    arg1->tileAttributes_4_ = (unsigned short)(var0 | ((arg3 & 3) << 10) | ((arg7 & 0xf) << 12));
 }
 #endif

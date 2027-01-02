@@ -16,26 +16,26 @@ struct Struct_ov017_021d00c8 {
     short itemIds_6_[6];
 };
 
-// USA: func_ov017_021d00c8
-extern "C" ARM void func_ov017_021d00c8(int arg0, char* arg1, GameState* arg2) {
-    struct Struct_ov017_021d00c8* var0 = (struct Struct_ov017_021d00c8*)(arg1 + 4);
-    int var1 = var0->memberIndex_0_;
-    unsigned char* var2 = (unsigned char*)GetParty_02010828(arg2);
-    int var3;
-    for (var3 = 0; var3 < var2[0xf7c]; var3++) {
-        unsigned char* var4 = var2 + var3;
-        if (var1 == var4[0xf78]) return;
+// USA: HandlePartyMemberHeldItemsPacket_ov017_021d00c8
+extern "C" ARM void HandlePartyMemberHeldItemsPacket_ov017_021d00c8(int senderIndex, char* packet, GameState* gameState) {
+    struct Struct_ov017_021d00c8* body = (struct Struct_ov017_021d00c8*)(packet + 4);
+    int memberIndex = body->memberIndex_0_;
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    int i;
+    for (i = 0; i < party[0xf7c]; i++) {
+        unsigned char* partyEntry = party + i;
+        if (memberIndex == partyEntry[0xf78]) return;
     }
 
-    GameObject* var5 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var1);
-    if (!var5) return;
-    int var6 = func_02053c6c((unsigned char*)var5);
-    if (!var6) return;
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMemberBase) return;
+    int memberData = func_02053c6c((unsigned char*)partyMemberBase);
+    if (!memberData) return;
 
-    char* var7 = (char*)var6 + 0x454;
-    unsigned char var8 = var0->startSlot_4_;
-    unsigned char var9 = var0->count_5_;
-    for (int var10 = 0; var10 < var9; var10++) {
-        *(short*)(var7 + (var8 + var10) * 2) = var0->itemIds_6_[var10];
+    char* heldItems = (char*)memberData + 0x454;
+    unsigned char startSlot = body->startSlot_4_;
+    unsigned char count = body->count_5_;
+    for (int i = 0; i < count; i++) {
+        *(short*)(heldItems + (startSlot + i) * 2) = body->itemIds_6_[i];
     }
 }

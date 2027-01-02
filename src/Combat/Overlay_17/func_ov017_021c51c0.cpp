@@ -31,36 +31,36 @@ struct Struct_ov017_021c51c0 {
 	unsigned short openDoorMask_12_;
 };
 
-// USA: func_ov017_021c51c0
-extern "C" ARM void func_ov017_021c51c0(int arg0, Struct_ov017_021c51c0* arg1, GameState* arg2, unsigned char* arg3, struct LocalWireless_0202c1a4* arg4) {
+// USA: HandleZoneEntryReplyPacket_ov017_021c51c0
+extern "C" ARM void HandleZoneEntryReplyPacket_ov017_021c51c0(int senderIndex, Struct_ov017_021c51c0* packet, GameState* gameState, unsigned char* gameResources, struct LocalWireless_0202c1a4* wireless) {
 #if defined(jpn)
  enum {Enum_ov017_021c51c0_1804=0x4fc};
 #else
  enum {Enum_ov017_021c51c0_1804=0x70c};
 #endif
-	unsigned char* var0 = arg3 + 0x3000;
-	void* var1 = *(void**)(var0 + Enum_ov017_021c51c0_1804);
-	void* var2 = GetZoneEntry_0200fd0c(arg2);
-	signed char var3 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-	if (arg1->recipientIndex_4_ != var3) return;
+	unsigned char* resourcesBase = gameResources + 0x3000;
+	void* zoneLoadTask = *(void**)(resourcesBase + Enum_ov017_021c51c0_1804);
+	void* zoneEntry = GetZoneEntry_0200fd0c(gameState);
+	signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+	if (packet->recipientIndex_4_ != protagonistObjectIndex) return;
 
-	*(unsigned char*)((char*)var1 + 0xb) = 1;
+	*(unsigned char*)((char*)zoneLoadTask + 0xb) = 1;
 
-	if (arg1->arrivalSyncType_5_ == 1) {
-		void* var4 = func_0205ec34();
-		if (func_0206dfb0((int)var4, (unsigned char*)var4 + 0x8c, arg1->doneFlagOffsetOrBattleZoneId_8_ + 0x38e) == 0) {
-			*(int*)((char*)var2 + 0x24) = arg1->eventOrBattleId_6_;
+	if (packet->arrivalSyncType_5_ == 1) {
+		void* flagManager = func_0205ec34();
+		if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, packet->doneFlagOffsetOrBattleZoneId_8_ + 0x38e) == 0) {
+			*(int*)((char*)zoneEntry + 0x24) = packet->eventOrBattleId_6_;
 		}
-	} else if (arg1->arrivalSyncType_5_ == 2) {
-		*(int*)((char*)var2 + 0x28) = arg1->eventOrBattleId_6_;
-		*(int*)((char*)var2 + 0x2c) = arg1->doneFlagOffsetOrBattleZoneId_8_;
+	} else if (packet->arrivalSyncType_5_ == 2) {
+		*(int*)((char*)zoneEntry + 0x28) = packet->eventOrBattleId_6_;
+		*(int*)((char*)zoneEntry + 0x2c) = packet->doneFlagOffsetOrBattleZoneId_8_;
 	}
 
-	if (IsLocalWirelessGuest_0202c540(arg4) != 0 && arg0 == 0) {
-		SetHostDayTimer_020103c8((int)arg2, arg1->dayTimer_c_);
+	if (IsLocalWirelessGuest_0202c540(wireless) != 0 && senderIndex == 0) {
+		SetHostDayTimer_020103c8((int)gameState, packet->dayTimer_c_);
 		LightingManager::GetInstance();
 	}
 
-	*(unsigned short*)((char*)var1 + 0xe) = arg1->brokenPotOrBarrelMask_10_;
-	*(unsigned short*)((char*)var1 + 0x10) = arg1->openDoorMask_12_;
+	*(unsigned short*)((char*)zoneLoadTask + 0xe) = packet->brokenPotOrBarrelMask_10_;
+	*(unsigned short*)((char*)zoneLoadTask + 0x10) = packet->openDoorMask_12_;
 }

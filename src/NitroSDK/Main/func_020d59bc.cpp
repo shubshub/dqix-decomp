@@ -24,41 +24,41 @@ struct Struct_020d59bc_2 {
     struct Struct_020d59bc* pStatus_4_;
 };
 
-// USA: func_020d59bc
-extern "C" ARM int func_020d59bc(int arg0, int arg1, const void* arg2, unsigned int arg3,
-                                 unsigned short arg4, unsigned short arg5, unsigned short arg6) {
+// USA: SendWirelessData_020d59bc
+extern "C" ARM int SendWirelessData_020d59bc(int callback, int callbackData, const void* sendData, unsigned int size,
+                                 unsigned short consoleMask, unsigned short receiverIndex, unsigned short arg6) {
     int var0 = 1;
-    struct Struct_020d59bc* var1 = ((struct Struct_020d59bc_2*)GetWirelessDriver_020d41d8())->pStatus_4_;
-    int var2 = CheckWirelessState_020d424c(2, 9, 0xa);
-    if (var2 != 0) {
-        return var2;
+    struct Struct_020d59bc* status = ((struct Struct_020d59bc_2*)GetWirelessDriver_020d41d8())->pStatus_4_;
+    int result = CheckWirelessState_020d424c(2, 9, 0xa);
+    if (result != 0) {
+        return result;
     }
-    InvalidateDataCacheRange(&var1->unknown_188_, 2);
-    if (var1->unknown_188_ == 0) {
-        InvalidateDataCacheRange(&var1->consoleMask_182_, 2);
-        var0 = var1->consoleMask_182_;
-        InvalidateDataCacheRange(&var1->unknown_86_, 2);
+    InvalidateDataCacheRange(&status->unknown_188_, 2);
+    if (status->unknown_188_ == 0) {
+        InvalidateDataCacheRange(&status->consoleMask_182_, 2);
+        var0 = status->consoleMask_182_;
+        InvalidateDataCacheRange(&status->unknown_86_, 2);
     }
-    if (arg2 == 0) {
+    if (sendData == 0) {
         return 6;
     }
     if (var0 == 0) {
         return 7;
     }
-    InvalidateDataCacheRange(&var1->unknown_7c_, 2);
-    if (arg2 == var1->unknown_7c_) {
+    InvalidateDataCacheRange(&status->unknown_7c_, 2);
+    if (sendData == status->unknown_7c_) {
         return 6;
     }
-    if (arg3 > 0x200) {
+    if (size > 0x200) {
         return 6;
     }
-    if (arg3 == 0) {
+    if (size == 0) {
         return 6;
     }
-    CleanCacheRange(arg2, arg3);
-    var2 = SendWirelessCommand_020d40bc(0xf, 7, arg2, arg3, arg4, arg5, arg6, arg0, arg1);
-    if (var2 == 0) {
-        var2 = 2;
+    CleanCacheRange(sendData, size);
+    result = SendWirelessCommand_020d40bc(0xf, 7, sendData, size, consoleMask, receiverIndex, arg6, callback, callbackData);
+    if (result == 0) {
+        result = 2;
     }
-    return var2;
+    return result;
 }

@@ -9,8 +9,8 @@ unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 extern "C" unsigned short GetWirelessConnectedMask_020d46fc(void);
 extern "C" void func_020ca390(int, void*, unsigned int);
-extern "C" int func_020d59bc(void* arg0, void* arg1, void* arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, int arg6);
-extern "C" int func_020d6318(void*);
+extern "C" int SendWirelessData_020d59bc(void* callback, void* callbackData, void* sendData, unsigned short size, unsigned short consoleMask, unsigned short receiverIndex, int arg6);
+extern "C" int HandleWirelessRecordShareSendResult_020d6318(void*);
 
 struct Struct_020d66dc {
     unsigned short sequenceNumbers_0_[4];
@@ -60,7 +60,7 @@ extern "C" ARM void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1) {
         unsigned short var6 = (unsigned short)(arg0->unknown_800_.unknown_e_ & var1);
         unsigned short var7 = arg0->unknown_800_.receiverIndex_16_;
         unsigned short var8 = arg0->unknown_800_.packetSize_14_;
-        int var9 = func_020d59bc((void*)func_020d6318, arg0, &arg0->buffers_0_[var2], var8, var6, var7, 1);
+        int var9 = SendWirelessData_020d59bc((void*)HandleWirelessRecordShareSendResult_020d6318, arg0, &arg0->buffers_0_[var2], var8, var6, var7, 1);
 
         if (var9 == 7) {
             arg0->unknown_800_.sequenceNumbers_0_[var2] = 0xffff;

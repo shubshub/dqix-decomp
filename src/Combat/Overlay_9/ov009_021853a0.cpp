@@ -394,7 +394,7 @@ struct Struct_ov009_021842a0_6 {
     char unknown_a4_[0xa8 - 0xa4];
     char unknown_c8_[0xc0 - 0xa8];
     char unknown_e0_[0xd8 - 0xc0];
-    int unknown_d8_;
+    int pTextBuffer_d8_;
     char unknown_dc_[0xee - 0xdc];
     short unknown_ee_;
     char unknown_f0_[0xf8 - 0xf0];
@@ -404,14 +404,14 @@ struct Struct_ov009_021842a0_6 {
     Struct_ov009_02185634_3 unknown_2b4_;
     Struct_ov006_02158478_3 unknown_370_[1];
     Struct_ov006_02158478_3 unknown_450_[4];
-    void* unknown_7d0_;
-    void* unknown_7d4_;
+    void* pMainCharacterData_7d0_;
+    void* pSubCharacterData_7d4_;
     Struct_ov009_02185634_5* unknown_7d8_;
-    Struct_ov008_02184a4c_8* unknown_7dc_;
-    void* unknown_7e0_;
+    Struct_ov008_02184a4c_8* pMainMetatiles_7dc_;
+    void* pMainSpriteList_7e0_;
     Struct_ov009_02185634_5* unknown_7e4_;
     Struct_ov008_02184a4c_8* unknown_7e8_;
-    void* unknown_7ec_;
+    void* pSubSpriteList_7ec_;
     void* unknown_7f0_[2];
     void* unknown_7f8_;
     void* unknown_7fc_;
@@ -529,7 +529,7 @@ struct Struct_ov009_02187b34 {
 
 struct Struct_ov005_0215840c_3 {
     char unknown_0_[0x488];
-    Struct_ov009_02187b34 unknown_488_;
+    Struct_ov009_02187b34 appearance_488_;
 };
 
 struct Struct_ov009_02187b34_2 {
@@ -551,7 +551,7 @@ struct Struct_ov009_0218aa28 {
 struct Struct_ov009_021842a0_7 {
     char unknown_0_[(0xa0)];
     SafeAllocator* unknown_b4_;
-    SafeAllocator* unknown_b8_;
+    SafeAllocator* pArchiveAllocators_b8_;
     char unknown_bc_[(0xc0-0xa8)];
     char unknown_e0_[0x18];
     char unknown_f8_[(0x7bc-0xd8)];
@@ -566,7 +566,7 @@ struct Struct_ov009_021842a0_7 {
     signed char unknown_c58_;
     unsigned char unknown_c59_;
     char unknown_c5a_[2];
-    int unknown_c5c_[3];
+    int loadTaskIds_c5c_[3];
     char unknown_c68_[0x70];
     Object3D unknown_cd8_;
     unsigned char unknown_d84_;
@@ -1527,7 +1527,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, var4, &var5);
         menu->unknown_0_[5].Reset();
         ((StringList*)(menu->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&menu->unknown_0_[5]), (const void*)(var4), var5);
-        menu->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
+        menu->pTextBuffer_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
         func_020de848(menu->unknown_c8_);
         const int var99 = 0x29;
         func_020e0484(menu->unknown_c8_, &menu->unknown_0_[4], gItemDataPath_020f2a38, gCompanionCreationItemIds_ov009_0218ab48, var99, 1);
@@ -1769,24 +1769,24 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[1]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
             menu->unknown_d9c_ &= ~0x1000;
 
-            menu->unknown_7d0_ = menu->unknown_0_[0].Allocate(0x1000);
+            menu->pMainCharacterData_7d0_ = menu->unknown_0_[0].Allocate(0x1000);
             Struct_ov006_02158478_3* window;
             unsigned int screenDataSize = 0x200;
             for (int i = 0; i < 1; i++)
             {
                 window = &menu->unknown_370_[i];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->unknown_0_[0], (int)menu->unknown_7d0_, screenDataSize);
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->unknown_0_[0], (int)menu->pMainCharacterData_7d0_, screenDataSize);
                 window->unknown_4_ = &menu->unknown_138_[2];
             }
             menu->unknown_1f8_.pBGLayers_98_ = &menu->unknown_138_[2];
             menu->unknown_1f8_.bgLayerCount_b2_ = 1;
             SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&menu->unknown_1f8_, (TextWindow_0205cf78_2*)menu->unknown_370_, 1);
 
-            menu->unknown_7d4_ = menu->unknown_0_[2].Allocate(0x400);
+            menu->pSubCharacterData_7d4_ = menu->unknown_0_[2].Allocate(0x400);
             for (int i = 0; i < 4; i++)
             {
                 window = &menu->unknown_450_[i];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->unknown_0_[2], (int)menu->unknown_7d4_,
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)window, &menu->unknown_0_[2], (int)menu->pSubCharacterData_7d4_,
                                        gCompanionCreationSubTextWindowScreenDataSizes_ov009_0218a9a4[i]);
                 window->unknown_4_ = &menu->unknown_138_[5];
             }
@@ -1797,19 +1797,19 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             int i;
             ((OBJSpriteSet*)((char*)menu->unknown_7d8_))->Reset();
             menu->unknown_7d8_->isSubScreen_50_ = 0;
-            menu->unknown_7d8_->inline_ov009_02185634_2(menu->unknown_7dc_, 6);
-            menu->unknown_7d8_->pSpriteList_3c_ = menu->unknown_7e0_;
+            menu->unknown_7d8_->inline_ov009_02185634_2(menu->pMainMetatiles_7dc_, 6);
+            menu->unknown_7d8_->pSpriteList_3c_ = menu->pMainSpriteList_7e0_;
             for (i = 0; i < 6; i++)
-                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&menu->unknown_7dc_[i]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->unknown_7e0_))->Reset();
+                ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&menu->pMainMetatiles_7dc_[i]))->Reset();
+            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->pMainSpriteList_7e0_))->Reset();
 
             ((OBJSpriteSet*)((char*)menu->unknown_7e4_))->Reset();
             menu->unknown_7e4_->inline_ov009_02185634(1);
             menu->unknown_7e4_->inline_ov009_02185634_2(menu->unknown_7e8_, 0x19);
-            menu->unknown_7e4_->pSpriteList_3c_ = menu->unknown_7ec_;
+            menu->unknown_7e4_->pSpriteList_3c_ = menu->pSubSpriteList_7ec_;
             for (int i = 0; i < 0x19; i++)
                 ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)&menu->unknown_7e8_[i]))->Reset();
-            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->unknown_7ec_))->Reset();
+            ((OBJSpriteSet::List*)((SpriteList_02043368*)menu->pSubSpriteList_7ec_))->Reset();
 
             menu->unknown_d90_ = loader->QueueLoadFile(((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(1000), NULL);
             menu->unknown_c59_++;
@@ -2463,10 +2463,10 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         menu->unknown_d9c_ |= 0x10000;
         StopMusic_0209c678((MusicManager_02109bf4_4*)gMusicManager_02109bf4, 120);
         menu->unknown_c59_ = 1;
-        int* taskId = menu->unknown_c5c_;
+        int* taskId = menu->loadTaskIds_c5c_;
         for (unsigned char i = 0; i < 3; i++)
             *taskId++ = -1;
-        SafeAllocator* allocator = menu->unknown_b8_;
+        SafeAllocator* allocator = menu->pArchiveAllocators_b8_;
         for (unsigned char i = 0; i < 2; i++, allocator++)
             allocator->Reset();
         break;
@@ -2488,9 +2488,9 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         short wingsFileStringId = menu->unknown_da3_ * 100 + 2001;
         short shownFileStringId = menu->unknown_da3_ * 100 + 2002;
         Struct_ov009_0218aa98 loadList = gInitialHeroCreationRevealLoadList_ov009_0218aa98;
-        loadList.entries_0_[0].pAllocator_0_ = menu->unknown_b8_;
+        loadList.entries_0_[0].pAllocator_0_ = menu->pArchiveAllocators_b8_;
         loadList.entries_0_[0].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(shownFileStringId);
-        loadList.entries_0_[1].pAllocator_0_ = &menu->unknown_b8_[1];
+        loadList.entries_0_[1].pAllocator_0_ = &menu->pArchiveAllocators_b8_[1];
         loadList.entries_0_[1].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(wingsFileStringId);
         loadList.entries_0_[2].pAllocator_0_ = menu->unknown_b4_;
         loadList.entries_0_[2].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->unknown_e0_))->GetString(0x898);
@@ -2503,7 +2503,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
                 taskId = loader->QueueLoadFile(entry->pFileName_4_, entry->pAllocator_0_);
             else
                 taskId = loader->QueueLoadFileInGP2(gp2, entry->pFileName_4_, entry->pAllocator_0_);
-            menu->unknown_c5c_[entry->taskIndex_8_] = taskId;
+            menu->loadTaskIds_c5c_[entry->taskIndex_8_] = taskId;
         }
         menu->unknown_c59_ = 3;
         break;
@@ -2511,7 +2511,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
     case 3:
     {
         int isLoadDone = 1;
-        int* taskId = menu->unknown_c5c_;
+        int* taskId = menu->loadTaskIds_c5c_;
         for (unsigned char i = 0; i < 3; i++, taskId++)
         {
             if (*taskId != -1 && loader->GetTaskStatus(*taskId) == 0)
@@ -2523,7 +2523,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
     }
     case 4:
     {
-        int* taskId = menu->unknown_c5c_;
+        int* taskId = menu->loadTaskIds_c5c_;
         for (unsigned char i = 0; i < 3; i++, taskId++)
         {
             if (*taskId == -1)
@@ -2545,12 +2545,12 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
                 switch (i)
                 {
                 case 0:
-                    loadInfo.allocator = menu->unknown_b8_;
+                    loadInfo.allocator = menu->pArchiveAllocators_b8_;
                     loadInfo.packageID = 1;
                     shownObject->LoadFromCHRArchive(&loadInfo);
                     break;
                 case 1:
-                    loadInfo.allocator = &menu->unknown_b8_[1];
+                    loadInfo.allocator = &menu->pArchiveAllocators_b8_[1];
                     menu->unknown_878_.LoadFromCHRArchive(&loadInfo);
                     break;
                 case 2:
@@ -2571,7 +2571,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         Vector3fix rotation;
         memset(&rotation, 0, sizeof(rotation));
         rotation = shownObject->rotation_;
-        Struct_ov009_02187b34* appearance = &menu->unknown_d88_->unknown_488_;
+        Struct_ov009_02187b34* appearance = &menu->unknown_d88_->appearance_488_;
         int x;
         int y;
         short widthScale = appearance->widthScale_18_;
@@ -2693,7 +2693,7 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
 
         if (arg0->unknown_d9c_ & 0x20000) {
             unsigned char var9 = arg0->unknown_da3_;
-            Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->unknown_488_;
+            Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->appearance_488_;
             unsigned char var11 = arg0->unknown_da4_[var9];
             GetBodyTypeScale_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
             SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);

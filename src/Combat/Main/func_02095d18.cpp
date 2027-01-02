@@ -11,7 +11,7 @@ struct Struct_02095d18 {
     unsigned char unknown_3_;
     short unknown_4_;
     short unknown_6_;
-    unsigned short* unknown_8_;
+    unsigned short* pGlyphCodes_8_;
     char* unknown_c_;
 };
 
@@ -105,7 +105,7 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
     for (unsigned char var1 = 0; var1 < var4; var1++) {
         Struct_02095d18* var13 = var5[var1];
         if (var13 != NULL) {
-            var13->unknown_8_ = (unsigned short*)((char*)var13 + (int)var13->unknown_8_);
+            var13->pGlyphCodes_8_ = (unsigned short*)((char*)var13 + (int)var13->pGlyphCodes_8_);
             var13->unknown_c_ = (char*)var13 + (int)var13->unknown_c_;
         }
     }
@@ -146,7 +146,7 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
     for (unsigned char var1 = 0; var1 < var4; var1++) {
         Struct_02095d18* var13 = var5[var1];
         if (var13 != NULL) {
-            unsigned short* var23 = var13->unknown_8_;
+            unsigned short* var23 = var13->pGlyphCodes_8_;
             for (short var24 = 0; var24 < var13->unknown_6_; var24++) {
                 int var25 = 0;
                 for (short var26 = 0; var26 < var22; var26++) {
@@ -159,7 +159,7 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
                 if (var25 == 0) {
                     int var27 = 0;
                     Struct_02095d18* var28 = GetFontSetForFontSize_020429bc(var11);
-                    unsigned short* var29 = &var28->unknown_8_[0xd2];
+                    unsigned short* var29 = &var28->pGlyphCodes_8_[0xd2];
                     unsigned short var30 = *var23;
                     short var31 = var28->unknown_6_;
                     for (short var26 = 0xd2; var26 < var31; var26++) {
@@ -191,8 +191,8 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
     var33.unknown_2_ = var13->unknown_2_;
     var33.unknown_3_ = var13->unknown_3_;
     var33.unknown_4_ = var13->unknown_4_;
-    var33.unknown_8_ = (unsigned short*)0x10;
-    var33.unknown_c_ = (char*)var33.unknown_8_ + var32;
+    var33.pGlyphCodes_8_ = (unsigned short*)0x10;
+    var33.unknown_c_ = (char*)var33.pGlyphCodes_8_ + var32;
     var33.unknown_6_ = var22;
     unsigned int var35 = var32 + 0x10 + var22 * var34;
     var35 = (var35 + 3) & ~3;
@@ -229,17 +229,17 @@ extern "C" ARM void func_02095d18(FontLoader_0208cb08* arg0) {
         break;
     }
     if (var37 != 0) {
-        var33.unknown_8_ = (unsigned short*)(var36 + (int)var33.unknown_8_);
+        var33.pGlyphCodes_8_ = (unsigned short*)(var36 + (int)var33.pGlyphCodes_8_);
         var33.unknown_c_ = var36 + (int)var33.unknown_c_;
         memcpy(var36, &var33, 0x10);
-        memcpy(var33.unknown_8_, var21, var33.unknown_6_ * 2);
+        memcpy(var33.pGlyphCodes_8_, var21, var33.unknown_6_ * 2);
         unsigned char var38 = var4;
         var36 = var33.unknown_c_;
         for (unsigned char var1 = 0; var1 < var38; var1++) {
             Struct_02095d18* var39 = var5[var1];
             if (var39 != NULL) {
                 short var40 = var39->unknown_6_;
-                unsigned short* var41 = var39->unknown_8_;
+                unsigned short* var41 = var39->pGlyphCodes_8_;
                 unsigned short var42 = var39->unknown_0_;
                 char* var43 = var39->unknown_c_;
                 for (short var24 = 0; var24 < var40; var24++) {

@@ -405,7 +405,7 @@ struct Struct_020698d8_6 {
 
 struct Struct_02069ecc {
     char unknown_0_[0x1710];
-    int unknown_1710_;
+    int turnTagValue_1710_;
     char unknown_1714_[0x174e - 0x1714];
     short unknown_174e_;
     char unknown_1750_[0x1776 - 0x1750];
@@ -415,9 +415,9 @@ struct Struct_02069ecc {
     signed char unknown_1780_[4];
     signed char unknown_1784_;
     char unknown_1785_[0x178c - 0x1785];
-    unsigned char unknown_178c_;
+    unsigned char autoAdvanceTicks_178c_;
     char unknown_178d_;
-    unsigned char unknown_178e_;
+    unsigned char pauseTicks_178e_;
     char unknown_178f_[0x17dd - 0x178f];
     signed char unknown_17dd_;
     char unknown_17de_[0x17f7 - 0x17de];
@@ -2277,7 +2277,7 @@ extern "C" ARM void ConvertMessageControlTags_02069fec(Struct_02069ecc* arg0, ch
             }
             if (StringStartsWithIgnoreCase_020d85dc(var140, data_020f085d)) {
                 int var18 = 8;
-                arg0->unknown_178e_ = ParseDecimal_02005a94(var140 + var18);
+                arg0->pauseTicks_178e_ = ParseDecimal_02005a94(var140 + var18);
                 while (var140[var18] != '>') {
                     if (var140[var18] == 0) {
                         return;
@@ -2297,7 +2297,7 @@ extern "C" ARM void ConvertMessageControlTags_02069fec(Struct_02069ecc* arg0, ch
             }
             if (StringStartsWith_020d857c(var140, data_020f086d)) {
                 int var21 = 6;
-                arg0->unknown_178c_ = ParseDecimal_02005a94(var140 + var21);
+                arg0->autoAdvanceTicks_178c_ = ParseDecimal_02005a94(var140 + var21);
                 while (var140[var21] != '>') {
                     if (var140[var21] == 0) {
                         return;
@@ -2773,7 +2773,7 @@ extern "C" ARM void ConvertMessageControlTags_02069fec(Struct_02069ecc* arg0, ch
                 inline_02069ecc(arg2, 0xff2c);
                 var140 += var86 + 1;
                 arg2 += 2;
-                arg0->unknown_1710_ = var87 * 4096.0f;
+                arg0->turnTagValue_1710_ = var87 * 4096.0f;
                 continue;
             }
             if (StringStartsWith_020d857c(var140, data_020f09eb)) {

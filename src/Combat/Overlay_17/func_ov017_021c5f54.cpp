@@ -30,22 +30,22 @@ struct Struct_ov017_021c5f54 {
     unsigned char unknown_a_;
 };
 
-// USA: func_ov017_021c5f54
-extern "C" ARM void func_ov017_021c5f54(int arg0, Struct_ov017_021c5f54* arg1, int arg2, void* arg3, LocalWireless_0202c1a4* arg4) {
-    BattleJoinRecord_0207d7f4* var0;
-    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != 0)
+// USA: HandleBattleRequestReplyPacket_ov017_021c5f54
+extern "C" ARM void HandleBattleRequestReplyPacket_ov017_021c5f54(int senderIndex, Struct_ov017_021c5f54* packet, int gameState, void* gameResources, LocalWireless_0202c1a4* wireless) {
+    BattleJoinRecord_0207d7f4* battleJoinTable;
+    if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) != 0)
         return;
-    var0 = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
-    if (arg1->unknown_9_ == 0 && arg1->unknown_a_ == 0
-        && FindFieldMonsterById_ov017_021a278c(arg3, arg1->battleId_4_) == NULL
-        && FindBattleJoinRecord_0207d9bc(var0, arg1->battleId_4_) == NULL) {
-        ((void(*)(int, unsigned short))RefuseBattleRequest_ov017_021c5e28)(arg0, arg1->battleId_4_);
+    battleJoinTable = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
+    if (packet->unknown_9_ == 0 && packet->unknown_a_ == 0
+        && FindFieldMonsterById_ov017_021a278c(gameResources, packet->battleId_4_) == NULL
+        && FindBattleJoinRecord_0207d9bc(battleJoinTable, packet->battleId_4_) == NULL) {
+        ((void(*)(int, unsigned short))RefuseBattleRequest_ov017_021c5e28)(senderIndex, packet->battleId_4_);
         return;
     }
-    if (IsBattleJoinRecordComplete_0207d978(var0, arg1->battleId_4_))
+    if (IsBattleJoinRecordComplete_0207d978(battleJoinTable, packet->battleId_4_))
         return;
-    if (HasMemberJoinedBattle_0207da30((unsigned char*)var0, arg1->battleId_4_, arg0))
+    if (HasMemberJoinedBattle_0207da30((unsigned char*)battleJoinTable, packet->battleId_4_, senderIndex))
         return;
-    SetBattleJoinDecision_0207d7f4(var0, arg1->battleId_4_, arg0, arg1->unknown_8_, -1, arg1->battleZoneId_6_, 0);
-    StartJoinedBattle_0207dcf0(arg1->battleId_4_);
+    SetBattleJoinDecision_0207d7f4(battleJoinTable, packet->battleId_4_, senderIndex, packet->unknown_8_, -1, packet->battleZoneId_6_, 0);
+    StartJoinedBattle_0207dcf0(packet->battleId_4_);
 }

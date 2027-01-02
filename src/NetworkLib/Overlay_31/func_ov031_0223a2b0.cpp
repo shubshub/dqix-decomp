@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_020d5fd0(int, int, int);
+extern "C" int ExchangeWirelessRecordShare_020d5fd0(int, int, int);
 extern "C" ARM void SetWirelessError_ov031_022393e4(int errorCode);
 
 typedef void (*Type_ov031_0223a2b0)(int, void*);
@@ -12,7 +12,7 @@ extern int gDataSharingNoDataSetDebugLabel_ov031_0224c4c8;
 // USA: ExchangeWirelessRecords_ov031_0223a2b0
 extern "C" ARM int ExchangeWirelessRecords_ov031_0223a2b0(int sendData) {
     unsigned char* sessionBytes = gWirelessSessionContext_ov031_02290d18.pWirelessSession_4_;
-    int errorCode = func_020d5fd0((int)(sessionBytes + 0x13e0), sendData, (int)(sessionBytes + 0x1c00));
+    int errorCode = ExchangeWirelessRecordShare_020d5fd0((int)(sessionBytes + 0x13e0), sendData, (int)(sessionBytes + 0x1c00));
 
     if (errorCode == 7) {
         Type_ov031_0223a2b0 noChildLogFunction = gWirelessSessionContext_ov031_02290d18.pLogFunction_0_;

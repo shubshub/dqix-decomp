@@ -25,9 +25,9 @@ struct Struct_ov012_02184654 {
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
-    unsigned int unknown_4_0_ : 9;
+    unsigned int age_4_0_ : 9;
     int unknown_5_1_ : 10;
-    int unknown_6_3_ : 11;
+    int titleId_6_3_ : 11;
     int unknown_7_6_ : 1;
     unsigned int unknown_7_7_ : 1;
     signed char unknown_8_[116];
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov012_02184654(char* arg0) {
         var1->unknown_2_5_ = var5->unknown_14_.unknown_0_0_;
         var1->unknown_5_1_ = 300;
         char* var6 = *(char**)((char*)var4 + 0x144);
-        var1->unknown_6_3_ = *(int*)(var6 + 0x8b8) + 700;
+        var1->titleId_6_3_ = *(int*)(var6 + 0x8b8) + 700;
         int var7;
         signed char* var8 = var1->unknown_8_;
         for (var7 = 0; var7 < 57; var7++, var8 += 2) {
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov012_02184654(char* arg0) {
         }
         var1->unknown_3_2_ = 1;
     }
-    var1->unknown_4_0_ = CalculateAge_02098f20(var1->unknown_0_0_, var1->unknown_1_4_, var1->unknown_2_0_);
+    var1->age_4_0_ = CalculateAge_02098f20(var1->unknown_0_0_, var1->unknown_1_4_, var1->unknown_2_0_);
     signed char* var9 = var1->unknown_8_;
     while (*(unsigned char*)(arg0 + 0x1375) < 114) {
         if (var9[0] == var2[0] && var9[1] == var2[1]) break;
@@ -94,10 +94,10 @@ extern "C" ARM void func_ov012_02184654(char* arg0) {
     }
     const char* var10 = (const char*)FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)(var1->unknown_5_1_ + 10000));
     memcpy(arg0 + 0x1498, var10, strlen(var10));
-    if (var1->unknown_6_3_ < 700)
-        var10 = (const char*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0x131c)))->GetString((short)var1->unknown_6_3_));
+    if (var1->titleId_6_3_ < 700)
+        var10 = (const char*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0x131c)))->GetString((short)var1->titleId_6_3_));
     else
-        var10 = (const char*)FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)(var1->unknown_6_3_ + 20000));
+        var10 = (const char*)FindStringInList_02072a68((StringList_02072a68_2*)(arg0 + 0x1314), (short)(var1->titleId_6_3_ + 20000));
     memcpy(arg0 + 0x1458, var10, strlen(var10));
     SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
 }

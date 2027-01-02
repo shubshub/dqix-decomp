@@ -66,41 +66,41 @@ struct WirelessRecordShare_020d5d34
 };
 
 extern "C" void func_020d63f0(void* arg0);
-extern "C" void func_020d651c(void* arg0);
+extern "C" void HandleWirelessRecordShareGuestEvent_020d651c(void* notice);
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
-// USA: func_020d6318
-extern "C" ARM void func_020d6318(void* arg0)
+// USA: HandleWirelessRecordShareSendResult_020d6318
+extern "C" ARM void HandleWirelessRecordShareSendResult_020d6318(void* replyRecord)
 {
-    Struct_020d424c_2* const var0 = GetWirelessDriver_020d41d8();
-    Struct_020d42e0_2* const var1 = (Struct_020d42e0_2*)arg0;
-    const Type_020d42e0 var2 = var0->receiveCallbacks_cc_[var1->receiverIndex_a_];
-    WirelessRecordShare_020d5d34* const var3 = (WirelessRecordShare_020d5d34*)var0->receiveCallbackData_10c_[var1->receiverIndex_a_];
-    unsigned short var4;
-    if (var2 != func_020d63f0 && var2 != func_020d651c)
+    Struct_020d424c_2* const wirelessDriver = GetWirelessDriver_020d41d8();
+    Struct_020d42e0_2* const sendReplyRecord = (Struct_020d42e0_2*)replyRecord;
+    const Type_020d42e0 receiveCallback = wirelessDriver->receiveCallbacks_cc_[sendReplyRecord->receiverIndex_a_];
+    WirelessRecordShare_020d5d34* const recordShare = (WirelessRecordShare_020d5d34*)wirelessDriver->receiveCallbackData_10c_[sendReplyRecord->receiverIndex_a_];
+    unsigned short consoleIndex;
+    if (receiveCallback != func_020d63f0 && receiveCallback != HandleWirelessRecordShareGuestEvent_020d651c)
         return;
-    if (var3 == NULL)
+    if (recordShare == NULL)
         return;
-    if (var3 != var1->pCallbackData_20_)
+    if (recordShare != sendReplyRecord->pCallbackData_20_)
         return;
-    var4 = GetLocalConsoleIndex_020d46cc();
-    if (var1->result_2_ == 0)
+    consoleIndex = GetLocalConsoleIndex_020d46cc();
+    if (sendReplyRecord->result_2_ == 0)
     {
-        if (var4 == 0)
+        if (consoleIndex == 0)
         {
-            var3->sequenceNumbers_800_[var3->sendIndex_80a_] = var1->sequenceNumber_1a_ >> 1;
-            var3->sendIndex_80a_ = (var3->sendIndex_80a_ + 1) & 3;
+            recordShare->sequenceNumbers_800_[recordShare->sendIndex_80a_] = sendReplyRecord->sequenceNumber_1a_ >> 1;
+            recordShare->sendIndex_80a_ = (recordShare->sendIndex_80a_ + 1) & 3;
         }
     }
-    else if (var1->result_2_ == 10)
+    else if (sendReplyRecord->result_2_ == 10)
     {
-        if (var4 != 0)
-            var3->sendIndex_80a_ = (var3->sendIndex_80a_ + 4 - 1) & 3;
-        var3->state_81c_ = 4;
+        if (consoleIndex != 0)
+            recordShare->sendIndex_80a_ = (recordShare->sendIndex_80a_ + 4 - 1) & 3;
+        recordShare->state_81c_ = 4;
     }
     else
     {
-        var3->state_81c_ = 5;
+        recordShare->state_81c_ = 5;
     }
 }

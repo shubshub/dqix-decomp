@@ -51,39 +51,39 @@ struct WirelessRecordShare_020d5d34
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
-// USA: func_020d651c
-extern "C" ARM void func_020d651c(void* arg0)
+// USA: HandleWirelessRecordShareGuestEvent_020d651c
+extern "C" ARM void HandleWirelessRecordShareGuestEvent_020d651c(void* notice)
 {
-    Struct_02114330* const var0 = (Struct_02114330*)arg0;
-    WirelessRecordShare_020d5d34* const var1 = (WirelessRecordShare_020d5d34*)var0->pCallbackData_1c_;
-    if (var1 == NULL)
+    Struct_02114330* const receiveNotice = (Struct_02114330*)notice;
+    WirelessRecordShare_020d5d34* const recordShare = (WirelessRecordShare_020d5d34*)receiveNotice->pCallbackData_1c_;
+    if (recordShare == NULL)
         return;
-    if (var0->result_2_ == 0)
+    if (receiveNotice->result_2_ == 0)
     {
-        switch (var0->eventType_4_)
+        switch (receiveNotice->eventType_4_)
         {
         case 21:
         {
-            unsigned short var2;
+            unsigned short packetSize;
             unsigned short var3;
-            unsigned short var4;
-            Struct_020d5d34_2* var5;
-            var5 = (Struct_020d5d34_2*)var0->pPacket_c_;
-            var2 = var0->packetSize_10_;
-            var3 = var5->consoleMask_0_;
-            var4 = GetLocalConsoleIndex_020d46cc();
-            if (var2 != var1->packetSize_814_)
+            unsigned short consoleIndex;
+            Struct_020d5d34_2* packet;
+            packet = (Struct_020d5d34_2*)receiveNotice->pPacket_c_;
+            packetSize = receiveNotice->packetSize_10_;
+            var3 = packet->consoleMask_0_;
+            consoleIndex = GetLocalConsoleIndex_020d46cc();
+            if (packetSize != recordShare->packetSize_814_)
             {
-                if (var2 > sizeof(Struct_020d5d34_2))
-                    var2 = sizeof(Struct_020d5d34_2);
+                if (packetSize > sizeof(Struct_020d5d34_2))
+                    packetSize = sizeof(Struct_020d5d34_2);
             }
-            if (var2 < 4)
+            if (packetSize < 4)
                 return;
-            if (!(var3 & (1 << var4)))
+            if (!(var3 & (1 << consoleIndex)))
                 return;
-            Memcpy16Bit_020ca3b8(var5, &var1->buffers_0_[var1->receiveIndex_808_], var2);
-            var1->sequenceNumbers_800_[var1->receiveIndex_808_] = var0->sequenceNumber_1a_ >> 1;
-            var1->receiveIndex_808_ = (var1->receiveIndex_808_ + 1) & 3;
+            Memcpy16Bit_020ca3b8(packet, &recordShare->buffers_0_[recordShare->receiveIndex_808_], packetSize);
+            recordShare->sequenceNumbers_800_[recordShare->receiveIndex_808_] = receiveNotice->sequenceNumber_1a_ >> 1;
+            recordShare->receiveIndex_808_ = (recordShare->receiveIndex_808_ + 1) & 3;
             break;
         }
         case 7:
@@ -95,6 +95,6 @@ extern "C" ARM void func_020d651c(void* arg0)
     }
     else
     {
-        var1->state_81c_ = 5;
+        recordShare->state_81c_ = 5;
     }
 }

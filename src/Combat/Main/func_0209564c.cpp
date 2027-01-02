@@ -5,7 +5,7 @@
 
 #if defined(jpn)
 struct Struct_0209564c {
-    void* unknown_0_;
+    void* pBuffer_0_;
     int unknown_4_;
     unsigned int unknown_8_;
     int unknown_c_;
@@ -23,7 +23,7 @@ struct Struct_0209564c {
 extern "C" ARM void func_0209564c(Struct_0209564c* arg0, SafeAllocator* arg1) {
     if (arg1 == NULL) return;
     unsigned int var0 = ((HMRFAllocator*)arg1->pSignedAlloc)->GetMaxPossibleAllocation(4);
-    arg0->unknown_0_ = arg1->Allocate(var0);
+    arg0->pBuffer_0_ = arg1->Allocate(var0);
     arg0->unknown_4_ = 0;
     arg0->unknown_8_ = var0;
     arg0->unknown_c_ = 0;
