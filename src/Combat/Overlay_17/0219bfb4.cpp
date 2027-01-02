@@ -86,7 +86,7 @@ extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scrip
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
 extern "C" int ParseDecimal_02005a94(signed char* string);
 extern "C" void ResetChurchTask_ov017_021ba90c(Struct_ov017_0219bfb4* churchTask);
-extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupRealmOfTheMightyMenu_ov004_021689d8(SafeAllocator* allocator, void* menu);
 
 extern char gRealmOfTheMightyMenuFileName_ov017_021d75d0;
 extern char gChurchMessageTablePath_ov017_021d75dc;
@@ -191,7 +191,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
         unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
         ResetMenuTask_ov017_021b2174(menuTask);
         SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gRealmOfTheMightyMenuFileName_ov017_021d75d0);
-        SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
+        SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupRealmOfTheMightyMenu_ov004_021689d8, OVERLAY_ID(4));
         SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
         SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
         SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);

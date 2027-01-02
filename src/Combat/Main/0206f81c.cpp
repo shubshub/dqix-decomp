@@ -121,7 +121,7 @@ extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct Que
 
 extern "C" void func_ov004_0215e25c(void*, void*);
 extern "C" void func_ov004_02168684();
-extern "C" void func_ov004_021689d8(SafeAllocator*, void*);
+extern "C" void SetupRealmOfTheMightyMenu_ov004_021689d8(SafeAllocator*, void*);
 extern char gDQVCMenuFileName_020f0b40[];
 extern char gMedalMenuFileName_020f0b4c[];
 extern char gRealmOfTheMightyMenuFileName_020f0b56[];
@@ -542,7 +542,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
                     SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
                     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gRealmOfTheMightyMenuFileName_020f0b56);
-                    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
+                    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupRealmOfTheMightyMenu_ov004_021689d8, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
                     break;
                 }

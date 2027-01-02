@@ -12,7 +12,7 @@ extern "C" void* GetNPCManager_0203cf4c();
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(MessageWindow_02021b84*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_0208beb4(unsigned char*);
+extern "C" void RequestQuestDisplayClose_0208beb4(unsigned char*);
 extern "C" void CloseMessageWindow_02043124(MessageWindow_02021b84*);
 
 #if defined(jpn)
@@ -112,7 +112,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
                         isTurningNPC_19b6_ = 1;
                         func_020656e4(1);
                     } else if (var9 == var8 && pQuestDisplay_8c_) {
-                        func_0208beb4(pQuestDisplay_8c_);
+                        RequestQuestDisplayClose_0208beb4(pQuestDisplay_8c_);
                     }
                 }
                 ++typingPosition_78_;

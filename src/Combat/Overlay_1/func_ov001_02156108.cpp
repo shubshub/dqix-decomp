@@ -10,7 +10,7 @@ enum { Enum_ov001_02156108_140 = 0x8c };
 #endif
 
 extern "C" char* GetMessageWindow_020421a0(void);
-extern "C" void func_0208beb4(unsigned char* arg0);
+extern "C" void RequestQuestDisplayClose_0208beb4(unsigned char* display);
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, int ticks);
 struct QuestDisplay_0208ba54;
 extern "C" void ReleaseQuestDisplay_0208ba54(struct QuestDisplay_0208ba54*);
@@ -42,7 +42,7 @@ extern "C" ARM int UpdateEventEndScriptStartState_ov001_02156108(struct Struct_o
         void* questDisplay = eventTask->pQuestDisplay_120_;
         if (questDisplay) {
             if (*(short*)((char*)questDisplay + 0xd2) >= 0) {
-                func_0208beb4((unsigned char*)questDisplay);
+                RequestQuestDisplayClose_0208beb4((unsigned char*)questDisplay);
                 unsigned int ticks = gameState->GetTickCount();
                 UpdateQuestDisplay_0208bb78(eventTask->pQuestDisplay_120_, ticks);
                 return eventTask->state_a_;

@@ -8,12 +8,12 @@ struct Struct_0209d770 {
     int messageNumbers_70_[1];
 };
 
-// USA: func_0209d770
-extern "C" ARM int func_0209d770(void* arg0) {
-    struct Struct_0209d770* var0 = (struct Struct_0209d770*)GetQuestBattleScript_0209dccc();
-    if (var0 == NULL) return 0;
-    int var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    int var2 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 8);
-    var0->messageNumbers_70_[var1] = var2;
+// USA: RunSetQuestBattleMessageNumberScriptCommand_0209d770
+extern "C" ARM int RunSetQuestBattleMessageNumberScriptCommand_0209d770(void* args) {
+    struct Struct_0209d770* script = (struct Struct_0209d770*)GetQuestBattleScript_0209dccc();
+    if (script == NULL) return 0;
+    int messageNumberIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    int messageNumber = GetScriptValueAsInt_ov017_021d60f4((char*)args + 8);
+    script->messageNumbers_70_[messageNumberIndex] = messageNumber;
     return 1;
 }

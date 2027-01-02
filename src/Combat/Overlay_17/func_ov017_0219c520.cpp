@@ -17,7 +17,7 @@ extern "C" void SetMenuTaskFadeOutSkipped_ov017_021b2bf4(Struct_0206f81c_3* menu
 extern "C" void SetMenuTaskFieldHideSkipped_ov017_021b2c0c(Struct_0206f81c_4* menuTask, unsigned int isFieldHideSkipped);
 extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupRealmOfTheMightyMenu_ov004_021689d8(SafeAllocator* allocator, void* menu);
 extern char gRealmOfTheMightyMenuFileName_ov017_021d75d0;
 
 // USA: QueueRealmOfTheMightyMenuTask_ov017_0219c520
@@ -33,7 +33,7 @@ extern "C" ARM void QueueRealmOfTheMightyMenuTask_ov017_0219c520() {
     queue = *(Queue_0201bdac_2**)((char*)gameResources + Enum_ov017_0219c520_14076);
     ResetMenuTask_ov017_021b2174(menuTask);
     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gRealmOfTheMightyMenuFileName_ov017_021d75d0);
-    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
+    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupRealmOfTheMightyMenu_ov004_021689d8, OVERLAY_ID(4));
     SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
     SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
     SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);

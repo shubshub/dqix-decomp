@@ -24,36 +24,36 @@ struct Struct_0208d340 {
     unsigned short displayFlags_da_;
 };
 
-// USA: func_0208d340
-extern "C" ARM void func_0208d340(struct Struct_0208d340* arg0) {
-    int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
+// USA: UpdateQuestDisplayClosing_0208d340
+extern "C" ARM void UpdateQuestDisplayClosing_0208d340(struct Struct_0208d340* display) {
+    int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
 
-    if (arg0->subStep_d5_ == 0) {
-        if (!(arg0->displayFlags_da_ & 0x10)) {
-            SetSubBrightness((GameResources*)var0, -16, 8);
+    if (display->subStep_d5_ == 0) {
+        if (!(display->displayFlags_da_ & 0x10)) {
+            SetSubBrightness((GameResources*)gameResources, -16, 8);
         }
-        arg0->subStep_d5_ = arg0->subStep_d5_ + 1;
+        display->subStep_d5_ = display->subStep_d5_ + 1;
         return;
     }
-    if (arg0->subStep_d5_ == 1) {
-        if (IsSubBrightnessTransitionActive((GameResources*)var0) == 0) {
-            arg0->subStep_d5_ = arg0->subStep_d5_ + 1;
+    if (display->subStep_d5_ == 1) {
+        if (IsSubBrightnessTransitionActive((GameResources*)gameResources) == 0) {
+            display->subStep_d5_ = display->subStep_d5_ + 1;
         }
         return;
     }
-    if (arg0->subStep_d5_ == 2) {
-        arg0->displayFlags_da_ = arg0->displayFlags_da_ & ~4;
-        RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)((char*)arg0 + 0x2c));
+    if (display->subStep_d5_ == 2) {
+        display->displayFlags_da_ = display->displayFlags_da_ & ~4;
+        RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)((char*)display + 0x2c));
         RestartMapDisplay_020dc2d0(0);
-        arg0->subStep_d5_ = arg0->subStep_d5_ + 1;
+        display->subStep_d5_ = display->subStep_d5_ + 1;
         return;
     }
-    if (arg0->subStep_d5_ != 3) return;
+    if (display->subStep_d5_ != 3) return;
 
-    int* var1 = (int*)0x4001000;
-    *var1 = (*var1 & ~0x1f00) | (arg0->unknown_b8_ << 8);
-    *(short*)((char*)var1 + 0x50) = 0;
-    arg0->subStep_d5_ = arg0->subStep_d5_ + 1;
-    ReleaseQuestDisplay_0208ba54((struct QuestDisplay_0208ba54*)arg0);
+    int* subDisplayControl = (int*)0x4001000;
+    *subDisplayControl = (*subDisplayControl & ~0x1f00) | (display->unknown_b8_ << 8);
+    *(short*)((char*)subDisplayControl + 0x50) = 0;
+    display->subStep_d5_ = display->subStep_d5_ + 1;
+    ReleaseQuestDisplay_0208ba54((struct QuestDisplay_0208ba54*)display);
     ClearFlags00((GameResources*)(GetResources_0200fb8c((int*)GameState::GetInstance())), 0x6000);
 }

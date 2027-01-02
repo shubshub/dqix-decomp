@@ -11,57 +11,57 @@ struct Struct_0208a700_2 { char unknown_0_[0x148]; Struct_0208a700* pMonsterBatt
 
 enum Enum_0208a700 { Enum_0208a700_0 = 0, Enum_0208a700_1 = 1, Enum_0208a700_2 = 2, Enum_0208a700_5 = 5 };
 
-// USA: func_0208a700
-extern "C" ARM int func_0208a700(int* arg0, int arg1, int* arg2, int arg3) {
-    unsigned char var0;
-    GameState* var1;
-    GameObject* var2;
-    struct ModifiableCombatStats* var3;
-    unsigned char* var4;
-    Enum_0208a700 var5;
-    Enum_0208a700 var6;
-    Enum_0208a700 var7;
-    Enum_0208a700 var8;
-    int var9;
-    int var10;
-    unsigned char var11;
-    unsigned char var12;
-    unsigned char var13;
-    unsigned char var14;
-    Struct_0208a700* var15;
+// USA: ChooseFirstSlotAlternatingEnemyAction_0208a700
+extern "C" ARM int ChooseFirstSlotAlternatingEnemyAction_0208a700(int* actionChooser, int actorIndex, int* targetCount, int targetIndices) {
+    unsigned char i;
+    GameState* gameState;
+    GameObject* enemy;
+    struct ModifiableCombatStats* currentStats;
+    unsigned char* slotRangeIndex;
+    Enum_0208a700 singleSlot;
+    Enum_0208a700 remainingFirstSlot;
+    Enum_0208a700 remainingLastSlot;
+    Enum_0208a700 fallbackActionId;
+    int firstSlot;
+    int lastSlot;
+    unsigned char slotCount;
+    unsigned char slotOffset;
+    unsigned char j;
+    unsigned char slotIndex;
+    Struct_0208a700* monsterBattleData;
 
-    var5 = Enum_0208a700_0;
-    var6 = Enum_0208a700_1;
-    var7 = Enum_0208a700_5;
-    var8 = Enum_0208a700_2;
-    var1 = GameState::GetInstance();
-    var2 = GetEnemyByIndex_0200fea4(var1, arg1);
-    var3 = var2->currentStats_;
-    var15 = ((Struct_0208a700_2*)var2)->pMonsterBattleData_148_;
-    var4 = (unsigned char*)((char*)var3 + 0x38);
-    *var4 = *var4 % 2u;
+    singleSlot = Enum_0208a700_0;
+    remainingFirstSlot = Enum_0208a700_1;
+    remainingLastSlot = Enum_0208a700_5;
+    fallbackActionId = Enum_0208a700_2;
+    gameState = GameState::GetInstance();
+    enemy = GetEnemyByIndex_0200fea4(gameState, actorIndex);
+    currentStats = enemy->currentStats_;
+    monsterBattleData = ((Struct_0208a700_2*)enemy)->pMonsterBattleData_148_;
+    slotRangeIndex = (unsigned char*)((char*)currentStats + 0x38);
+    *slotRangeIndex = *slotRangeIndex % 2u;
 
-    for (var0 = 0; var0 < 2; var0++) {
-        var9 = var5;
-        var10 = var5;
-        if (*var4 != 0) {
-            var9 = var6;
-            var10 = var7;
+    for (i = 0; i < 2; i++) {
+        firstSlot = singleSlot;
+        lastSlot = singleSlot;
+        if (*slotRangeIndex != 0) {
+            firstSlot = remainingFirstSlot;
+            lastSlot = remainingLastSlot;
         }
-        var11 = var10 - var9 + 1;
-        var12 = NextRandomMax((struct Random*)*arg0, var11);
-        *var4 = *var4 + 1;
-        *var4 = *var4 % 2u;
-        for (var13 = 0; var13 < var11; var13++) {
-            var14 = var9 + var12;
-            if (TryChooseEnemyActionSlot_0208a03c(arg0, var14, arg1, arg2, arg3) != 0) {
-                return var15->actionIds_18_[var14];
+        slotCount = lastSlot - firstSlot + 1;
+        slotOffset = NextRandomMax((struct Random*)*actionChooser, slotCount);
+        *slotRangeIndex = *slotRangeIndex + 1;
+        *slotRangeIndex = *slotRangeIndex % 2u;
+        for (j = 0; j < slotCount; j++) {
+            slotIndex = firstSlot + slotOffset;
+            if (TryChooseEnemyActionSlot_0208a03c(actionChooser, slotIndex, actorIndex, targetCount, targetIndices) != 0) {
+                return monsterBattleData->actionIds_18_[slotIndex];
             }
-            var12++;
-            var12 %= var11;
+            slotOffset++;
+            slotOffset %= slotCount;
         }
     }
-    *arg2 = 0;
-    *arg2 = CollectEnemyActionTargets_ov000_02154a04(*arg0, arg1, var8, arg3);
-    return var8;
+    *targetCount = 0;
+    *targetCount = CollectEnemyActionTargets_ov000_02154a04(*actionChooser, actorIndex, fallbackActionId, targetIndices);
+    return fallbackActionId;
 }

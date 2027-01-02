@@ -8,7 +8,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_0208beb4(unsigned char* arg0);
+extern "C" void RequestQuestDisplayClose_0208beb4(unsigned char* display);
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, int ticks);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
@@ -35,7 +35,7 @@ extern "C" ARM int UpdateEventFontRequestState_ov001_02154e40(struct Struct_ov00
     GameState* gameState = GameState::GetInstance();
 
     if (!(eventTask->flags_50_ & 0x8) && eventTask->pQuestDisplayAllocator_138_ != 0 && eventTask->pQuestDisplay_120_ != 0) {
-        func_0208beb4((unsigned char*)eventTask->pQuestDisplay_120_);
+        RequestQuestDisplayClose_0208beb4((unsigned char*)eventTask->pQuestDisplay_120_);
         unsigned int tickCount = gameState->GetTickCount();
         UpdateQuestDisplay_0208bb78(eventTask->pQuestDisplay_120_, tickCount);
 

@@ -102,7 +102,7 @@ extern "C" void GetCurrentTime_020cf1a8(int);
 struct MusicManager_02109bf4_2;
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" void func_0208be94(unsigned char*);
-extern "C" void func_0208beb4(unsigned char*);
+extern "C" void RequestQuestDisplayClose_0208beb4(unsigned char*);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 
 extern unsigned char gMusicManager_02109bf4;
@@ -530,7 +530,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 }
             } else if (glyphCode == 0xff12) {
                 if (window->pQuestDisplay_8c_ != 0) {
-                    func_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
+                    RequestQuestDisplayClose_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
                 }
 #if defined(jpn)
             } else if (glyphCode == 0xff37) {

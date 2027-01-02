@@ -558,7 +558,7 @@ extern "C" void GetCurrentDate_020cf0fc(int);
 extern "C" void GetCurrentTime_020cf1a8(int);
 extern "C" void QueueJingle_0209c830(MusicManager_02109bf4_2*, int);
 extern "C" void func_0208be94(unsigned char*);
-extern "C" void func_0208beb4(unsigned char*);
+extern "C" void RequestQuestDisplayClose_0208beb4(unsigned char*);
 extern "C" void SetSoundEffectVolume_0205e944(void* manager, int volume);
 
 extern "C" int func_02042764(char* arg0);
@@ -1315,7 +1315,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 }
             } else if (glyphCode == 0xff12) {
                 if (window->pQuestDisplay_8c_ != 0) {
-                    func_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
+                    RequestQuestDisplayClose_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
                 }
             } else if (glyphCode == 0xff37) {
                 var12 = true;
@@ -1855,25 +1855,25 @@ extern "C" ARM void HandleMessageYesNoChoice_020678bc(MessageWindow_02021b84* wi
     }
 }
 
-extern "C" ARM void func_02069294(MessageWindow_02021b84* arg0, int arg1) {
-    switch (arg1) {
+extern "C" ARM void HandleMessageAcceptDeclineChoice_020679d4(MessageWindow_02021b84* window, int choice) {
+    switch (choice) {
     case 0:
-        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
+        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)window);
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        func_0206cbe8(arg0, 0xff16, arg0->unknown_24_);
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        func_0206cbe8(window, 0xff16, window->unknown_24_);
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
         return;
     case 1:
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
     case -2:
-        arg0->scrollAndChoiceState_94c_[2] = 1;
-        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
-        func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
-        ResetChoiceList_0205c840(arg0->unknown_50_);
-        arg0->isCharacterDataClearPending_19cd_ = 1;
-        arg0->unknown_40_ = 0;
+        window->scrollAndChoiceState_94c_[2] = 1;
+        ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)window);
+        func_0206cbe8(window, 0xff17, window->unknown_24_);
+        ResetChoiceList_0205c840(window->unknown_50_);
+        window->isCharacterDataClearPending_19cd_ = 1;
+        window->unknown_40_ = 0;
         return;
     default:
         return;
